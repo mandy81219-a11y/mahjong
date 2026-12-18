@@ -1,155 +1,19 @@
-<!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>極簡奶茶風・台灣16張麻將</title>
-<style>
-:root {
-  --bg: #f6f1ea;
-  --bg-card: #fffaf3;
-  --table: #e7d6c3;
-  --table-dark: #d6bfa6;
-  --table-edge: #9c6f4b;
-  --text: #3b2a1e;
-  --muted: #7b6250;
-  --accent: #8c5e3c;
-  --accent-strong: #6f472b;
-  --win: #2f6f4e;
-  --lose: #b34338;
-  --tile-back-1: #b98b65;
-  --tile-back-2: #8c5e3c;
-  --tile-back-edge: #5d3b22;
-}
-* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-html, body {
-  margin: 0;
-  padding: 0;
-  height: 100%;
-  font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  overflow: hidden;
-}
-
-/* 大廳允許捲動 */
-#lobby {
-  height: 100dvh;
-  overflow-y: auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-}
-.card {
-  background: var(--bg-card);
-  border-radius: 22px;
-  padding: 20px;
-  width: 100%;
-  max-width: 440px;
-  box-shadow: 0 14px 36px rgba(59, 42, 30, 0.14);
-  border: 1px solid #ead9c7;
-}
-h1 { margin: 0 0 6px; font-size: 21px; }
-.subtitle { color: var(--muted); font-size: 13px; margin-bottom: 14px; }
-.field { margin-bottom: 12px; }
-label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
-input[type="text"], input[type="number"], select {
-  width: 100%;
-  padding: 9px 12px;
-  border-radius: 12px;
-  border: 1px solid #d8c7b8;
-  background: #fff;
-  font-size: 15px;
-  color: var(--text);
-}
-.avatar-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.avatar-btn {
-  border: 2px solid #e3d5c7;
-  background: #fff;
-  border-radius: 14px;
-  padding: 6px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-}
-.avatar-btn svg { width: 48px; height: 48px; display: block; }
-.avatar-btn.active { border-color: var(--accent); background: #f4e6d8; }
-.btn-primary {
-  width: 100%;
-  padding: 10px 14px;
-  border: 0;
-  border-radius: 12px;
-  background: var(--accent);
-  color: #fff;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-}
-.btn-soft {
-  padding: 6px 10px;
-  border: 1px solid #dcc8b4;
-  border-radius: 10px;
-  background: #efe2d4;
-  color: var(--text);
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-  white-space: nowrap;
-}
-.divider { text-align: center; color: #9b8270; font-size: 12px; margin: 12px 0; }
-.status-pill {
-  display: inline-block;
-  padding: 5px 12px;
-  border-radius: 999px;
-  font-size: 12px;
-  background: #eee2d6;
-  color: #5c4636;
-}
-.status-pill.ok { background: #e8dfd4; color: #5b3b24; font-weight: 700; }
-.status-pill.warn { background: #f7e3d2; color: #8c4a1f; font-weight: 700; }
-
-/* 遊戲主畫面：固定可視區，避免網址列/100dvh 撐高 */
-#game {
-  display: none;
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100dvh;
-  flex-direction: column;
-  padding: env(safe-area-inset-top, 4px) 6px env(safe-area-inset-bottom, 4px);
-  gap: 4px;
-  background: var(--bg);
-  overflow: hidden;
-}
-.topbar {
-  flex: 0 0 auto;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  align-items: center;
-  justify-content: space-between;
-  background: var(--bg-card);
-  border: 1px solid #e4d3c1;
-  padding: 5px 10px;
-  border-radius: 12px;
-  font-size: 12px;
-}
-.topbar-actions { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
-.rate-tag {
-  display: inline-block;
-  margin-left: 4px;
-  padding: 1px 7px;
-  border-radius: 999px;
-  background: #ead9c7;
-  color: var(--accent-strong);
-  font-size: 11px;
-  font-weight: 700;
-}
-.ting-badge {
-  display: inline-block;
-  margin-left: 4px;
-  padding: 1px 5px;
-  border-radius: 999px;
-  background: #c96f2d;
+window.addEventListener("error", function (e) {
+  const lobby = document.getElementById("lobby");
+  const game = document.getElementById("game");
+  if (lobby && (!game || game.style.display !== "flex")) {
+    lobby.style.display = "flex";
+  }
+  const st = document.getElementById("fbStatus");
+  if (st) {
+    st.textContent = "腳本錯誤：" + (e.message || "請檢查貼上內容");
+    st.className = "status-pill warn";
+  }
+});
+document.addEventListener("DOMContentLoaded", function () {
+  const lobby = document.getElementById("lobby");
+  const game = document.getElementById("game");
+  if (lobby && (!game || game.style.display === "none" || !game.style.display)) {
+    lobby.style.display = "flex";
+  }
+});
