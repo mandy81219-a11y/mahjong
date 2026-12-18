@@ -15,6 +15,8 @@
   --accent: #8c5e3c;
   --tile-bg: #fffdf9;
   --tile-border: #d9c7b5;
+  --win: #1b6e3a;
+  --lose: #a63232;
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body {
@@ -44,9 +46,9 @@ h1 { margin: 0 0 6px; font-size: 22px; }
 .subtitle { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
 .field { margin-bottom: 14px; }
 label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 6px; }
-input[type="text"] {
+input[type="text"], input[type="number"], select {
   width: 100%;
-  padding: 11px 12px;
+  padding: 10px 12px;
   border-radius: 12px;
   border: 1px solid #d8c7b8;
   background: #fff;
@@ -148,7 +150,7 @@ input[type="text"] {
   margin-bottom: 14px;
 }
 .seat {
-  background: rgba(255, 250, 243, 0.92);
+  background: rgba(255, 250, 243, 0.94);
   border-radius: 14px;
   padding: 10px 12px;
   display: flex;
@@ -163,6 +165,8 @@ input[type="text"] {
   margin-right: 4px;
 }
 .seat.turn { outline: 3px solid #fff3c4; }
+.score-pos { color: var(--win); font-weight: 700; }
+.score-neg { color: var(--lose); font-weight: 700; }
 .center-box {
   background: rgba(255, 250, 243, 0.85);
   border-radius: 16px;
@@ -222,7 +226,9 @@ input[type="text"] {
   border-radius: 22px;
   padding: 22px;
   width: 100%;
-  max-width: 420px;
+  max-width: 440px;
+  max-height: 90vh;
+  overflow-y: auto;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
 }
 .modal h2 { margin: 0 0 10px; font-size: 19px; }
@@ -235,13 +241,24 @@ input[type="text"] {
   margin: 12px 0;
   white-space: pre-wrap;
 }
+.row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.ledger-item {
+  border-bottom: 1px dashed #d6c5b5;
+  padding: 6px 0;
+  font-size: 13px;
+}
+.ledger-item:last-child { border-bottom: 0; }
 </style>
 </head>
 <body>
 <div id="lobby">
   <div class="card">
     <h1>極簡奶茶風・台灣16張麻將</h1>
-    <div class="subtitle">四家同桌・50/20 含花計分・Firebase 即時連線</div>
+    <div class="subtitle">四家同桌・50/20 含花計分・線上即時分帳</div>
 
     <div class="field">
       <label for="inpName">您的暱稱</label>
@@ -274,7 +291,8 @@ input[type="text"] {
       <strong id="roomLabel">房號：------</strong>
       <span id="remainLabel" style="margin-left:10px; color:var(--muted);">剩餘牌數：--</span>
     </div>
-    <div style="display:flex; gap:8px;">
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button id="btnLedger" class="btn-soft">分帳明細</button>
       <button id="btnCopyCode" class="btn-soft">複製房號</button>
       <button id="btnLeaveRoom" class="btn-soft">離開</button>
     </div>
@@ -297,26 +315,3 @@ input[type="text"] {
       <button id="btnDraw" class="btn-soft">摸牌</button>
       <button id="btnDiscard" class="btn-soft">打出選中牌</button>
       <button id="btnPong" class="btn-soft">碰</button>
-      <button id="btnKong" class="btn-soft">槓</button>
-      <button id="btnHu" class="btn-soft">胡牌結算</button>
-    </div>
-  </div>
-</div>
-
-<div id="settleModal" class="modal-bg">
-  <div class="modal">
-    <h2>本局結算（50/20 含花計分）</h2>
-    <div id="settleContent" class="settle-list"></div>
-    <button id="btnCloseSettle" class="btn-primary">繼續下一局</button>
-  </div>
-</div>
-
-<!-- 1. 先畫出 6 款不同風格 Q 版豬豬大頭 -->
-<script>
-const pigSvgBase = (extra = "", eyes = `<circle cx="38" cy="48" r="4" fill="#3b2a1e"/><circle cx="62" cy="48" r="4" fill="#3b2a1e"/>`) => `
-<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-  <ellipse cx="26" cy="28" rx="12" ry="15" transform="rotate(-25 26 28)" fill="#f7b2c4" stroke="#8c5e3c" stroke-width="3"/>
-  <ellipse cx="74" cy="28" rx="12" ry="15" transform="rotate(25 74 28)" fill="#f7b2c4" stroke="#8c5e3c" stroke-width="3"/>
-  <ellipse cx="50" cy="54" rx="36" ry="32" fill="#ffd1dc" stroke="#8c5e3c" stroke-width="3"/>
-  <ellipse cx="28" cy="58" rx="6" ry="4" fill="#ff9eb5" opacity="0.7"/>
-  <ellipse cx="72" cy="58" rx="6" ry
