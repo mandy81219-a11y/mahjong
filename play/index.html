@@ -16,7 +16,7 @@
 --tile-bg: #fffdf9;
 --tile-border: #d9c7b5;
 }
-* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+• { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body {
 margin: 0;
 padding: 0;
@@ -367,10 +367,7 @@ return deck;
 function renderRoom(data) {
 roomState = data;
 if (!data) return;
-document.getElementById("roomLabel").textContent = `房號：${currentRoom}`;
-const deck = data.deck || [];
-document.getElementById("remainLabel").textContent = `剩餘牌數：${deck.length}`;
-
+document.getElementById("roomLabel").textContent = 房號：${currentRoom}; const deck = data.deck || []; document.getElementById("remainLabel").textContent =剩餘牌數：${deck.length};
 
 const players = Object.entries(data.players || {});
 const seatsEl = document.getElementById("seats");
@@ -380,150 +377,20 @@ const entry = players[i];
 const div = document.createElement("div");
 const isTurn = entry && entry[0] === data.turn;
 div.className = "seat" + (isTurn ? " turn" : "");
-    if (entry) {
-      const [pid, p] = entry;
-      div.innerHTML = `<span style="color:var(--muted);">${p.avatar} <strong>${p.name}</strong> ${pid === playerId ? "(你)" : ""}</span><span>${(p.hand || []).length} 張</span>`;
-    } else {
-      div.innerHTML = `<span style="color:var(--muted);">&gt;空位 ${i + 1}</span><span>等待加入</span>`;
-    }
-    seatsEl.appendChild(div);
-  }
-
- document.getElementById("turnLabel").textContent = turnPlayer ? 目前回合：{turnPlayer.avatar}{turnPlayer.name} : "等待開局";
-
-  const discards = data.discards || [];
-  const last = discards[discards.length - 1];
-  document.getElementById("lastDiscardLabel").textContent = last ? `最新打出：${last}` : "";
-
-
-const discardsEl = document.getElementById("discards");
-discardsEl.innerHTML = "";
-discards.slice(-18).forEach(t => {
-const el = document.createElement("div");
-el.className = "tile";
-el.style.minWidth = "34px";
-el.style.height = "46px";
-el.style.fontSize = "14px";
-el.textContent = t;
-discardsEl.appendChild(el);
-});
-
-const myHand = (data.players?.[playerId]?.hand || []).slice();
-const handEl = document.getElementById("hand");
-handEl.innerHTML = "";
-myHand.forEach((tile, idx) => {
-const el = document.createElement("button");
-el.type = "button";
-el.className = "tile" + (selectedTileIdx === idx ? " selected" : "");
-el.textContent = tile;
-el.onclick = () => {
-selectedTileIdx = selectedTileIdx === idx ? null : idx;
-renderRoom(roomState);
-};
-handEl.appendChild(el);
-});
+if (entry) {
+const [pid, p] = entry;
+div.innerHTML = <span style="color:var(--muted);"&gt;${p.avatar} <strong>${p.name}&lt;/strong&gt; ${pid === playerId ? "(你)" : ""}</span><span>${(p.hand || []).length} 張&lt;/span>;
+} else {
+div.innerHTML = <span style="color:var(--muted);"&gt;空位 ${i + 1}</span><span>等待加入</span>`;
+}
+seatsEl.appendChild(div);
 }
 
-async function joinOrCreate(code, isCreate) {
-const name = (document.getElementById("inpName").value || "Mandy").trim();
-currentRoom = code;
-if (db) {
-const roomRef = ref(db, rooms/${code}); const snap = await get(roomRef); if (!snap.exists() && !isCreate) { alert("找不到這個房號"); return; } if (!snap.exists()) { await set(roomRef, { createdAt: Date.now(), turn: playerId, deck: [], discards: [], players: { [playerId]: { name, avatar: selectedAvatar, hand: [], score: 0 } } }); } else { await set(ref(db,rooms/${code}/players/${playerId}`), {
-name,
-avatar: selectedAvatar,
-hand: snap.val()?.players?.[playerId]?.hand || [],
-score: snap.val()?.players?.[playerId]?.score || 0
-});
-}
-onValue(roomRef, (s) => renderRoom(s.val()));
-}
-document.getElementById("lobby").style.display = "none";
-document.getElementById("game").style.display = "block";
-}
+const turnPlayer = data.players?.[data.turn];
+document.getElementById("turnLabel").textContent = turnPlayer
+? 目前回合：${turnPlayer.avatar} ${turnPlayer.name}
+: "等待開局";
 
-document.getElementById("btnCreateRoom").onclick = () => {
-const code = Math.random().toString(36).slice(2, 8).toUpperCase();
-joinOrCreate(code, true);
-};
-
-document.getElementById("btnJoinRoom").onclick = () => {
-const code = (document.getElementById("inpRoomCode").value || "").trim().toUpperCase();
-if (code.length < 4) return alert("請輸入房號");
-joinOrCreate(code, false);
-};
-
-document.getElementById("btnDeal").onclick = async () => {
-if (!db || !currentRoom || !roomState) return;
-const deck = buildDeck();
-const pids = Object.keys(roomState.players || {});
-const updates = {};
-pids.forEach((pid, idx) => {
-const count = idx === 0 ? 17 : 16;
-updates[rooms/${currentRoom}/players/latex
-{pid}/hand`] = deck.splice(0, count); }); updates[`rooms/
-
-{currentRoom}/deck] = deck; updates[rooms/{currentRoom}/turn`] = pids[0] || playerId;
-selectedTileIdx = null;
-await update(ref(db), updates);
-};
-
-document.getElementById("btnDraw").onclick = async () => {
-if (!db || !currentRoom || !roomState) return;
-const deck = (roomState.deck || []).slice();
-if (!deck.length) return alert("牌山已空");
-const hand = (roomState.players?.[playerId]?.hand || []).slice();
-hand.push(deck.shift());
-await update(ref(db), {
-[rooms/${currentRoom}/deck]: deck, [rooms/${currentRoom}/players/${playerId}/hand`]: hand
-});
-};
-
-document.getElementById("btnDiscard").onclick = async () => {
-if (!db || !currentRoom || !roomState || selectedTileIdx === null) return alert("請先點選一張手牌");
-const hand = (roomState.players?.[playerId]?.hand || []).slice();
-const [card] = hand.splice(selectedTileIdx, 1);
-const discards = (roomState.discards || []).slice();
-discards.push(card);
-const pids = Object.keys(roomState.players || {});
-const nextTurn = pids[(pids.indexOf(playerId) + 1) % pids.length] || playerId;
-selectedTileIdx = null;
-await update(ref(db), {
-[rooms/${currentRoom}/players/{currentRoom}/discards]: discards, [rooms/${currentRoom}/turn]: nextTurn
-});
-};
-
-document.getElementById("btnPong").onclick = () => alert("已送出「碰」提示（可與同桌玩家語音/文字確認）");
-document.getElementById("btnKong").onclick = () => alert("已送出「槓」提示");
-
-document.getElementById("btnHu").onclick = () => {
-const myHand = roomState?.players?.[playerId]?.hand || [];
-const flowers = myHand.filter(t => ["春", "夏", "秋", "冬", "梅", "蘭", "菊", "竹"].includes(t));
-const base = 50;
-const tai = 20 * (1 + flowers.length);
-document.getElementById("settleContent").textContent =
-胡牌者：${roomState?.players?.[playerId]?.name || "玩家"}\n底台：latex
-{base}\n花牌數：
-
-{flowers.length} 張（latex
-{flowers.join("、") || "無"}）\n台數計算：
-
-{tai}\n合計：${base + tai}`;
-document.getElementById("settleModal").style.display = "flex";
-};
-
-document.getElementById("btnCloseSettle").onclick = () => {
-document.getElementById("settleModal").style.display = "none";
-};
-
-document.getElementById("btnCopyCode").onclick = () => {
-if (!currentRoom) return;
-navigator.clipboard?.writeText(currentRoom);
-alert("已複製房號：" + currentRoom);
-};
-
-document.getElementById("btnLeaveRoom").onclick = () => {
-location.reload();
-};
-</script>
-</body>
-</html>
+const discards = data.discards || [];
+const last = discards[discards.length - 1];
+document.getElementById("lastDiscardLabel").t
