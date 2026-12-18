@@ -106,7 +106,7 @@ input[type="text"], input[type="number"], select {
 }
 .status-pill.ok { background: #d7f2df; color: #175c32; font-weight: 700; }
 .status-pill.warn { background: #fce6d4; color: #8a4312; font-weight: 700; }
-#game { display: none; min-height: 100vh; padding: 14px; max-width: 980px; margin: 0 auto; }
+#game { display: none; min-height: 100vh; padding: 10px 14px; max-width: 1400px; margin: 0 auto; }
 .topbar {
   display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
   background: var(--bg-card); padding: 10px 14px; border-radius: 16px; margin-bottom: 12px;
@@ -122,6 +122,16 @@ input[type="text"], input[type="number"], select {
   font-size: 12px;
   font-weight: 700;
 }
+.ting-badge {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #e67e22;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+}
 .table-wrap {
   background: radial-gradient(circle at 50% 35%, #376e52 0%, var(--table) 68%, #214533 100%);
   border-radius: 24px;
@@ -129,7 +139,7 @@ input[type="text"], input[type="number"], select {
   border: 6px solid #6b472b;
   box-shadow: inset 0 0 24px rgba(0,0,0,0.35), 0 10px 24px rgba(0,0,0,0.18);
 }
-.seats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
+.seats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
 .seat {
   background: rgba(255, 250, 243, 0.94); border-radius: 14px; padding: 10px 12px;
   display: flex; flex-direction: column; gap: 4px; font-size: 14px;
@@ -144,16 +154,26 @@ input[type="text"], input[type="number"], select {
 .discards { display: flex; flex-wrap: wrap; gap: 5px; min-height: 54px; margin-top: 8px; align-items: flex-end; }
 .hand-label { color: #fff8e7; font-size: 13px; margin: 0 0 6px 4px; display: flex; justify-content: space-between; }
 .hand {
-  display: flex; flex-wrap: wrap; gap: 5px; padding: 14px 10px 18px;
-  background: rgba(255, 250, 243, 0.14); border: 1px solid rgba(255,255,255,0.2);
-  border-radius: 18px; min-height: 102px; align-items: flex-end;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 4px;
+  padding: 14px 10px 16px;
+  background: rgba(255, 250, 243, 0.14);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 18px;
+  min-height: 98px;
+  align-items: flex-end;
+  justify-content: center;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 /* 逼真台灣實體麻將牌 3D 樣式（象牙白牌面＋翠綠厚底） */
 .mj-tile {
   position: relative;
-  width: 48px;
-  height: 70px;
+  flex: 0 0 auto;
+  width: clamp(32px, 5vw, 52px);
+  height: clamp(48px, 7.3vw, 76px);
   border-radius: 7px;
   background: linear-gradient(180deg, #1b6b45 0%, #145234 100%);
   border: 1px solid #0f3f28;
@@ -219,7 +239,7 @@ input[type="text"], input[type="number"], select {
   padding: 1px;
 }
 
-.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; justify-content: center; }
 .modal-bg {
   position: fixed; inset: 0; background: rgba(45, 30, 18, 0.55);
   display: none; align-items: center; justify-content: center; padding: 16px; z-index: 99;
@@ -234,6 +254,9 @@ input[type="text"], input[type="number"], select {
   line-height: 1.7; margin: 12px 0; white-space: pre-wrap;
 }
 .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 720px) {
+  .seats { grid-template-columns: repeat(2, 1fr); }
+}
 </style>
 </head>
 <body>
@@ -311,7 +334,7 @@ input[type="text"], input[type="number"], select {
     </div>
 
     <div class="hand-label">
-      <span>我的手牌（16張＋自動補花）</span>
+      <span>我的手牌（點 1 下選牌、點 2 下出牌）</span>
       <span id="myFlowerCount">我的花牌：0 張</span>
     </div>
     <div id="hand" class="hand"></div>
@@ -323,6 +346,7 @@ input[type="text"], input[type="number"], select {
       <button id="btnDiscard" class="btn-soft">打出選中牌</button>
       <button id="btnPong" class="btn-soft">碰</button>
       <button id="btnKong" class="btn-soft">槓</button>
+      <button id="btnTing" class="btn-soft" style="background:#ffe082;">聽牌</button>
       <button id="btnHu" class="btn-soft" style="background:#f3d6c4;">胡牌 / 記帳結算</button>
     </div>
   </div>
@@ -408,7 +432,7 @@ const DOT_POS = {
   "6": [[30, 24, 11.5, "#1b6e3a"], [70, 24, 11.5, "#1b6e3a"], [30, 58, 11.5, "#c62828"], [70, 58, 11.5, "#c62828"], [30, 92, 11.5, "#c62828"], [70, 92, 11.5, "#c62828"]],
   "7": [[24, 21, 10, "#1b6e3a"], [50, 27, 10, "#1b6e3a"], [76, 33, 10, "#1b6e3a"], [30, 62, 10.5, "#c62828"], [70, 62, 10.5, "#c62828"], [30, 93, 10.5, "#c62828"], [70, 93, 10.5, "#c62828"]],
   "8": [[30, 21, 10, "#1d3557"], [70, 21, 10, "#1d3557"], [30, 45, 10, "#1d3557"], [70, 45, 10, "#1d3557"], [30, 71, 10, "#1d3557"], [70, 71, 10, "#1d3557"], [30, 95, 10, "#1d3557"], [70, 95, 10, "#1d3557"]],
-  "9": [[24, 24, 10, "#1b6e3a"], [50, 24, 10, "#1b6e3a"], [76, 24, 10, "#1b6e3a"], [24, 58, 10, "#c62828"], [50, 58, 10, "#c62828"], [76, 58, 10, "#c62828"], [24, 92, 10, "#1d3557"], [50, 92, 10, "#1d3557"], [76, 92, 10, "#1d3557"]]
+  "9": [[24, 24, 10, "#1b6e3a"], [50, 24, 10, "#1b6e3a"], [76, 24, 10, "#1b6e3a"], [24, 58, 10, "#c62828"], [50, 58, 10, "#c62828"], [76, 58, 10, "#c62828"], [24, 92, 10, "#1b6e3a"], [50, 92, 10, "#1d3557"], [76, 92, 10, "#1b6e3a"]]
 };
 
 function drawDot(cx, cy, r, col) {
@@ -569,6 +593,8 @@ let currentRoom = null;
 let roomState = null;
 let selectedTileIdx = null;
 let aiTimer = null;
+let aiCountdownTimer = null;
+let aiRemainSec = 0;
 
 function saveLocalRoom(code, state) {
   try { localStorage.setItem("mj_room_" + code, JSON.stringify(state)); } catch (_) {}
@@ -624,17 +650,40 @@ function fmtMoney(n) {
   return '<span>0</span>';
 }
 
+function stopAITimers() {
+  if (aiTimer) { clearTimeout(aiTimer); aiTimer = null; }
+  if (aiCountdownTimer) { clearInterval(aiCountdownTimer); aiCountdownTimer = null; }
+  aiRemainSec = 0;
+}
+
 function scheduleAITurn() {
-  if (aiTimer) clearTimeout(aiTimer);
+  stopAITimers();
   if (!roomState || !currentRoom) return;
   const players = roomState.players || {};
   const turnId = roomState.turn;
   const turnPlayer = players[turnId];
   if (!turnPlayer || !turnPlayer.isAI) return;
-  // 只有牌局已經發牌（AI 手上有牌）且牌山還有牌時才自動打
   if (!turnPlayer.hand || turnPlayer.hand.length === 0) return;
 
+  // 給玩家 5 秒思考與反應空間
+  aiRemainSec = 5;
+  const updateTurnText = () => {
+    const el = document.getElementById("turnLabel");
+    if (el) el.textContent = "目前回合：" + turnPlayer.name + "（思考中 " + aiRemainSec + "s...）";
+  };
+  updateTurnText();
+
+  aiCountdownTimer = setInterval(() => {
+    aiRemainSec = Math.max(0, aiRemainSec - 1);
+    updateTurnText();
+    if (aiRemainSec <= 0) {
+      clearInterval(aiCountdownTimer);
+      aiCountdownTimer = null;
+    }
+  }, 1000);
+
   aiTimer = setTimeout(async () => {
+    stopAITimers();
     if (!roomState || !currentRoom) return;
     if (roomState.turn !== turnId) return;
     const deck = (roomState.deck || []).slice();
@@ -651,7 +700,22 @@ function scheduleAITurn() {
     const ids = Object.keys(pCopy);
     const nextIdx = (ids.indexOf(turnId) + 1) % ids.length;
     await writeRoom(currentRoom, Object.assign({}, roomState, { deck, players: pCopy, discards, turn: ids[nextIdx] || playerId }), false);
-  }, 800);
+  }, 5000);
+}
+
+async function discardTileByIndex(idx) {
+  if (!roomState || !currentRoom || idx === null || idx === undefined) return;
+  const players = JSON.parse(JSON.stringify(roomState.players || {}));
+  if (!players[playerId]) return;
+  const hand = (players[playerId].hand || []).slice();
+  if (idx < 0 || idx >= hand.length) return;
+  const tile = hand.splice(idx, 1)[0];
+  selectedTileIdx = null;
+  players[playerId].hand = hand;
+  const discards = (roomState.discards || []).concat([tile]);
+  const ids = Object.keys(players);
+  const nextIdx = (ids.indexOf(playerId) + 1) % ids.length;
+  await writeRoom(currentRoom, Object.assign({}, roomState, { players, discards, turn: ids[nextIdx] || playerId }), false);
 }
 
 function renderRoom(data) {
@@ -674,7 +738,8 @@ function renderRoom(data) {
       const top = document.createElement("div");
       top.className = "seat-top";
       const tag = pid === playerId ? " (你)" : (p.isAI ? " [AI]" : "");
-      top.innerHTML = '<span>' + (p.avatar || "") + ' <strong>' + p.name + '</strong>' + tag + '</span><span>' + fmtMoney(p.score) + '元｜' + (p.hand || []).length + '張</span>';
+      const tingTag = p.isTing ? '<span class="ting-badge">聽牌</span>' : "";
+      top.innerHTML = '<span>' + (p.avatar || "") + ' <strong>' + p.name + '</strong>' + tag + tingTag + '</span><span>' + fmtMoney(p.score) + '元｜' + (p.hand || []).length + '張</span>';
       div.appendChild(top);
       const flRow = document.createElement("div");
       flRow.className = "flower-row";
@@ -708,7 +773,14 @@ function renderRoom(data) {
   ((me && me.hand) || []).forEach((t, idx) => {
     const el = createTileEl(t, "");
     if (selectedTileIdx === idx) el.classList.add("selected");
-    el.onclick = () => { selectedTileIdx = selectedTileIdx === idx ? null : idx; renderRoom(roomState); };
+    el.onclick = () => {
+      if (selectedTileIdx === idx) {
+        discardTileByIndex(idx);
+      } else {
+        selectedTileIdx = idx;
+        renderRoom(roomState);
+      }
+    };
     handEl.appendChild(el);
   });
 }
@@ -738,7 +810,7 @@ document.getElementById("btnCreateRoom").onclick = async () => {
     ledger: [],
     rate: { base, perTai },
     turn: playerId,
-    players: { [playerId]: { name, avatar: window.selectedAvatar, hand: [], flowers: [], score: 0, isAI: false } }
+    players: { [playerId]: { name, avatar: window.selectedAvatar, hand: [], flowers: [], score: 0, isAI: false, isTing: false } }
   };
   currentRoom = code;
   await writeRoom(code, state, true);
@@ -758,7 +830,7 @@ document.getElementById("btnJoinRoom").onclick = async () => {
   }
   if (!state) return alert("找不到這個房號（跨裝置需 Firebase 連線）");
   state.players = state.players || {};
-  state.players[playerId] = { name, avatar: window.selectedAvatar, hand: [], flowers: [], score: 0, isAI: false };
+  state.players[playerId] = { name, avatar: window.selectedAvatar, hand: [], flowers: [], score: 0, isAI: false, isTing: false };
   currentRoom = code;
   await writeRoom(code, state, false);
   enterRoom(code);
@@ -775,7 +847,7 @@ document.getElementById("btnAddAI").onclick = async () => {
     const aiId = "ai_" + (i + 1) + "_" + Math.random().toString(36).slice(2, 5);
     const name = aiNames[added % aiNames.length];
     const avatar = pigSvgs[(added + 1) % pigSvgs.length] || "";
-    players[aiId] = { name, avatar, hand: [], flowers: [], score: 0, isAI: true };
+    players[aiId] = { name, avatar, hand: [], flowers: [], score: 0, isAI: true, isTing: false };
     added++;
   }
   await writeRoom(currentRoom, Object.assign({}, roomState, { players }), false);
@@ -788,18 +860,20 @@ document.getElementById("btnCopyCode").onclick = () => {
   }
 };
 document.getElementById("btnLeaveRoom").onclick = () => {
-  if (aiTimer) clearTimeout(aiTimer);
+  stopAITimers();
   location.reload();
 };
 
 document.getElementById("btnDeal").onclick = async () => {
   if (!roomState || !currentRoom) return;
+  selectedTileIdx = null;
   const deck = buildDeck();
   const players = JSON.parse(JSON.stringify(roomState.players || {}));
   const ids = Object.keys(players);
   ids.forEach(pid => {
     players[pid].hand = [];
     players[pid].flowers = [];
+    players[pid].isTing = false;
     for (let i = 0; i < 16; i++) {
       const t = drawNonFlower(deck, players[pid]);
       if (t) players[pid].hand.push(t);
@@ -820,22 +894,22 @@ document.getElementById("btnDraw").onclick = async () => {
   await writeRoom(currentRoom, Object.assign({}, roomState, { deck, players }), false);
 };
 
-document.getElementById("btnDiscard").onclick = async () => {
-  if (!roomState || !currentRoom || selectedTileIdx === null) return alert("請先點選一張要打出的牌");
-  const players = JSON.parse(JSON.stringify(roomState.players || {}));
-  if (!players[playerId]) return;
-  const hand = (players[playerId].hand || []).slice();
-  const tile = hand.splice(selectedTileIdx, 1)[0];
-  selectedTileIdx = null;
-  players[playerId].hand = hand;
-  const discards = (roomState.discards || []).concat([tile]);
-  const ids = Object.keys(players);
-  const nextIdx = (ids.indexOf(playerId) + 1) % ids.length;
-  await writeRoom(currentRoom, Object.assign({}, roomState, { players, discards, turn: ids[nextIdx] || playerId }), false);
+document.getElementById("btnDiscard").onclick = () => {
+  if (selectedTileIdx === null) return alert("請先點選一張要打出的牌");
+  discardTileByIndex(selectedTileIdx);
 };
 
 document.getElementById("btnPong").onclick = () => alert("已喊碰！");
 document.getElementById("btnKong").onclick = () => alert("已喊槓！");
+document.getElementById("btnTing").onclick = async () => {
+  if (!roomState || !currentRoom) return;
+  const players = JSON.parse(JSON.stringify(roomState.players || {}));
+  if (!players[playerId]) return;
+  players[playerId].isTing = !players[playerId].isTing;
+  const msg = players[playerId].isTing ? "已宣告聽牌！祝你自摸！" : "已取消聽牌狀態。";
+  await writeRoom(currentRoom, Object.assign({}, roomState, { players }), false);
+  alert(msg);
+};
 
 function persistRateAndSync() {
   const base = Math.max(0, Number(document.getElementById("inpBase").value || 0));
