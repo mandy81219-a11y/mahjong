@@ -69,7 +69,7 @@ input, select {
   font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap;
   box-shadow: 0 2px 0 #b89b7c;
 }
-.btn-soft:disabled { opacity: 0.42; cursor: not-allowed; box-shadow: none; }
+.btn-soft:disabled { opacity: 0.38; cursor: not-allowed; box-shadow: none; }
 .btn-soft.muted-audio { background: #e2d8ce; color: #7a604d; opacity: 0.78; }
 .btn-soft.hot {
   background: linear-gradient(180deg, #fb923c, var(--hot)); color: #fff;
@@ -128,7 +128,6 @@ input, select {
 .badge-t { background: #ea580c; color: #fff; font-size: 9px; padding: 0 5px; border-radius: 999px; margin-left: 3px; font-weight: 900; }
 .badge-w { background: #674126; color: #fff; font-size: 9px; padding: 0 4px; border-radius: 4px; margin-left: 3px; font-weight: 900; }
 
-/* 其他家明牌外露列（吃/碰/槓/花牌） */
 .seat-exposed {
   display: flex; flex-wrap: wrap; gap: 2px; align-items: center;
   background: rgba(255,250,243,0.88); border: 1px solid #d5be9f; border-radius: 8px;
@@ -164,13 +163,22 @@ input, select {
   font-size: 11px; font-weight: 800; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px;
 }
 .turn-pill { background: var(--turn-border); color: #fff; padding: 1px 8px; border-radius: 999px; border: 1.5px solid #fff; }
-.shot-badge {
-  display: none; position: absolute; right: 8px; top: 34px; z-index: 15;
-  background: rgba(58,40,28,0.92); color: #fff8ed; border: 1.5px solid #f3d2a8;
-  border-radius: 10px; padding: 3px 7px; font-size: 10px; font-weight: 800;
-  pointer-events: none; box-shadow: 0 4px 10px rgba(0,0,0,0.22);
+
+.center-spotlight {
+  display: none; position: absolute; left: 50%; top: 54%; transform: translate(-50%, -50%) scale(0.95);
+  z-index: 25; background: rgba(255, 250, 243, 0.98); border: 3px solid #ea580c;
+  border-radius: 16px; padding: 8px 14px; box-shadow: 0 12px 28px rgba(58,40,28,0.35);
+  flex-direction: column; align-items: center; gap: 4px; pointer-events: none;
+  animation: popSpot 0.2s ease-out forwards;
 }
-.shot-badge.show { display: block; }
+.center-spotlight.show { display: flex; }
+.center-spotlight .spot-label { font-size: 11px; font-weight: 900; color: #9a3412; white-space: nowrap; }
+.center-spotlight .mj-tile { width: 52px; height: 70px; cursor: default; }
+@keyframes popSpot {
+  from { transform: translate(-50%, -50%) scale(0.75); opacity: 0.3; }
+  to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+
 .discards {
   flex: 1 1 auto; min-height: 0; width: 100%;
   display: grid; grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
@@ -240,10 +248,19 @@ input, select {
   .mj-tile::before { inset: 0 0 4px 0; }
   .hand-staged-right { margin-left: 0 !important; }
 }
+
 @media (orientation: landscape) {
-  .m31-table { grid-template-rows: auto minmax(0, 1.4fr) auto; }
-  .mj-tile { width: 36px; height: 50px; }
-  .mj-tile.discard-tile { width: 34px; height: 46px; }
+  .m31-table { grid-template-rows: auto minmax(98px, 1fr) auto; gap: 3px; padding: 4px; }
+  .seat-top-area .seat-wrap { max-width: 280px; }
+  .seat-mid-area { grid-template-columns: minmax(96px, 136px) minmax(0, 1fr) minmax(96px, 136px); gap: 4px; }
+  .p-card svg.pig { width: 22px; height: 22px; }
+  .seat-exposed { max-height: 30px; }
+  .center-board { padding: 3px 6px; gap: 3px; min-height: 98px; }
+  .discards { grid-template-columns: repeat(auto-fill, minmax(32px, 1fr)); gap: 3px; min-height: 62px; }
+  .mj-tile { width: 34px; height: 46px; }
+  .mj-tile.discard-tile { width: 32px; height: 42px; }
+  .hand-row-wrap { padding: 4px 5px 3px; }
+  .actions .btn-soft { padding: 3px 7px; font-size: 10px; min-height: 26px; }
 }
 
 .modal-bg { position: fixed; inset: 0; background: rgba(58,40,28,0.58); display: none; align-items: center; justify-content: center; padding: 12px; z-index: 99; }
@@ -262,7 +279,7 @@ input, select {
   <div class="card">
     <div>
       <h1>奶茶豬・台灣16張麻將</h1>
-      <div class="subtitle">6種童趣小豬・抓位補花・四家明牌外露・嚴格出牌規矩</div>
+      <div class="subtitle">系統判定聽牌與胡牌・6種童趣小豬・童趣語音・橫屏海底牌完整呈現</div>
       <div class="field">
         <label for="inpName">暱稱</label>
         <input id="inpName" type="text" maxlength="10" placeholder="例如：Mandy" />
@@ -270,114 +287,77 @@ input, select {
       <div class="field">
         <label>奶茶豬頭像（6種童趣表情）</label>
         <div id="avatarGrid" class="avatar-grid">
-          <!-- 1. 噓～害羞小豬 -->
           <button type="button" class="avatar-btn active" data-pig="0" title="噓～小豬">
             <svg viewBox="0 0 100 100">
-              <defs>
-                <radialGradient id="pigPink" cx="45%" cy="35%" r="65%">
-                  <stop offset="0%" stop-color="#fff4f6"/>
-                  <stop offset="100%" stop-color="#ffd9e2"/>
-                </radialGradient>
-              </defs>
+              <defs><radialGradient id="pigPink" cx="45%" cy="35%" r="65%"><stop offset="0%" stop-color="#fff4f6"/><stop offset="100%" stop-color="#ffd9e2"/></radialGradient></defs>
               <path d="M22 30 C14 26 12 36 18 44 C22 40 26 36 28 32 Z" fill="#ffd1dc" stroke="#d8a3ad" stroke-width="2" stroke-linejoin="round"/>
               <path d="M78 30 C86 26 88 36 82 44 C78 40 74 36 72 32 Z" fill="#ffd1dc" stroke="#d8a3ad" stroke-width="2" stroke-linejoin="round"/>
               <ellipse cx="50" cy="54" rx="33" ry="30" fill="url(#pigPink)" stroke="#d8a3ad" stroke-width="2"/>
               <ellipse cx="28" cy="60" rx="7" ry="4.5" fill="#ffb6c6" opacity="0.7"/>
               <ellipse cx="72" cy="60" rx="7" ry="4.5" fill="#ffb6c6" opacity="0.7"/>
-              <circle cx="34" cy="52" r="3.8" fill="#4a3022"/>
-              <circle cx="33" cy="51" r="1.2" fill="#fff"/>
-              <circle cx="66" cy="52" r="3.8" fill="#4a3022"/>
-              <circle cx="65" cy="51" r="1.2" fill="#fff"/>
+              <circle cx="34" cy="52" r="3.8" fill="#4a3022"/><circle cx="33" cy="51" r="1.2" fill="#fff"/>
+              <circle cx="66" cy="52" r="3.8" fill="#4a3022"/><circle cx="65" cy="51" r="1.2" fill="#fff"/>
               <ellipse cx="50" cy="59" rx="11.5" ry="8.5" fill="#ffc2d0" stroke="#e5a3b2" stroke-width="1.5"/>
-              <ellipse cx="46.5" cy="58.5" rx="1.6" ry="2.4" fill="#c77d8c"/>
-              <ellipse cx="53.5" cy="58.5" rx="1.6" ry="2.4" fill="#c77d8c"/>
+              <ellipse cx="46.5" cy="58.5" rx="1.6" ry="2.4" fill="#c77d8c"/><ellipse cx="53.5" cy="58.5" rx="1.6" ry="2.4" fill="#c77d8c"/>
               <path d="M32 79 C32 71 68 71 68 79 L68 92 L32 92 Z" fill="#ffe6ec" stroke="#d8a3ad" stroke-width="1.8"/>
               <path d="M47 64 C47 60 53 60 53 64 L53 80 C53 83 47 83 47 80 Z" fill="#ffeef2" stroke="#d8a3ad" stroke-width="1.8"/>
             </svg>
           </button>
-          <!-- 2. 翻滾開心小豬 -->
           <button type="button" class="avatar-btn" data-pig="1" title="翻滾小豬">
             <svg viewBox="0 0 100 100">
               <path d="M16 32 Q22 22 32 20" fill="none" stroke="#c89e93" stroke-width="2.2" stroke-linecap="round"/>
-              <path d="M12 38 Q16 31 24 28" fill="none" stroke="#c89e93" stroke-width="1.8" stroke-linecap="round"/>
               <path d="M84 68 Q78 78 68 82" fill="none" stroke="#c89e93" stroke-width="2.2" stroke-linecap="round"/>
               <g transform="rotate(-24 50 52)">
                 <path d="M26 24 C18 20 16 30 22 36 Z" fill="#ffd1dc" stroke="#d8a3ad" stroke-width="1.8"/>
                 <path d="M70 24 C78 20 80 30 74 36 Z" fill="#ffd1dc" stroke="#d8a3ad" stroke-width="1.8"/>
                 <ellipse cx="50" cy="54" rx="28" ry="32" fill="#ffe8ee" stroke="#d8a3ad" stroke-width="2"/>
-                <ellipse cx="32" cy="48" rx="5.5" ry="3.5" fill="#ffb6c6" opacity="0.7"/>
-                <ellipse cx="64" cy="48" rx="5.5" ry="3.5" fill="#ffb6c6" opacity="0.7"/>
-                <circle cx="38" cy="42" r="3.4" fill="#4a3022"/>
-                <circle cx="60" cy="42" r="3.4" fill="#4a3022"/>
+                <ellipse cx="32" cy="48" rx="5.5" ry="3.5" fill="#ffb6c6" opacity="0.7"/><ellipse cx="64" cy="48" rx="5.5" ry="3.5" fill="#ffb6c6" opacity="0.7"/>
+                <circle cx="38" cy="42" r="3.4" fill="#4a3022"/><circle cx="60" cy="42" r="3.4" fill="#4a3022"/>
                 <ellipse cx="49" cy="48" rx="9" ry="6.5" fill="#ffc2d0" stroke="#e5a3b2" stroke-width="1.3"/>
-                <circle cx="46.5" cy="48" r="1.4" fill="#c77d8c"/>
-                <circle cx="51.5" cy="48" r="1.4" fill="#c77d8c"/>
-                <ellipse cx="26" cy="60" rx="5" ry="4" fill="#ffd1dc" stroke="#d8a3ad" stroke-width="1.5"/>
-                <ellipse cx="72" cy="62" rx="5" ry="4" fill="#ffd1dc" stroke="#d8a3ad" stroke-width="1.5"/>
-                <ellipse cx="38" cy="83" rx="6" ry="4.5" fill="#ffd1dc" stroke="#d8a3ad" stroke-width="1.5"/>
-                <ellipse cx="62" cy="83" rx="6" ry="4.5" fill="#ffd1dc" stroke="#d8a3ad" stroke-width="1.5"/>
+                <circle cx="46.5" cy="48" r="1.4" fill="#c77d8c"/><circle cx="51.5" cy="48" r="1.4" fill="#c77d8c"/>
+                <ellipse cx="26" cy="60" rx="5" ry="4" fill="#ffd1dc" stroke="#d8a3ad" stroke-width="1.5"/><ellipse cx="72" cy="62" rx="5" ry="4" fill="#ffd1dc" stroke="#d8a3ad" stroke-width="1.5"/>
+                <ellipse cx="38" cy="83" rx="6" ry="4.5" fill="#ffd1dc" stroke="#d8a3ad" stroke-width="1.5"/><ellipse cx="62" cy="83" rx="6" ry="4.5" fill="#ffd1dc" stroke="#d8a3ad" stroke-width="1.5"/>
               </g>
             </svg>
           </button>
-          <!-- 3. 打盹吹泡泡小豬 -->
           <button type="button" class="avatar-btn" data-pig="2" title="睡覺小豬">
             <svg viewBox="0 0 100 100">
-              <circle cx="18" cy="28" r="3" fill="#6b8eb8"/>
-              <circle cx="16" cy="40" r="2.2" fill="#6b8eb8"/>
+              <circle cx="18" cy="28" r="3" fill="#6b8eb8"/><circle cx="16" cy="40" r="2.2" fill="#6b8eb8"/>
               <path d="M24 30 C16 26 14 36 20 44 C24 40 28 36 30 32 Z" fill="#ffd1dc" stroke="#d8a3ad" stroke-width="2"/>
               <path d="M76 30 C84 26 86 36 80 44 C76 40 72 36 70 32 Z" fill="#ffd1dc" stroke="#d8a3ad" stroke-width="2"/>
               <ellipse cx="50" cy="54" rx="33" ry="30" fill="#ffe8ee" stroke="#d8a3ad" stroke-width="2"/>
-              <ellipse cx="29" cy="60" rx="7" ry="4.5" fill="#ffb6c6" opacity="0.7"/>
-              <ellipse cx="71" cy="60" rx="7" ry="4.5" fill="#ffb6c6" opacity="0.7"/>
+              <ellipse cx="29" cy="60" rx="7" ry="4.5" fill="#ffb6c6" opacity="0.7"/><ellipse cx="71" cy="60" rx="7" ry="4.5" fill="#ffb6c6" opacity="0.7"/>
               <path d="M30 53 Q36 58 42 53" fill="none" stroke="#4a3022" stroke-width="2.6" stroke-linecap="round"/>
               <path d="M58 53 Q64 58 70 53" fill="none" stroke="#4a3022" stroke-width="2.6" stroke-linecap="round"/>
               <ellipse cx="50" cy="59" rx="11.5" ry="8.5" fill="#ffc2d0" stroke="#e5a3b2" stroke-width="1.5"/>
-              <ellipse cx="46.5" cy="58.5" rx="1.6" ry="2.2" fill="#c77d8c"/>
-              <ellipse cx="53.5" cy="58.5" rx="1.6" ry="2.2" fill="#c77d8c"/>
               <path d="M44 61 C36 60 22 65 24 73 C26 80 40 74 44 64 Z" fill="#d9f2ff" fill-opacity="0.88" stroke="#7fb9db" stroke-width="1.8"/>
-              <circle cx="31" cy="68" r="2.2" fill="#fff" opacity="0.8"/>
             </svg>
           </button>
-          <!-- 4. 疑惑問號小豬 -->
           <button type="button" class="avatar-btn" data-pig="3" title="疑惑小豬">
             <svg viewBox="0 0 100 100">
-              <text x="80" y="34" text-anchor="middle" font-size="26" font-weight="900" fill="#5b84b1" font-family="sans-serif">?</text>
+              <text x="80" y="34" text-anchor="middle" font-size="26" font-weight="900" fill="#5b84b1">?</text>
               <path d="M22 30 C14 26 12 36 18 44 C22 40 26 36 28 32 Z" fill="#ffd1dc" stroke="#d8a3ad" stroke-width="2"/>
               <path d="M74 30 C82 26 84 36 78 44 C74 40 70 36 68 32 Z" fill="#ffd1dc" stroke="#d8a3ad" stroke-width="2"/>
               <ellipse cx="48" cy="54" rx="32" ry="29" fill="#ffe8ee" stroke="#d8a3ad" stroke-width="2"/>
-              <ellipse cx="27" cy="60" rx="6.5" ry="4.2" fill="#ffb6c6" opacity="0.7"/>
-              <ellipse cx="69" cy="60" rx="6.5" ry="4.2" fill="#ffb6c6" opacity="0.7"/>
-              <circle cx="33" cy="52" r="3.8" fill="#4a3022"/>
-              <circle cx="32" cy="51" r="1.2" fill="#fff"/>
-              <circle cx="63" cy="52" r="3.8" fill="#4a3022"/>
-              <circle cx="62" cy="51" r="1.2" fill="#fff"/>
+              <ellipse cx="27" cy="60" rx="6.5" ry="4.2" fill="#ffb6c6" opacity="0.7"/><ellipse cx="69" cy="60" rx="6.5" ry="4.2" fill="#ffb6c6" opacity="0.7"/>
+              <circle cx="33" cy="52" r="3.8" fill="#4a3022"/><circle cx="63" cy="52" r="3.8" fill="#4a3022"/>
               <ellipse cx="48" cy="59" rx="11" ry="8" fill="#ffc2d0" stroke="#e5a3b2" stroke-width="1.5"/>
-              <ellipse cx="44.5" cy="58.5" rx="1.5" ry="2.2" fill="#c77d8c"/>
-              <ellipse cx="51.5" cy="58.5" rx="1.5" ry="2.2" fill="#c77d8c"/>
               <path d="M32 79 C32 72 64 72 64 79 L64 92 L32 92 Z" fill="#ffe6ec" stroke="#d8a3ad" stroke-width="1.8"/>
               <ellipse cx="58" cy="73" rx="6.5" ry="5.5" fill="#ffeef2" stroke="#d8a3ad" stroke-width="1.8"/>
             </svg>
           </button>
-          <!-- 5. 元氣愛心小豬 -->
           <button type="button" class="avatar-btn" data-pig="4" title="愛心小豬">
             <svg viewBox="0 0 100 100">
               <path d="M80 28 C76 22 68 25 72 32 L80 39 L88 32 C92 25 84 22 80 28 Z" fill="#ff8fab"/>
               <path d="M22 30 C14 26 12 36 18 44 C22 40 26 36 28 32 Z" fill="#ffd1dc" stroke="#d8a3ad" stroke-width="2"/>
               <path d="M74 30 C82 26 84 36 78 44 C74 40 70 36 68 32 Z" fill="#ffd1dc" stroke="#d8a3ad" stroke-width="2"/>
               <ellipse cx="48" cy="55" rx="32" ry="29" fill="#ffe8ee" stroke="#d8a3ad" stroke-width="2"/>
-              <ellipse cx="27" cy="60" rx="7" ry="4.5" fill="#ff9eb5" opacity="0.8"/>
-              <ellipse cx="69" cy="60" rx="7" ry="4.5" fill="#ff9eb5" opacity="0.8"/>
-              <circle cx="33" cy="52" r="3.8" fill="#4a3022"/>
-              <circle cx="32" cy="51" r="1.2" fill="#fff"/>
-              <path d="M58 53 Q63 48 68 53" fill="none" stroke="#4a3022" stroke-width="2.8" stroke-linecap="round"/>
+              <ellipse cx="27" cy="60" rx="7" ry="4.5" fill="#ff9eb5" opacity="0.8"/><ellipse cx="69" cy="60" rx="7" ry="4.5" fill="#ff9eb5" opacity="0.8"/>
+              <circle cx="33" cy="52" r="3.8" fill="#4a3022"/><path d="M58 53 Q63 48 68 53" fill="none" stroke="#4a3022" stroke-width="2.8" stroke-linecap="round"/>
               <ellipse cx="48" cy="59" rx="11" ry="8" fill="#ffc2d0" stroke="#e5a3b2" stroke-width="1.5"/>
-              <ellipse cx="44.5" cy="58.5" rx="1.5" ry="2.2" fill="#c77d8c"/>
-              <ellipse cx="51.5" cy="58.5" rx="1.5" ry="2.2" fill="#c77d8c"/>
-              <ellipse cx="22" cy="74" rx="6" ry="5.5" fill="#ffeef2" stroke="#d8a3ad" stroke-width="1.8"/>
-              <ellipse cx="74" cy="74" rx="6" ry="5.5" fill="#ffeef2" stroke="#d8a3ad" stroke-width="1.8"/>
+              <ellipse cx="22" cy="74" rx="6" ry="5.5" fill="#ffeef2" stroke="#d8a3ad" stroke-width="1.8"/><ellipse cx="74" cy="74" rx="6" ry="5.5" fill="#ffeef2" stroke="#d8a3ad" stroke-width="1.8"/>
             </svg>
           </button>
-          <!-- 6. 蝴蝶結乖巧小豬 -->
           <button type="button" class="avatar-btn" data-pig="5" title="蝴蝶結小豬">
             <svg viewBox="0 0 100 100">
               <path d="M22 30 C14 26 12 36 18 44 C22 40 26 36 28 32 Z" fill="#ffd1dc" stroke="#d8a3ad" stroke-width="2"/>
@@ -386,15 +366,9 @@ input, select {
               <path d="M50 25 C60 16 68 22 60 31 Z" fill="#ff8fab" stroke="#d87a93" stroke-width="1.5"/>
               <circle cx="50" cy="25" r="3.5" fill="#ffc2d1" stroke="#d87a93" stroke-width="1.5"/>
               <ellipse cx="50" cy="55" rx="33" ry="30" fill="#ffe8ee" stroke="#d8a3ad" stroke-width="2"/>
-              <ellipse cx="28" cy="61" rx="7" ry="4.5" fill="#ffb6c6" opacity="0.75"/>
-              <ellipse cx="72" cy="61" rx="7" ry="4.5" fill="#ffb6c6" opacity="0.75"/>
-              <circle cx="34" cy="53" r="3.8" fill="#4a3022"/>
-              <circle cx="33" cy="52" r="1.2" fill="#fff"/>
-              <circle cx="66" cy="53" r="3.8" fill="#4a3022"/>
-              <circle cx="65" cy="52" r="1.2" fill="#fff"/>
+              <ellipse cx="28" cy="61" rx="7" ry="4.5" fill="#ffb6c6" opacity="0.75"/><ellipse cx="72" cy="61" rx="7" ry="4.5" fill="#ffb6c6" opacity="0.75"/>
+              <circle cx="34" cy="53" r="3.8" fill="#4a3022"/><circle cx="66" cy="53" r="3.8" fill="#4a3022"/>
               <ellipse cx="50" cy="60" rx="11.5" ry="8.5" fill="#ffc2d0" stroke="#e5a3b2" stroke-width="1.5"/>
-              <ellipse cx="46.5" cy="59.5" rx="1.6" ry="2.4" fill="#c77d8c"/>
-              <ellipse cx="53.5" cy="59.5" rx="1.6" ry="2.4" fill="#c77d8c"/>
               <path d="M46 72 Q50 75 54 72" fill="none" stroke="#c77d8c" stroke-width="2" stroke-linecap="round"/>
             </svg>
           </button>
@@ -407,7 +381,7 @@ input, select {
         <button id="btnJoinRoom" class="btn-soft">加入</button>
       </div>
     </div>
-    <div style="text-align:center;"><span class="status-pill">台灣麻將・完整整合版</span></div>
+    <div style="text-align:center;"><span class="status-pill">台灣麻將・系統判定聽胡</span></div>
   </div>
 </div>
 
@@ -415,7 +389,7 @@ input, select {
   <div class="topbar">
     <div><strong id="roomLabel">------</strong> <span id="rateBadge" class="rate-tag">50/20</span></div>
     <div class="topbar-actions">
-      <button id="btnSound" class="btn-soft">🔊可愛語音</button>
+      <button id="btnSound" class="btn-soft">🔊童趣語音</button>
       <button id="btnAddAI" class="btn-soft">補滿AI</button>
       <button id="btnDeal" class="btn-primary">抓位開局</button>
       <button id="btnTaiRef" class="btn-soft">台數速查</button>
@@ -441,7 +415,10 @@ input, select {
           <span id="exposedCountLabel">已露:0</span>
           <span id="lastDiscardLabel"></span>
         </div>
-        <div id="shotBadge" class="shot-badge">出牌</div>
+        <div id="centerSpotlight" class="center-spotlight">
+          <div id="spotLabel" class="spot-label">出牌</div>
+          <div id="spotTile"></div>
+        </div>
         <div id="discards" class="discards"></div>
       </div>
       <div class="side-seat" id="seatRight"></div>
@@ -458,8 +435,8 @@ input, select {
           <button id="btnChi" class="btn-soft">吃</button>
           <button id="btnPong" class="btn-soft">碰</button>
           <button id="btnKong" class="btn-soft">槓</button>
-          <button id="btnTing" class="btn-soft" style="background:#fde68a;">聽牌</button>
-          <button id="btnHu" class="btn-soft" style="background:#fed7aa;">胡</button>
+          <button id="btnTing" class="btn-soft" style="background:#fde68a;" disabled>聽牌</button>
+          <button id="btnHu" class="btn-soft" style="background:#fed7aa;" disabled>胡</button>
         </div>
       </div>
       <div class="hand-meta">
@@ -559,39 +536,47 @@ input, select {
     g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
     osc.connect(g); g.connect(ctx.destination); osc.start(now); osc.stop(now + dur + 0.02);
   }
+  function pickKidVoice() {
+    if (!("speechSynthesis" in window)) return null;
+    const voices = window.speechSynthesis.getVoices() || [];
+    const zh = voices.filter(v => /zh|cmn|TW|HK/i.test(v.lang || ""));
+    return zh.find(v => /mei|hsiao|girl|kid|child|yu|ting|female/i.test(v.name || "")) || zh[0] || null;
+  }
   function speakCute(text) {
     if (!soundEnabled || !("speechSynthesis" in window)) return;
     try {
       window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
-      u.lang = "zh-TW"; u.pitch = 1.48; u.rate = 1.12; u.volume = 0.92;
+      const voice = pickKidVoice();
+      if (voice) u.voice = voice;
+      u.lang = "zh-TW"; u.pitch = 1.92; u.rate = 1.24; u.volume = 0.96;
       window.speechSynthesis.speak(u);
     } catch (_) {}
   }
-  const TILE_SPEECH_NUM = { "1":"一","2":"二","3":"三","4":"四","5":"五","6":"六","7":"七","8":"八","9":"九" };
+  const TILE_SPEECH_NUM = { "1":"么","2":"兩","3":"三","4":"四","5":"五","6":"六","7":"七","8":"八","9":"九" };
   function tileToSpeech(tile) {
     if (!tile) return "";
-    if (tile.endsWith("萬") || tile.endsWith("筒") || tile.endsWith("條")) return (TILE_SPEECH_NUM[tile[0]] || tile[0]) + tile.slice(-1);
-    const map = { "東":"東風","南":"南風","西":"西風","北":"北風","中":"紅中","發":"發財","白":"白板" };
+    if (tile.endsWith("萬") || tile.endsWith("筒") || tile.endsWith("條")) return (TILE_SPEECH_NUM[tile[0]] || tile[0]) + tile.slice(-1) + "呀";
+    const map = { "東":"東風呀","南":"南風呀","西":"西風呀","北":"北風呀","中":"紅中呀","發":"發財呀","白":"白板呀" };
     return map[tile] || tile;
   }
   const SFX = {
-    click() { playTone(580, 0.05, "sine", 0.08, 0); },
-    dice() { playTone(420, 0.06, "triangle", 0.1, 0); playTone(620, 0.07, "triangle", 0.1, 0.07); playTone(820, 0.09, "sine", 0.11, 0.14); },
-    draw() { playTone(400, 0.06, "triangle", 0.1, 0); playTone(540, 0.05, "sine", 0.07, 0.04); },
-    flower() { playTone(880, 0.1, "sine", 0.13, 0); playTone(1174, 0.16, "sine", 0.11, 0.08); speakCute("補花囉"); },
-    discard(tile) { playTone(260, 0.08, "triangle", 0.17, 0); playTone(170, 0.06, "sine", 0.11, 0.02); if (tile) speakCute(tileToSpeech(tile)); },
-    meld(word) { playTone(520, 0.09, "triangle", 0.1, 0); playTone(780, 0.14, "sine", 0.13, 0.07); if (word) speakCute(word); },
-    ting() { playTone(740, 0.12, "sine", 0.13, 0); playTone(988, 0.18, "sine", 0.13, 0.1); speakCute("聽牌囉！"); },
-    hu() { playTone(523, 0.12, "triangle", 0.15, 0); playTone(659, 0.12, "triangle", 0.15, 0.1); playTone(784, 0.12, "triangle", 0.15, 0.2); playTone(1046, 0.3, "sine", 0.17, 0.3); speakCute("胡牌啦，好棒！"); },
-    drawGame() { playTone(350, 0.16, "sine", 0.11, 0); playTone(262, 0.26, "sine", 0.11, 0.15); speakCute("流局囉"); }
+    click() { playTone(680, 0.045, "sine", 0.08, 0); },
+    dice() { playTone(540, 0.05, "triangle", 0.1, 0); playTone(760, 0.06, "triangle", 0.1, 0.06); playTone(980, 0.08, "sine", 0.11, 0.12); },
+    draw() { playTone(520, 0.05, "triangle", 0.1, 0); playTone(720, 0.05, "sine", 0.07, 0.04); },
+    flower() { playTone(980, 0.09, "sine", 0.13, 0); playTone(1318, 0.15, "sine", 0.12, 0.07); speakCute("補花花囉"); },
+    discard(tile) { playTone(320, 0.07, "triangle", 0.15, 0); playTone(210, 0.05, "sine", 0.1, 0.02); if (tile) speakCute(tileToSpeech(tile)); },
+    meld(word) { playTone(640, 0.08, "triangle", 0.1, 0); playTone(960, 0.13, "sine", 0.13, 0.06); if (word) speakCute(word); },
+    ting() { playTone(880, 0.1, "sine", 0.13, 0); playTone(1174, 0.16, "sine", 0.13, 0.09); speakCute("聽牌牌囉！"); },
+    hu() { playTone(659, 0.1, "triangle", 0.15, 0); playTone(880, 0.1, "triangle", 0.15, 0.09); playTone(1046, 0.1, "triangle", 0.15, 0.18); playTone(1318, 0.28, "sine", 0.17, 0.28); speakCute("胡牌啦，好棒棒！"); },
+    drawGame() { playTone(440, 0.14, "sine", 0.1, 0); playTone(330, 0.22, "sine", 0.1, 0.13); speakCute("流局啦"); }
   };
   document.getElementById("btnSound").onclick = () => {
     soundEnabled = !soundEnabled;
     const btn = document.getElementById("btnSound");
-    btn.textContent = soundEnabled ? "🔊可愛語音" : "🔇靜音";
+    btn.textContent = soundEnabled ? "🔊童趣語音" : "🔇靜音";
     btn.classList.toggle("muted-audio", !soundEnabled);
-    if (soundEnabled) speakCute("語音開啟囉");
+    if (soundEnabled) speakCute("小朋友語音開囉");
   };
 
   const pigButtons = Array.from(document.querySelectorAll("#avatarGrid .avatar-btn"));
@@ -620,6 +605,104 @@ input, select {
     "9": [[24,24,9.5,"#2b6e4c"],[50,24,9.5,"#2b6e4c"],[76,24,9.5,"#2b6e4c"],[24,58,9.5,"#c62828"],[50,58,9.5,"#c62828"],[76,58,9.5,"#c62828"],[24,92,9.5,"#2b6e4c"],[50,92,9.5,"#2f4f6f"],[76,92,9.5,"#2b6e4c"]]
   };
 
+  function tileToCode(t) {
+    if (HONOR_ORDER[t]) return 30 + HONOR_ORDER[t];
+    const s = t.slice(-1), n = Number(t[0]);
+    if (s === "萬") return n;
+    if (s === "筒") return 10 + n;
+    if (s === "條") return 20 + n;
+    return -1;
+  }
+  function codeToTile(c) {
+    if (c >= 1 && c <= 9) return c + "萬";
+    if (c >= 11 && c <= 19) return (c - 10) + "筒";
+    if (c >= 21 && c <= 29) return (c - 20) + "條";
+    const h = { 31:"東",32:"南",33:"西",34:"北",35:"中",36:"發",37:"白" };
+    return h[c] || "";
+  }
+  const ALL_TILE_CODES = [1,2,3,4,5,6,7,8,9,11,12,13,14,15,16,17,18,19,21,22,23,24,25,26,27,28,29,31,32,33,34,35,36,37];
+
+  function canFormMelds(counts, neededMelds) {
+    if (neededMelds === 0) return counts.every(x => x === 0);
+    const idx = counts.findIndex(x => x > 0);
+    if (idx === -1) return false;
+    // 刻子
+    if (counts[idx] >= 3) {
+      counts[idx] -= 3;
+      if (canFormMelds(counts, neededMelds - 1)) { counts[idx] += 3; return true; }
+      counts[idx] += 3;
+    }
+    // 順子（僅萬/筒/條）
+    const suitBase = idx < 10 ? 0 : (idx < 20 ? 10 : (idx < 30 ? 20 : -1));
+    const rank = idx % 10;
+    if (suitBase !== -1 && rank >= 1 && rank <= 7 && counts[idx + 1] > 0 && counts[idx + 2] > 0) {
+      counts[idx]--; counts[idx + 1]--; counts[idx + 2]--;
+      if (canFormMelds(counts, neededMelds - 1)) { counts[idx]++; counts[idx + 1]++; counts[idx + 2]++; return true; }
+      counts[idx]++; counts[idx + 1]++; counts[idx + 2]++;
+    }
+    return false;
+  }
+
+  function isWinningTiles(tiles, meldCount) {
+    const codes = tiles.map(tileToCode).filter(c => c > 0);
+    const total = codes.length + (meldCount || 0) * 3;
+    if (total < 5 || (total - 2) % 3 !== 0) return false;
+    const neededMelds = (total - 2) / 3 - (meldCount || 0);
+    if (neededMelds < 0) return false;
+    const counts = new Array(38).fill(0);
+    codes.forEach(c => counts[c]++);
+    for (let c = 1; c <= 37; c++) {
+      if (counts[c] >= 2) {
+        counts[c] -= 2;
+        if (canFormMelds(counts, neededMelds)) return true;
+        counts[c] += 2;
+      }
+    }
+    return false;
+  }
+
+  /* 系統判定：是否已聽牌（含副露與花牌八仙過海例外） */
+  function canTingPlayer(player) {
+    if (!player) return false;
+    if ((player.flowers || []).length === 8) return true;
+    const hand = (player.hand || []).slice();
+    const meldCount = (player.melds || []).length;
+    if (!hand.length) return false;
+    // 若手牌為 3n+2（剛摸牌/吃碰後），檢查丟掉任一張後是否聽牌
+    if ((hand.length + meldCount * 3) % 3 === 2) {
+      for (let i = 0; i < hand.length; i++) {
+        const rem = hand.slice(); rem.splice(i, 1);
+        if (canTingHand(rem, meldCount)) return true;
+      }
+      return false;
+    }
+    return canTingHand(hand, meldCount);
+  }
+  function canTingHand(hand, meldCount) {
+    return ALL_TILE_CODES.some(code => {
+      const t = codeToTile(code);
+      return isWinningTiles(hand.concat([t]), meldCount);
+    });
+  }
+
+  /* 系統判定：是否可胡牌（自摸 或 放槍） */
+  function canHuPlayer(player, roomData, pid) {
+    if (!player) return { ok: false, type: "win", tile: "" };
+    if ((player.flowers || []).length === 8) return { ok: true, type: roomData?.turn === pid ? "zimo" : "win", tile: "" };
+    const hand = (player.hand || []).slice();
+    const meldCount = (player.melds || []).length;
+    // 自摸判定
+    if (roomData?.turn === pid && (Boolean(roomData.mustDiscard) || (hand.length + meldCount * 3) % 3 === 2)) {
+      if (isWinningTiles(hand, meldCount)) return { ok: true, type: "zimo", tile: "" };
+    }
+    // 放槍判定
+    const lastT = roomData?.lastDiscard;
+    if (lastT && roomData?.lastDiscardBy && roomData.lastDiscardBy !== pid) {
+      if (isWinningTiles(hand.concat([lastT]), meldCount)) return { ok: true, type: "win", tile: lastT };
+    }
+    return { ok: false, type: "win", tile: "" };
+  }
+
   function tileSortKey(t) {
     if (t.endsWith("萬")) return 100 + Number(t[0]);
     if (t.endsWith("筒")) return 200 + Number(t[0]);
@@ -645,7 +728,7 @@ input, select {
       if (n===2) return `<svg viewBox="0 0 100 120">${b(50,36,36,"#2f4f6f")}${b(50,84,36,"#2b6e4c")}</svg>`;
       if (n===3) return `<svg viewBox="0 0 100 120">${b(50,32,32,"#2b6e4c")}${b(30,84,34,"#2b6e4c")}${b(70,84,34,"#2b6e4c")}</svg>`;
       if (n===4) return `<svg viewBox="0 0 100 120">${b(30,36,34,"#2f4f6f")}${b(70,36,34,"#2b6e4c")}${b(30,84,34,"#2b6e4c")}${b(70,84,34,"#2f4f6f")}</svg>`;
-      if (n===5) return `<svg viewBox="0 0 100 120">${b(26,34,30,"#2b6e4c")}${b(74,34,30,"#2f4f6f")}${b(50,60,30,"#c62828")}${b(26,88,30,"#2f4f6f")}${b(74,88,30,"#2b6e4c")}</svg>`;
+      if (n===5) return `<svg viewBox="0 0 100 120">${b(26,34,30,"#2b6e4c")}${b(74,34,30,"#2f4f6f")}${b(50,60,30,"#c62828")}${b(26,88,30,"#2b6e4c")}${b(74,88,30,"#2f4f6f")}</svg>`;
       if (n===6) return `<svg viewBox="0 0 100 120">${b(26,36,34,"#2b6e4c")}${b(50,36,34,"#2b6e4c")}${b(74,36,34,"#2b6e4c")}${b(26,84,34,"#2b6e4c")}${b(50,84,34,"#2b6e4c")}${b(74,84,34,"#2b6e4c")}</svg>`;
       if (n===7) return `<svg viewBox="0 0 100 120">${b(50,24,26,"#c62828")}${b(26,60,26,"#2b6e4c")}${b(50,60,26,"#2b6e4c")}${b(74,60,26,"#2b6e4c")}${b(26,95,26,"#2f4f6f")}${b(50,95,26,"#2f4f6f")}${b(74,95,26,"#2b6e4c")}</svg>`;
       if (n===8) return `<svg viewBox="0 0 100 120">${b(26,34,26,"#2b6e4c")}${b(50,34,26,"#2b6e4c")}${b(74,34,26,"#2b6e4c")}${b(26,86,26,"#2f4f6f")}${b(50,86,26,"#2f4f6f")}${b(74,86,26,"#2b6e4c")}</svg>`;
@@ -671,7 +754,7 @@ input, select {
 
   const playerId = "p_" + Math.random().toString(36).slice(2, 8);
   let currentRoom = null, roomState = null, selectedTileIdx = null, isDiscarding = false;
-  let stagedRightIdx = null, stageTimer = null, aiTimer = null, aiTickTimer = null, shotTimer = null, dealTimer = null;
+  let stagedRightIdx = null, stageTimer = null, aiTimer = null, aiTickTimer = null, spotTimer = null, dealTimer = null;
   let pendingSeatOrder = null, pendingDealer = null;
 
   function buildDeck() {
@@ -741,11 +824,19 @@ input, select {
     return { tai, text: reasons.join("、") };
   }
 
-  function showShotBadge(actorName, tile) {
-    const el = document.getElementById("shotBadge");
-    el.textContent = actorName + " 出：" + tile; el.classList.add("show");
-    clearTimeout(shotTimer); shotTimer = setTimeout(() => el.classList.remove("show"), 900);
+  function showSpotlightThenDiscard(code, baseState, actorName, tile) {
+    const spot = document.getElementById("centerSpotlight");
+    document.getElementById("spotLabel").textContent = actorName + " 出：" + tile;
+    document.getElementById("spotTile").replaceChildren(createTileEl(tile, ""));
+    spot.classList.add("show");
+    clearTimeout(spotTimer);
+    spotTimer = setTimeout(() => {
+      spot.classList.remove("show");
+      const discards = (baseState.discards || []).concat([tile]);
+      writeRoom(code, Object.assign({}, baseState, { discards }));
+    }, 1000);
   }
+
   function scheduleRightStageReturn() {
     clearTimeout(stageTimer);
     stageTimer = setTimeout(() => { stagedRightIdx = null; if (roomState) renderRoom(roomState); }, 1400);
@@ -793,20 +884,16 @@ input, select {
           ai.hand.push(drawn);
         }
         const drop = ai.hand.splice(Math.floor(Math.random() * ai.hand.length), 1)[0];
-        const discards = (roomState.discards || []).concat([drop]);
         const nextId = ids[(ids.indexOf(s.turn) + 1) % ids.length] || playerId;
         let nextMustDiscard = false;
         if (players[nextId] && !players[nextId].isAI && deck.length && ((players[nextId].hand || []).length % 3 === 1)) {
           const auto = drawNonFlower(deck, players[nextId], false);
           if (auto) { players[nextId].hand.push(auto); stagedRightIdx = players[nextId].hand.length - 1; nextMustDiscard = true; SFX.draw(); scheduleRightStageReturn(); }
         }
-        SFX.discard(drop); showShotBadge(ai.name, drop);
-        const nextState = Object.assign({}, roomState, { deck, players, discards, turn: nextId, mustDiscard: nextMustDiscard, lastDiscard: drop, lastDiscardBy: s.turn });
-        if (players[playerId] && players[playerId].isTing && (nextId === playerId || drop)) {
-          const calc = calcTai(players[playerId], ids.indexOf(playerId), roomState.wind || "東風東局", nextId === playerId, nextId === playerId ? null : drop);
-          if (calc.tai >= 2 && Math.random() < 0.18) { writeRoom(code, nextState); SFX.hu(); openAutoHuModal(nextId === playerId ? "zimo" : "win", s.turn, calc); return; }
-        }
-        writeRoom(code, nextState);
+        SFX.discard(drop);
+        const pendingState = Object.assign({}, roomState, { deck, players, turn: nextId, mustDiscard: nextMustDiscard, lastDiscard: drop, lastDiscardBy: s.turn });
+        roomState = pendingState; saveRoom(code, pendingState); renderRoom(pendingState);
+        showSpotlightThenDiscard(code, pendingState, ai.name, drop);
       }, 5000);
     }
   }
@@ -832,12 +919,13 @@ input, select {
     isDiscarding = true;
     const tile = hand.splice(idx, 1)[0];
     selectedTileIdx = null; stagedRightIdx = null; players[playerId].hand = hand;
-    const discards = (roomState.discards || []).concat([tile]);
     const ids = roomState.seatOrder && roomState.seatOrder.length ? roomState.seatOrder.filter(id => players[id]) : Object.keys(players);
     const nextId = ids[(ids.indexOf(playerId) + 1) % ids.length] || playerId;
-    SFX.discard(tile); showShotBadge(players[playerId].name, tile);
-    writeRoom(currentRoom, Object.assign({}, roomState, { players, discards, turn: nextId, mustDiscard: false, lastDiscard: tile, lastDiscardBy: playerId }));
-    setTimeout(() => { isDiscarding = false; }, 160);
+    SFX.discard(tile);
+    const pendingState = Object.assign({}, roomState, { players, turn: nextId, mustDiscard: false, lastDiscard: tile, lastDiscardBy: playerId });
+    roomState = pendingState; saveRoom(currentRoom, pendingState); renderRoom(pendingState);
+    showSpotlightThenDiscard(currentRoom, pendingState, players[playerId].name, tile);
+    setTimeout(() => { isDiscarding = false; }, 180);
   }
 
   function renderSeatWrap(entry, windChar, turnId, dealerId, isSelf) {
@@ -849,7 +937,6 @@ input, select {
     card.className = "p-card" + (pid === turnId ? " turn" : "");
     const fl = p.flowers || [], melds = p.melds || [];
     card.innerHTML = (p.avatar || "") + `<div class="p-info"><span class="p-name-row"><strong>${p.name}</strong>${windChar?`<span class="badge-w">${windChar}</span>`:""}${pid===dealerId?'<span class="badge-d">莊</span>':""}${p.isTing?'<span class="badge-t">聽</span>':""}</span><span>${p.score||0}元・${(p.hand||[]).length}張</span><span class="p-flowers">副:${melds.length} 花:${fl.length}</span></div>`;
-    card.title = `${p.name}｜副露：${melds.join("、") || "無"}｜花牌：${fl.join("") || "無"}`;
     wrap.appendChild(card);
 
     if (!isSelf && (melds.length || fl.length)) {
@@ -885,7 +972,7 @@ input, select {
     const tp = data.players && data.players[data.turn];
     if (tp && !tp.isAI) document.getElementById("turnLabel").textContent = "輪到:" + tp.name;
     const discards = data.discards || [];
-    document.getElementById("lastDiscardLabel").textContent = discards.length ? "最新:" + discards[discards.length - 1] : "";
+    document.getElementById("lastDiscardLabel").textContent = discards.length ? "海底:" + discards[discards.length - 1] : "";
     const discEl = document.getElementById("discards");
     discEl.innerHTML = discards.length ? "" : '<div class="discards-empty">海底尚無棄牌</div>';
     discards.slice(-48).forEach(t => discEl.appendChild(createTileEl(t, "discard-tile")));
@@ -897,11 +984,19 @@ input, select {
 
     const allowDraw = canMyDraw(data);
     const allowDiscard = canMyDiscard(data);
+    const tingReady = Boolean(me && (me.isTing || canTingPlayer(me)));
+    const huCheck = canHuPlayer(me, data, playerId);
+
     document.getElementById("btnDraw").disabled = !allowDraw;
     document.getElementById("btnDiscard").disabled = !allowDiscard;
-    document.getElementById("tingHint").textContent = me?.isTing
-      ? "已聽牌・符合胡牌將自動胡牌"
-      : (allowDiscard ? "你的回合：點1下選牌・點2下出牌" : (allowDraw ? "請先按「摸牌」" : "等待其他家出牌中…"));
+    document.getElementById("btnTing").disabled = !tingReady;
+    document.getElementById("btnTing").classList.toggle("hot", Boolean(me && !me.isTing && tingReady));
+    document.getElementById("btnHu").disabled = !huCheck.ok;
+    document.getElementById("btnHu").classList.toggle("hot", huCheck.ok);
+
+    document.getElementById("tingHint").textContent = huCheck.ok
+      ? (huCheck.type === "zimo" ? "系統判定可自摸胡牌！" : `系統判定可胡 ${huCheck.tile}！`)
+      : (me?.isTing ? "已聽牌・等待胡牌" : (tingReady ? "已達聽牌條件，可按「聽牌」" : "系統判定尚未聽牌／胡牌"));
 
     const frontGroup = document.getElementById("frontGroup");
     const frontItems = [];
@@ -919,6 +1014,7 @@ input, select {
     document.getElementById("btnKong").classList.toggle("hot", canKong);
 
     const alerts = [];
+    if (huCheck.ok) alerts.push(huCheck.type === "zimo" ? "可自摸" : "可胡 " + huCheck.tile);
     if (me?.isTing) alerts.push("聽牌中");
     if (data.mustDiscard && data.turn === playerId) alerts.push("吃碰槓後需先出牌");
     if (canChi) alerts.push("可吃 " + lastT);
@@ -972,7 +1068,7 @@ input, select {
     document.getElementById("diceDisplay").textContent = `${faces[d1]} ${faces[d2]}（${d1+d2}點）`;
     document.getElementById("seatResultBox").textContent = shuffled.map((id, i) => `${SEAT_WINDS[i]}風位：${roomState.players[id].name}${i===0?"（莊家）":""}`).join("\n");
     document.getElementById("seatDiceModal").style.display = "flex";
-    speakCute(`擲出${d1+d2}點，${roomState.players[pendingDealer].name}坐莊`);
+    speakCute(`擲出${d1+d2}點呀，${roomState.players[pendingDealer].name}坐莊`);
   }
   document.getElementById("btnReRollSeat").onclick = rollSeatGrab;
 
@@ -985,7 +1081,7 @@ input, select {
     const dealer = pendingDealer || pendingSeatOrder[0];
     pendingSeatOrder.forEach(pid => { players[pid].hand = []; players[pid].flowers = []; players[pid].melds = []; players[pid].isTing = false; });
 
-    let round = 0; speakCute("開始抓牌！");
+    let round = 0; speakCute("開始抓牌囉！");
     const drawStep = () => {
       if (round < 4) {
         SFX.draw();
@@ -1021,18 +1117,6 @@ input, select {
     document.getElementById("loserWrap").style.display = "none";
     document.getElementById("inpTai").value = 0;
     document.getElementById("settlePreview").textContent = "流局不扣分";
-    document.getElementById("settleModal").style.display = "flex";
-  }
-  function openAutoHuModal(type, loserId, calc) {
-    const ps = Object.entries(roomState?.players || {});
-    const sw = document.getElementById("selWinner"), sl = document.getElementById("selLoser");
-    sw.innerHTML = ""; sl.innerHTML = "";
-    ps.forEach(([id, p], i) => { sw.add(new Option(p.name, id, i===0, id===playerId)); sl.add(new Option(p.name, id, i===1, id===loserId)); });
-    document.getElementById("settleTitle").textContent = "聽牌自動胡牌！";
-    document.getElementById("settleDetail").textContent = "台數明細：" + calc.text;
-    document.getElementById("selType").value = type;
-    document.getElementById("loserWrap").style.display = type === "win" ? "block" : "none";
-    document.getElementById("inpTai").value = calc.tai; updatePreview();
     document.getElementById("settleModal").style.display = "flex";
   }
   function updatePreview() {
@@ -1094,7 +1178,7 @@ input, select {
     if (!combos) return;
     combos.forEach(t => { const i = hand.indexOf(t); if (i !== -1) hand.splice(i, 1); });
     players[playerId].melds = (players[playerId].melds || []).concat(["吃" + combos.join("") + lastT]);
-    stagedRightIdx = hand.length ? hand.length - 1 : null; SFX.meld("吃！"); scheduleRightStageReturn();
+    stagedRightIdx = hand.length ? hand.length - 1 : null; SFX.meld("吃呀！"); scheduleRightStageReturn();
     writeRoom(currentRoom, Object.assign({}, roomState, { players, discards: (roomState.discards || []).slice(0, -1), turn: playerId, mustDiscard: true, lastDiscard: "", lastDiscardBy: "" }));
   };
   document.getElementById("btnPong").onclick = () => {
@@ -1102,7 +1186,7 @@ input, select {
     if (!lastT || roomState.lastDiscardBy === playerId || hand.filter(t => t === lastT).length < 2) return alert("無法碰");
     let rm = 0; players[playerId].hand = hand.filter(t => (t === lastT && rm < 2) ? (rm++, false) : true);
     players[playerId].melds = (players[playerId].melds || []).concat(["碰" + lastT]);
-    stagedRightIdx = players[playerId].hand.length ? players[playerId].hand.length - 1 : null; SFX.meld("碰！"); scheduleRightStageReturn();
+    stagedRightIdx = players[playerId].hand.length ? players[playerId].hand.length - 1 : null; SFX.meld("碰呀！"); scheduleRightStageReturn();
     writeRoom(currentRoom, Object.assign({}, roomState, { players, discards: (roomState.discards || []).slice(0, -1), turn: playerId, mustDiscard: true, lastDiscard: "", lastDiscardBy: "" }));
   };
   document.getElementById("btnKong").onclick = () => {
@@ -1112,9 +1196,12 @@ input, select {
     players[playerId].melds = (players[playerId].melds || []).concat(["槓" + lastT]);
     const rep = drawNonFlower(deck, players[playerId], false);
     if (rep) { players[playerId].hand.push(rep); stagedRightIdx = players[playerId].hand.length - 1; scheduleRightStageReturn(); }
-    SFX.meld("槓！"); writeRoom(currentRoom, Object.assign({}, roomState, { deck, players, discards: (roomState.discards || []).slice(0, -1), turn: playerId, mustDiscard: true, lastDiscard: "", lastDiscardBy: "" }));
+    SFX.meld("槓呀！"); writeRoom(currentRoom, Object.assign({}, roomState, { deck, players, discards: (roomState.discards || []).slice(0, -1), turn: playerId, mustDiscard: true, lastDiscard: "", lastDiscardBy: "" }));
   };
   document.getElementById("btnTing").onclick = () => {
+    const me = roomState?.players?.[playerId];
+    if (!me) return;
+    if (!me.isTing && !canTingPlayer(me)) return alert("系統判定尚未聽牌");
     const players = JSON.parse(JSON.stringify(roomState.players || {}));
     players[playerId].isTing = !players[playerId].isTing;
     if (players[playerId].isTing) SFX.ting(); else SFX.click();
@@ -1124,16 +1211,19 @@ input, select {
   document.getElementById("btnLeaveRoom").onclick = () => { stopAITimers(); location.reload(); };
 
   document.getElementById("btnHu").onclick = () => {
+    const me = roomState?.players?.[playerId];
+    const huCheck = canHuPlayer(me, roomState, playerId);
+    if (!huCheck.ok) return alert("系統判定尚未達胡牌條件");
     SFX.hu();
     const ps = Object.entries(roomState?.players || {});
     const sw = document.getElementById("selWinner"), sl = document.getElementById("selLoser");
     sw.innerHTML = ""; sl.innerHTML = "";
-    ps.forEach(([id, p], i) => { sw.add(new Option(p.name, id, i===0, id===playerId)); sl.add(new Option(p.name, id, i===1, i===1)); });
-    const me = roomState?.players?.[playerId];
-    const calc = me ? calcTai(me, ps.findIndex(([id])=>id===playerId), roomState.wind || "東風東局", false, null) : { tai: 1, text: "基本台 +1" };
-    document.getElementById("settleTitle").textContent = "本局結算";
+    ps.forEach(([id, p], i) => { sw.add(new Option(p.name, id, i===0, id===playerId)); sl.add(new Option(p.name, id, i===1, id===roomState?.lastDiscardBy)); });
+    const calc = calcTai(me, ps.findIndex(([id])=>id===playerId), roomState.wind || "東風東局", huCheck.type === "zimo", huCheck.tile || null);
+    document.getElementById("settleTitle").textContent = huCheck.type === "zimo" ? "自摸結算" : "放槍胡牌結算";
     document.getElementById("settleDetail").textContent = "自動估算：" + calc.text;
-    document.getElementById("selType").value = "win"; document.getElementById("inpTai").value = calc.tai; updatePreview();
+    document.getElementById("selType").value = huCheck.type;
+    document.getElementById("inpTai").value = calc.tai; updatePreview();
     document.getElementById("settleModal").style.display = "flex";
   };
   ["selType","inpBase","inpPerTai","inpTai"].forEach(id => document.getElementById(id).addEventListener("input", updatePreview));
