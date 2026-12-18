@@ -109,57 +109,44 @@ input, select {
 
 .m31-table {
   position: relative; flex: 1 1 auto; min-height: 0; width: 100%;
-  display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 3px;
+  display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 2px;
   background: radial-gradient(circle at 50% 45%, #f5e8d8 0%, var(--table) 65%, var(--table-dark) 100%);
   border: 2.5px solid var(--table-edge); border-radius: 13px; padding: 3px; overflow: hidden;
   box-shadow: inset 0 0 20px rgba(86,53,30,0.2);
 }
 
-.seat-wrap { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+/* 精簡人物框＋放大角色 */
+.seat-wrap { display: flex; flex-direction: column; min-width: 0; }
 .p-card {
-  background: var(--bg-card); border: 1.5px solid #dcc6ae; border-radius: 9px;
-  padding: 2px 5px; display: flex; align-items: center; gap: 4px; font-size: 10px; min-width: 0;
+  background: rgba(255,250,243,0.94); border: 1.5px solid #d6bea3; border-radius: 999px;
+  padding: 2px 7px 2px 3px; display: flex; align-items: center; gap: 5px; font-size: 10px; min-width: 0;
   box-shadow: 0 2px 0 #c5ab8e; cursor: pointer;
 }
 .p-card.turn {
   border: 2.5px solid var(--turn-border); background: var(--turn-bg);
   box-shadow: 0 0 0 1px #0369a1, 0 0 8px rgba(14,165,233,0.55);
 }
-.p-card svg.pig { width: 22px; height: 22px; flex: 0 0 auto; }
+.p-card svg.pig { width: 30px; height: 30px; flex: 0 0 auto; }
 .p-info { display: flex; flex-direction: column; line-height: 1.1; min-width: 0; }
 .p-name-row { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 10px; }
-.p-flowers { font-size: 8.5px; color: #2b6e4c; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.p-score-row { font-size: 9px; color: var(--muted); font-weight: 700; white-space: nowrap; }
 .badge-d { background: #dc2626; color: #fff; font-size: 8px; padding: 0 3px; border-radius: 3px; margin-left: 2px; font-weight: 900; }
 .badge-t { background: #ea580c; color: #fff; font-size: 8px; padding: 0 4px; border-radius: 999px; margin-left: 2px; font-weight: 900; }
 .badge-w { background: #674126; color: #fff; font-size: 8px; padding: 0 3px; border-radius: 3px; margin-left: 2px; font-weight: 900; }
 
-.seat-exposed {
-  display: flex; flex-wrap: wrap; gap: 1px; align-items: center;
-  background: rgba(255,250,243,0.88); border: 1px solid #d5be9f; border-radius: 6px;
-  padding: 1px 3px; max-height: 28px; overflow-y: auto;
-}
-.seat-exposed:empty { display: none; }
-.exp-chip {
-  font-size: 8.5px; font-weight: 800; line-height: 1.15;
-  padding: 0 3px; border-radius: 4px; border: 1px solid #8c5e3c;
-  background: #f5e6d3; color: #56351e; white-space: nowrap;
-}
-.exp-chip.flower { background: #e6f4ec; border-color: #2b6e4c; color: #1d5236; }
-.exp-chip.kong { background: #fde68a; border-color: #b45309; color: #78350f; }
-
 .seat-top-area { display: flex; justify-content: center; align-items: flex-start; min-height: 0; }
-.seat-top-area .seat-wrap { max-width: 260px; width: 100%; }
+.seat-top-area .seat-wrap { max-width: 190px; }
 .seat-mid-area {
   min-height: 0; display: grid;
-  grid-template-columns: minmax(74px, 96px) minmax(0, 1fr) minmax(74px, 96px);
+  grid-template-columns: minmax(76px, 108px) minmax(0, 1fr) minmax(76px, 108px);
   gap: 3px; align-items: stretch;
 }
-.side-seat { display: flex; flex-direction: column; align-items: stretch; justify-content: center; gap: 2px; min-width: 0; min-height: 0; }
-.side-seat .p-card { flex-direction: column; text-align: center; width: 100%; padding: 2px; }
+.side-seat { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 0; min-height: 0; }
+.side-seat .p-card { border-radius: 14px; padding: 2px 5px; width: 100%; justify-content: center; }
 
 .center-board {
   position: relative; min-height: 0; height: 100%; background: rgba(255,250,243,0.94);
-  border: 1.5px solid #c5a684; border-radius: 10px; padding: 3px 4px;
+  border: 1.5px solid #c5a684; border-radius: 10px; padding: 2px 4px;
   display: flex; flex-direction: column; gap: 2px; overflow: hidden;
 }
 .compass-box {
@@ -168,6 +155,15 @@ input, select {
   font-size: 9.5px; font-weight: 800; display: flex; flex-wrap: wrap; justify-content: center; gap: 5px;
 }
 .turn-pill { background: var(--turn-border); color: #fff; padding: 0 6px; border-radius: 999px; border: 1px solid #fff; }
+
+/* 聊天／貼圖浮動氣泡 */
+.chat-bubble {
+  display: none; position: absolute; right: 8px; top: 26px; z-index: 30;
+  max-width: 240px; background: #fffdf8; border: 2px solid #8c5e3c;
+  border-radius: 12px; padding: 4px 8px; font-size: 11px; font-weight: 800;
+  box-shadow: 0 6px 16px rgba(58,40,28,0.22); pointer-events: none;
+}
+.chat-bubble.show { display: block; }
 
 .center-spotlight {
   display: none; position: absolute; left: 50%; top: 54%; transform: translate(-50%, -50%) scale(0.95);
@@ -184,9 +180,10 @@ input, select {
   to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
 }
 
+/* 海底牌縮小，讓牌桌更寬敞 */
 .discards {
   flex: 1 1 auto; min-height: 0; width: 100%;
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(28px, 1fr));
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(22px, 1fr));
   gap: 2px; justify-items: center; align-content: start; overflow-y: auto; padding: 1px;
 }
 .discards-empty { grid-column: 1 / -1; color: var(--muted); font-size: 10px; text-align: center; padding: 8px 0; }
@@ -208,7 +205,7 @@ input, select {
 }
 .front-chip {
   background: #f3e6d6; border: 1px solid #8c5e3c; color: #56351e;
-  border-radius: 5px; padding: 1px 3px; font-size: 9px; font-weight: 900; white-space: nowrap;
+  border-radius: 5px; padding: 1px 4px; font-size: 9px; font-weight: 900; white-space: nowrap;
 }
 .front-chip.flower { background: #e8f5ee; border-color: #2b6e4c; color: #1f5339; }
 
@@ -219,9 +216,9 @@ input, select {
 }
 .hand-staged-right { margin-left: 12px !important; transform: translateY(-4px); outline: 2px solid #ea580c; }
 
-/* 3D Mahjong Tile（縮小一點點，讓空間更舒適） */
+/* 3D Mahjong Tile（手牌放大、海底牌縮小） */
 .mj-tile {
-  position: relative; flex: 0 0 auto; width: 34px; height: 46px; border-radius: 5px;
+  position: relative; flex: 0 0 auto; width: 40px; height: 54px; border-radius: 5px;
   background: linear-gradient(180deg, var(--tile-back-1), var(--tile-back-2));
   border: 1px solid var(--tile-back-edge); box-shadow: 0 3px 0 var(--tile-back-edge);
   cursor: grab; user-select: none; touch-action: none; transition: transform 0.12s ease;
@@ -236,36 +233,32 @@ input, select {
 .mj-tile.selected::before { border-color: var(--turn-border); background: #e0f2fe; }
 .mj-tile.locked { opacity: 0.65; }
 .mj-tile.drag-over { outline: 2.5px solid var(--turn-border); transform: translateY(-3px) scale(1.04); }
-.mj-tile.discard-tile { width: 28px; height: 38px; border-radius: 4px; box-shadow: 0 2px 0 var(--tile-back-edge); cursor: default; touch-action: auto; }
-.mj-tile.discard-tile::before { inset: 0 0 3px 0; border-radius: 3px; }
-.mj-tile.discard-tile > svg { height: calc(100% - 3px); padding: 1px; }
+.mj-tile.discard-tile { width: 22px; height: 29px; border-radius: 3px; box-shadow: 0 2px 0 var(--tile-back-edge); cursor: default; touch-action: auto; }
+.mj-tile.discard-tile::before { inset: 0 0 2.5px 0; border-radius: 3px; }
+.mj-tile.discard-tile > svg { height: calc(100% - 2.5px); padding: 0.5px; }
 
 @media (max-width: 760px) and (orientation: portrait) {
   .seat-mid-area { display: flex; flex-direction: column; gap: 3px; }
   .side-seat { flex: 0 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
-  .side-seat .p-card { flex-direction: row; text-align: left; padding: 2px 4px; }
   .bottom-bar { flex-wrap: wrap; }
   .hand-row-wrap { flex-wrap: wrap; overflow-x: visible; }
   .front-group { flex-wrap: wrap; border-right: 0; border-bottom: 1px solid #d2b99c; width: 100%; padding-bottom: 3px; padding-right: 0; }
   .hand { width: 100%; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 2px; align-items: center; overflow-x: visible; }
-  .mj-tile { width: 100%; height: 42px; }
+  .mj-tile { width: 100%; height: 46px; }
   .hand-staged-right { margin-left: 0 !important; }
 }
 
-/* 橫屏緊湊排版：讓海底牌＋自己的手牌同時完整呈現在畫面內 */
 @media (orientation: landscape) {
   .m31-table { grid-template-rows: auto minmax(0, 1fr) auto; gap: 2px; padding: 2px; }
-  .seat-top-area .seat-wrap { max-width: 210px; }
-  .seat-mid-area { grid-template-columns: minmax(68px, 84px) minmax(0, 1fr) minmax(68px, 84px); gap: 3px; }
-  .p-card { padding: 1px 4px; border-radius: 7px; }
-  .p-card svg.pig { width: 18px; height: 18px; }
-  .p-name-row { font-size: 9px; }
-  .p-info span { font-size: 8.5px; }
-  .seat-exposed { max-height: 22px; }
+  .seat-top-area .seat-wrap { max-width: 175px; }
+  .seat-mid-area { grid-template-columns: minmax(76px, 98px) minmax(0, 1fr) minmax(76px, 98px); gap: 3px; }
+  .p-card svg.pig { width: 26px; height: 26px; }
+  .p-name-row { font-size: 9.5px; }
+  .p-score-row { font-size: 8.5px; }
   .center-board { padding: 2px 4px; gap: 2px; }
-  .discards { grid-template-columns: repeat(auto-fill, minmax(26px, 1fr)); gap: 2px; }
-  .mj-tile { width: 29px; height: 40px; }
-  .mj-tile.discard-tile { width: 26px; height: 34px; }
+  .discards { grid-template-columns: repeat(auto-fill, minmax(22px, 1fr)); gap: 2px; }
+  .mj-tile { width: 36px; height: 50px; }
+  .mj-tile.discard-tile { width: 22px; height: 29px; }
   .hand-row-wrap { padding: 2px 4px 2px; }
   .actions .btn-soft { padding: 2px 5px; font-size: 9.5px; min-height: 22px; }
   .hand-meta { font-size: 8.5px; }
@@ -278,6 +271,13 @@ input, select {
 .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .ref-row { display: flex; justify-content: space-between; padding: 6px 4px; border-bottom: 1px solid #e6d5c1; font-size: 13px; }
 .dice-row { display: flex; justify-content: center; gap: 12px; font-size: 32px; margin: 10px 0; }
+.sticker-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 8px 0; }
+.sticker-btn {
+  border: 1.5px solid #d6c0a8; background: #fff; border-radius: 10px; padding: 6px 4px;
+  font-size: 12px; font-weight: 800; cursor: pointer; text-align: center;
+}
+.chat-log { max-height: 150px; overflow-y: auto; background: #f3e9dc; border-radius: 12px; padding: 8px; font-size: 12px; margin-bottom: 8px; }
+.chat-item { margin-bottom: 4px; }
 </style>
 </head>
 <body>
@@ -287,7 +287,7 @@ input, select {
   <div class="card">
     <div>
       <h1>奶茶豬・台灣16張麻將</h1>
-      <div class="subtitle">橫屏海底＋手牌同框・可縮放・4種可愛童趣聲線（害羞/幽默/口齒不清/元氣）</div>
+      <div class="subtitle">角色放大・外框精簡・點擊看對手細項・真實聊天＋實用貼圖</div>
       <div class="field">
         <label for="inpName">暱稱</label>
         <input id="inpName" type="text" maxlength="10" placeholder="例如：Mandy" />
@@ -389,7 +389,7 @@ input, select {
         <button id="btnJoinRoom" class="btn-soft">加入</button>
       </div>
     </div>
-    <div style="text-align:center;"><span class="status-pill">台灣麻將・橫屏可縮放＋多聲線</span></div>
+    <div style="text-align:center;"><span class="status-pill">台灣麻將・點擊看對手細項＋聊天貼圖</span></div>
   </div>
 </div>
 
@@ -400,6 +400,7 @@ input, select {
       <div class="topbar-actions">
         <button id="btnZoomOut" class="btn-soft" title="縮小">－</button>
         <button id="btnZoomIn" class="btn-soft" title="放大">＋</button>
+        <button id="btnChat" class="btn-soft">💬聊天</button>
         <button id="btnSound" class="btn-soft">🔊童趣</button>
         <button id="btnAddAI" class="btn-soft">補滿AI</button>
         <button id="btnDeal" class="btn-primary">抓位開局</button>
@@ -426,6 +427,7 @@ input, select {
             <span id="exposedCountLabel">已露:0</span>
             <span id="lastDiscardLabel"></span>
           </div>
+          <div id="chatBubble" class="chat-bubble"></div>
           <div id="centerSpotlight" class="center-spotlight">
             <div id="spotLabel" class="spot-label">出牌</div>
             <div id="spotTile"></div>
@@ -451,7 +453,7 @@ input, select {
           </div>
         </div>
         <div class="hand-meta">
-          <span id="tingHint">拖曳移牌・點1下選牌・點2下出牌</span>
+          <span id="tingHint">點人物看細項・拖曳移牌・點2下出牌</span>
           <span id="myFlowerInfo">花:0 (0台)</span>
         </div>
         <div class="hand-row-wrap">
@@ -460,6 +462,38 @@ input, select {
         </div>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- 對手／玩家細項彈窗 -->
+<div id="playerDetailModal" class="modal-bg">
+  <div class="modal">
+    <h2 id="detailTitle">玩家細項</h2>
+    <div id="detailBody" class="box"></div>
+    <button id="btnCloseDetail" class="btn-primary">關閉</button>
+  </div>
+</div>
+
+<!-- 真實聊天＋實用貼圖彈窗 -->
+<div id="chatModal" class="modal-bg">
+  <div class="modal">
+    <h2>牌桌聊天 & 互動貼圖</h2>
+    <div id="chatLog" class="chat-log"></div>
+    <div class="sticker-grid" id="stickerGrid">
+      <button type="button" class="sticker-btn" data-s="🐷 催一下">🐷 催一下</button>
+      <button type="button" class="sticker-btn" data-s="🍵 喝奶茶">🍵 喝奶茶</button>
+      <button type="button" class="sticker-btn" data-s="😅 放槍啦">😅 放槍啦</button>
+      <button type="button" class="sticker-btn" data-s="🔥 聽牌囉">🔥 聽牌囉</button>
+      <button type="button" class="sticker-btn" data-s="👏 胡得好">👏 胡得好</button>
+      <button type="button" class="sticker-btn" data-s="🙈 碰不到">🙈 碰不到</button>
+      <button type="button" class="sticker-btn" data-s="🎲 抓位神手">🎲 抓位神手</button>
+      <button type="button" class="sticker-btn" data-s="💤 想睡覺">💤 想睡覺</button>
+    </div>
+    <div style="display:flex; gap:6px; margin-bottom:8px;">
+      <input id="inpChat" type="text" maxlength="60" placeholder="輸入想說的話..." />
+      <button id="btnSendChat" class="btn-primary" style="width:auto; padding:0 14px;">送出</button>
+    </div>
+    <button id="btnCloseChat" class="btn-soft" style="width:100%;">關閉</button>
   </div>
 </div>
 
@@ -530,7 +564,6 @@ input, select {
     errBanner.textContent = "錯誤：" + (e.message || "未知錯誤");
   });
 
-  /* 畫面縮放（橫屏可自由縮放） */
   let uiScale = 1;
   function applyScale() {
     uiScale = Math.max(0.75, Math.min(1.25, uiScale));
@@ -539,7 +572,6 @@ input, select {
   document.getElementById("btnZoomOut").onclick = () => { uiScale -= 0.05; applyScale(); };
   document.getElementById("btnZoomIn").onclick = () => { uiScale += 0.05; applyScale(); };
 
-  /* 多種可愛童趣聲線與說話方式 */
   let soundEnabled = true, audioCtx = null;
   const VOICE_STYLES = [
     { key: "shy",     pitch: 1.85, rate: 0.96, prefix: t => `那個…我…出${t}喔…` },
@@ -774,7 +806,7 @@ input, select {
 
   const playerId = "p_" + Math.random().toString(36).slice(2, 8);
   let currentRoom = null, roomState = null, selectedTileIdx = null, isDiscarding = false;
-  let stagedRightIdx = null, stageTimer = null, aiTimer = null, aiTickTimer = null, spotTimer = null, dealTimer = null;
+  let stagedRightIdx = null, stageTimer = null, aiTimer = null, aiTickTimer = null, spotTimer = null, dealTimer = null, bubbleTimer = null;
   let pendingSeatOrder = null, pendingDealer = null;
 
   function buildDeck() {
@@ -842,6 +874,44 @@ input, select {
     else if (suits.size === 1 && hasHonor) { tai += 4; reasons.push("混一色 +4"); }
     if (tai === 0) { tai = 1; reasons.push("基本台 +1"); }
     return { tai, text: reasons.join("、") };
+  }
+
+  function showChatBubble(text) {
+    const el = document.getElementById("chatBubble");
+    el.textContent = text; el.classList.add("show");
+    clearTimeout(bubbleTimer);
+    bubbleTimer = setTimeout(() => el.classList.remove("show"), 2600);
+  }
+  function pushChatMessage(text, styleIdx) {
+    if (!roomState || !text) return;
+    const sender = roomState.players?.[playerId]?.name || "玩家";
+    const msg = `${sender}：${text}`;
+    const chats = (roomState.chats || []).concat([msg]).slice(-40);
+    showChatBubble(msg);
+    speakStyle(text, styleIdx ?? 1);
+    writeRoom(currentRoom, Object.assign({}, roomState, { chats }));
+    renderChatLog();
+  }
+  function renderChatLog() {
+    const log = document.getElementById("chatLog");
+    const chats = roomState?.chats || [];
+    log.innerHTML = chats.length ? chats.map(c => `<div class="chat-item">${c}</div>`).join("") : '<div class="chat-item" style="color:#7a604d;">尚無聊天訊息，發個貼圖互動吧！</div>';
+    log.scrollTop = log.scrollHeight;
+  }
+
+  function openPlayerDetail(pid, p, windChar, dealerId, seatIdx) {
+    if (!p) return;
+    const info = calcTai(p, seatIdx, roomState?.wind || "東風東局", false, null);
+    document.getElementById("detailTitle").textContent = `${p.name}（${windChar || ""}風位）`;
+    document.getElementById("detailBody").textContent = [
+      `身分：${pid === dealerId ? "莊家" : "閒家"}・${p.isAI ? "AI小豬" : "真人玩家"}`,
+      `狀態：${p.isTing ? "已聽牌" : "未聽牌"}・目前分帳：${p.score || 0} 元`,
+      `手牌數：${(p.hand || []).length} 張`,
+      `副露（吃/碰/槓）：${(p.melds || []).length ? p.melds.join("、") : "無"}`,
+      `花牌（${(p.flowers || []).length}張）：${(p.flowers || []).length ? p.flowers.join("、") : "無"}`,
+      `目前估算：${info.tai} 台（${info.text}）`
+    ].join("\n");
+    document.getElementById("playerDetailModal").style.display = "flex";
   }
 
   function showSpotlightThenDiscard(code, baseState, actorName, tile) {
@@ -948,7 +1018,7 @@ input, select {
     setTimeout(() => { isDiscarding = false; }, 180);
   }
 
-  function renderSeatWrap(entry, windChar, turnId, dealerId, isSelf) {
+  function renderSeatWrap(entry, windChar, turnId, dealerId, seatIdx) {
     const wrap = document.createElement("div");
     wrap.className = "seat-wrap";
     const card = document.createElement("div");
@@ -956,18 +1026,9 @@ input, select {
     const [pid, p] = entry;
     card.className = "p-card" + (pid === turnId ? " turn" : "");
     const fl = p.flowers || [], melds = p.melds || [];
-    card.innerHTML = (p.avatar || "") + `<div class="p-info"><span class="p-name-row"><strong>${p.name}</strong>${windChar?`<span class="badge-w">${windChar}</span>`:""}${pid===dealerId?'<span class="badge-d">莊</span>':""}${p.isTing?'<span class="badge-t">聽</span>':""}</span><span>${p.score||0}元・${(p.hand||[]).length}張</span><span class="p-flowers">副:${melds.length} 花:${fl.length}</span></div>`;
+    card.innerHTML = (p.avatar || "") + `<div class="p-info"><span class="p-name-row"><strong>${p.name}</strong>${windChar?`<span class="badge-w">${windChar}</span>`:""}${pid===dealerId?'<span class="badge-d">莊</span>':""}${p.isTing?'<span class="badge-t">聽</span>':""}</span><span class="p-score-row">${p.score||0}元・副${melds.length}・花${fl.length}</span></div>`;
+    card.onclick = () => { SFX.click(); openPlayerDetail(pid, p, windChar, dealerId, seatIdx); };
     wrap.appendChild(card);
-
-    if (!isSelf && (melds.length || fl.length)) {
-      const exp = document.createElement("div");
-      exp.className = "seat-exposed";
-      const chips = [];
-      melds.forEach(m => chips.push(`<span class="exp-chip${m.startsWith("槓") ? " kong" : ""}">${m}</span>`));
-      fl.forEach(f => chips.push(`<span class="exp-chip flower">花${f}</span>`));
-      exp.innerHTML = chips.join("");
-      wrap.appendChild(exp);
-    }
     return wrap;
   }
 
@@ -979,12 +1040,12 @@ input, select {
     const order = data.seatOrder && data.seatOrder.length ? data.seatOrder.filter(id => data.players[id]) : Object.keys(data.players || {});
     const entries = order.map(id => [id, data.players[id]]);
     const myIdx = Math.max(0, entries.findIndex(([id]) => id === playerId));
-    const seatPair = i => { const idx = (myIdx + i) % 4; return [entries[idx] || null, SEAT_WINDS[idx] || ""]; };
-    const [s0, w0] = seatPair(0), [s1, w1] = seatPair(1), [s2, w2] = seatPair(2), [s3, w3] = seatPair(3);
-    document.getElementById("seatAcross").replaceChildren(renderSeatWrap(s2, w2, data.turn, data.dealer, false));
-    document.getElementById("seatLeft").replaceChildren(renderSeatWrap(s3, w3, data.turn, data.dealer, false));
-    document.getElementById("seatRight").replaceChildren(renderSeatWrap(s1, w1, data.turn, data.dealer, false));
-    document.getElementById("seatSelf").replaceChildren(renderSeatWrap(s0, w0, data.turn, data.dealer, true));
+    const seatPair = i => { const idx = (myIdx + i) % 4; return [entries[idx] || null, SEAT_WINDS[idx] || "", idx]; };
+    const [s0, w0, i0] = seatPair(0), [s1, w1, i1] = seatPair(1), [s2, w2, i2] = seatPair(2), [s3, w3, i3] = seatPair(3);
+    document.getElementById("seatAcross").replaceChildren(renderSeatWrap(s2, w2, data.turn, data.dealer, i2));
+    document.getElementById("seatLeft").replaceChildren(renderSeatWrap(s3, w3, data.turn, data.dealer, i3));
+    document.getElementById("seatRight").replaceChildren(renderSeatWrap(s1, w1, data.turn, data.dealer, i1));
+    document.getElementById("seatSelf").replaceChildren(renderSeatWrap(s0, w0, data.turn, data.dealer, i0));
 
     const totalExposed = entries.reduce((acc, [, p]) => acc + (p?.flowers?.length || 0) + (p?.melds?.length || 0) * 3, 0);
     document.getElementById("exposedCountLabel").textContent = "已露:" + totalExposed;
@@ -995,7 +1056,7 @@ input, select {
     document.getElementById("lastDiscardLabel").textContent = discards.length ? "海底:" + discards[discards.length - 1] : "";
     const discEl = document.getElementById("discards");
     discEl.innerHTML = discards.length ? "" : '<div class="discards-empty">海底尚無棄牌</div>';
-    discards.slice(-48).forEach(t => discEl.appendChild(createTileEl(t, "discard-tile")));
+    discards.slice(-64).forEach(t => discEl.appendChild(createTileEl(t, "discard-tile")));
 
     const me = data.players && data.players[playerId];
     const hand = (me && me.hand) || [], melds = me?.melds || [], fl = me?.flowers || [];
@@ -1016,7 +1077,7 @@ input, select {
 
     document.getElementById("tingHint").textContent = huCheck.ok
       ? (huCheck.type === "zimo" ? "系統判定可自摸胡牌！" : `系統判定可胡 ${huCheck.tile}！`)
-      : (me?.isTing ? "已聽牌・等待胡牌" : (tingReady ? "已達聽牌條件，可按「聽牌」" : "系統判定尚未聽牌／胡牌"));
+      : (me?.isTing ? "已聽牌・等待胡牌" : (tingReady ? "已達聽牌條件，可按「聽牌」" : "點人物看細項・系統判定尚未聽胡"));
 
     const frontGroup = document.getElementById("frontGroup");
     const frontItems = [];
@@ -1155,7 +1216,7 @@ input, select {
     SFX.click();
     const name = document.getElementById("inpName").value.trim() || "玩家";
     const code = Math.random().toString(36).slice(2, 8).toUpperCase();
-    const s = { wind: "東風東局", dealer: playerId, seatOrder: [playerId], deck: buildDeck(), discards: [], ledger: [], rate: { base: 50, perTai: 20 }, turn: playerId, mustDiscard: false, drawGameShown: false, players: { [playerId]: { name, avatar: selectedAvatar, hand: [], flowers: [], melds: [], score: 0, isAI: false, isTing: false, voiceStyle: 3 } } };
+    const s = { wind: "東風東局", dealer: playerId, seatOrder: [playerId], deck: buildDeck(), discards: [], ledger: [], chats: [], rate: { base: 50, perTai: 20 }, turn: playerId, mustDiscard: false, drawGameShown: false, players: { [playerId]: { name, avatar: selectedAvatar, hand: [], flowers: [], melds: [], score: 0, isAI: false, isTing: false, voiceStyle: 3 } } };
     currentRoom = code; writeRoom(code, s); enter(code);
   };
   document.getElementById("btnJoinRoom").onclick = () => {
@@ -1175,6 +1236,21 @@ input, select {
     writeRoom(currentRoom, Object.assign({}, roomState, { players, seatOrder: Object.keys(players) }));
   };
   document.getElementById("btnDeal").onclick = rollSeatGrab;
+
+  /* 聊天與貼圖 */
+  document.getElementById("btnChat").onclick = () => { SFX.click(); renderChatLog(); document.getElementById("chatModal").style.display = "flex"; };
+  document.getElementById("btnCloseChat").onclick = () => { document.getElementById("chatModal").style.display = "none"; };
+  document.getElementById("btnSendChat").onclick = () => {
+    const inp = document.getElementById("inpChat");
+    const txt = inp.value.trim(); if (!txt) return;
+    inp.value = ""; pushChatMessage(txt, 1);
+  };
+  document.querySelectorAll("#stickerGrid .sticker-btn").forEach(b => b.addEventListener("click", () => {
+    pushChatMessage(b.dataset.s, 2);
+    document.getElementById("chatModal").style.display = "none";
+  }));
+  document.getElementById("btnCloseDetail").onclick = () => { document.getElementById("playerDetailModal").style.display = "none"; };
+
   document.getElementById("btnSort").onclick = () => {
     SFX.click(); const players = JSON.parse(JSON.stringify(roomState.players || {}));
     players[playerId].hand = sortHand(players[playerId].hand); selectedTileIdx = null; stagedRightIdx = null;
