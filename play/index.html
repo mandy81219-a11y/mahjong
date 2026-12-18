@@ -367,7 +367,10 @@ return deck;
 function renderRoom(data) {
 roomState = data;
 if (!data) return;
-document.getElementById("roomLabel").textContent = 房號：${currentRoom}; const deck = data.deck || []; document.getElementById("remainLabel").textContent =剩餘牌數：${deck.length};
+document.getElementById("roomLabel").textContent = `房號：${currentRoom}`;
+const deck = data.deck || [];
+document.getElementById("remainLabel").textContent = `剩餘牌數：${deck.length}`;
+
 
 const players = Object.entries(data.players || {});
 const seatsEl = document.getElementById("seats");
@@ -377,23 +380,21 @@ const entry = players[i];
 const div = document.createElement("div");
 const isTurn = entry && entry[0] === data.turn;
 div.className = "seat" + (isTurn ? " turn" : "");
-if (entry) {
-const [pid, p] = entry;
-div.innerHTML = <span&gt;${p.avatar} <strong>${p.name}&lt;/strong&gt; ${pid === playerId ? "(你)" : ""}</span><span>${(p.hand || []).length} 張&lt;/span>;
-} else {
-div.innerHTML = <span style="color:var(--muted);"&gt;空位 ${i + 1}</span><span>等待加入</span>`;
-}
-seatsEl.appendChild(div);
-}
+    if (entry) {
+      const [pid, p] = entry;
+      div.innerHTML = `<span style="color:var(--muted);">${p.avatar} <strong>${p.name}</strong> ${pid === playerId ? "(你)" : ""}</span><span>${(p.hand || []).length} 張</span>`;
+    } else {
+      div.innerHTML = `<span style="color:var(--muted);">&gt;空位 ${i + 1}</span><span>等待加入</span>`;
+    }
+    seatsEl.appendChild(div);
+  }
 
-const turnPlayer = data.players?.[data.turn];
-document.getElementById("turnLabel").textContent = turnPlayer
-? 目前回合：${turnPlayer.avatar} ${turnPlayer.name}
-: "等待開局";
+ document.getElementById("turnLabel").textContent = turnPlayer ? 目前回合：{turnPlayer.avatar}{turnPlayer.name} : "等待開局";
 
-const discards = data.discards || [];
-const last = discards[discards.length - 1];
-document.getElementById("lastDiscardLabel").textContent = last ? 最新打出：${last}` : "";
+  const discards = data.discards || [];
+  const last = discards[discards.length - 1];
+  document.getElementById("lastDiscardLabel").textContent = last ? `最新打出：${last}` : "";
+
 
 const discardsEl = document.getElementById("discards");
 discardsEl.innerHTML = "";
