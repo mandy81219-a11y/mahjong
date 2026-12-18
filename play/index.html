@@ -87,12 +87,12 @@ input[type="text"], input[type="number"], select {
   cursor: pointer;
 }
 .btn-soft {
-  padding: 6px 10px;
+  padding: 8px 12px;
   border: 1px solid #dcc8b4;
-  border-radius: 10px;
+  border-radius: 11px;
   background: #efe2d4;
   color: var(--text);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
@@ -148,11 +148,11 @@ input[type="text"], input[type="number"], select {
 .ting-badge {
   display: inline-block;
   margin-left: 4px;
-  padding: 1px 5px;
+  padding: 1px 6px;
   border-radius: 999px;
   background: #c96f2d;
   color: #fff;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
 }
 .score-pos { color: var(--win); font-weight: 700; }
@@ -163,7 +163,7 @@ input[type="text"], input[type="number"], select {
   min-height: 0;
   width: 100%;
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(92px, 1fr) auto;
   gap: 4px;
   background: radial-gradient(circle at 50% 42%, #f1e3d2 0%, var(--table) 68%, var(--table-dark) 100%);
   border: 3px solid var(--table-edge);
@@ -175,27 +175,28 @@ input[type="text"], input[type="number"], select {
 .p-card {
   background: var(--bg-card);
   border: 1.5px solid #dec9b4;
-  border-radius: 11px;
-  padding: 4px 8px;
+  border-radius: 12px;
+  padding: 5px 8px;
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 11px;
+  gap: 7px;
+  font-size: 12px;
   min-width: 0;
 }
 .p-card.turn {
   border-color: #c97a2b;
-  outline: 2px solid rgba(217, 130, 43, 0.55);
+  background: #fff4e0;
+  outline: 2.5px solid rgba(217, 130, 43, 0.7);
 }
-.p-card svg.pig { width: 26px; height: 26px; flex: 0 0 auto; }
+.p-card svg.pig { width: 38px; height: 38px; flex: 0 0 auto; }
 .p-info { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
-.p-name-row { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.p-name-row { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; }
 
 .seat-top-area { display: flex; justify-content: center; align-items: center; min-height: 0; }
 .seat-mid-area {
   min-height: 0;
   display: grid;
-  grid-template-columns: minmax(86px, 128px) minmax(0, 1fr) minmax(86px, 128px);
+  grid-template-columns: minmax(108px, 142px) minmax(0, 1fr) minmax(108px, 142px);
   gap: 6px;
   align-items: stretch;
 }
@@ -208,12 +209,12 @@ input[type="text"], input[type="number"], select {
   min-width: 0;
   min-height: 0;
 }
-.side-seat .p-card { flex-direction: column; text-align: center; width: 100%; padding: 5px 4px; }
+.side-seat .p-card { flex-direction: column; text-align: center; width: 100%; padding: 6px 5px; }
 
 .center-board {
-  min-height: 0;
+  min-height: 84px;
   height: 100%;
-  background: rgba(255, 250, 243, 0.8);
+  background: rgba(255, 250, 243, 0.88);
   border: 1.5px solid #d2b99e;
   border-radius: 14px;
   padding: 6px 8px;
@@ -227,20 +228,29 @@ input[type="text"], input[type="number"], select {
   flex: 0 0 auto;
   width: 100%;
   background: #6f472b;
-  border: 1px solid #d5a773;
-  border-radius: 10px;
-  padding: 4px 10px;
-  color: #fff6e8;
-  font-size: 12px;
-  font-weight: 700;
+  border: 1.5px solid #e0b47c;
+  border-radius: 11px;
+  padding: 5px 10px;
+  color: #fff8ed;
+  font-size: 14px;
+  font-weight: 800;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 8px;
+  align-items: center;
+  gap: 10px;
+}
+.turn-highlight {
+  background: #e38b2c;
+  color: #fff;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 900;
 }
 .discards {
   flex: 1 1 auto;
-  min-height: 0;
+  min-height: 44px;
   width: 100%;
   display: flex;
   flex-wrap: wrap;
@@ -248,6 +258,11 @@ input[type="text"], input[type="number"], select {
   justify-content: center;
   align-content: flex-start;
   overflow-y: auto;
+}
+.discards-empty {
+  color: var(--muted);
+  font-size: 12px;
+  align-self: center;
 }
 
 .seat-bottom-area {
@@ -264,7 +279,13 @@ input[type="text"], input[type="number"], select {
   justify-content: space-between;
   gap: 6px;
 }
-.actions { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.actions .btn-soft {
+  padding: 9px 13px;
+  font-size: 14px;
+  min-height: 38px;
+  border-radius: 12px;
+}
 .hand-label {
   color: var(--accent-strong);
   font-size: 11px;
@@ -278,7 +299,7 @@ input[type="text"], input[type="number"], select {
   flex-wrap: nowrap;
   gap: clamp(2px, 0.55vw, 6px);
   padding: 12px 6px 6px;
-  background: rgba(255, 250, 243, 0.76);
+  background: rgba(255, 250, 243, 0.78);
   border: 1.5px solid #d5be9f;
   border-radius: 14px;
   align-items: flex-end;
@@ -331,8 +352,8 @@ input[type="text"], input[type="number"], select {
 .mj-tile.selected { transform: translateY(-10px); }
 .mj-tile.selected::before { border-color: #c97a2b; background: #fff4dc; }
 .mj-tile.discard-tile {
-  width: clamp(34px, 4.4vw, 48px);
-  height: clamp(48px, 6.2vw, 68px);
+  width: 34px;
+  height: 48px;
   border-radius: 5px;
   box-shadow: 0 3px 0 var(--tile-back-edge);
   cursor: default;
@@ -347,21 +368,23 @@ input[type="text"], input[type="number"], select {
   .card-backs, .card-backs.vertical { display: none; }
   .hand { justify-content: flex-start; }
   .mj-tile { width: 46px; height: 66px; }
-  .mj-tile.discard-tile { width: 38px; height: 54px; }
 }
 
 @media (orientation: landscape) and (max-height: 540px) {
   .topbar { padding: 3px 8px; gap: 4px; }
   .topbar .btn-soft, .topbar .btn-primary { padding: 4px 8px; font-size: 11px; }
   .m31-table { padding: 4px 6px; gap: 3px; }
-  .p-card { padding: 2px 6px; font-size: 10px; }
-  .p-card svg.pig { width: 20px; height: 20px; }
+  .p-card { padding: 3px 7px; font-size: 11px; }
+  .p-card svg.pig { width: 34px; height: 34px; }
+  #seatSelf .p-card svg.pig { width: 42px; height: 42px; }
   .card-backs, .card-backs.vertical { display: none; }
-  .compass-box { padding: 2px 8px; font-size: 11px; }
-  .bottom-bar { flex-wrap: nowrap; gap: 4px; }
-  .actions .btn-soft { padding: 4px 7px; font-size: 11px; }
+  .compass-box { padding: 4px 10px; font-size: 13px; }
+  .bottom-bar { flex-wrap: nowrap; gap: 6px; }
+  .actions { flex-wrap: nowrap; gap: 5px; overflow-x: auto; }
+  .actions .btn-soft { padding: 7px 11px; font-size: 13px; min-height: 36px; }
   .hand-label { font-size: 10px; padding: 0; }
   .hand { padding: 8px 4px 4px; gap: 2px; justify-content: center; }
+  .mj-tile.discard-tile { width: 30px; height: 42px; }
 }
 
 .modal-bg {
@@ -434,7 +457,7 @@ input[type="text"], input[type="number"], select {
       <div class="side-seat" id="seatLeft"></div>
       <div class="center-board">
         <div class="compass-box">
-          <span id="turnLabel">等待開局...</span>
+          <span id="turnLabel" class="turn-highlight">等待開局...</span>
           <span id="remainLabel">剩餘：--</span>
           <span id="lastDiscardLabel"></span>
         </div>
@@ -452,7 +475,7 @@ input[type="text"], input[type="number"], select {
           <button id="btnPong" class="btn-soft">碰</button>
           <button id="btnKong" class="btn-soft">槓</button>
           <button id="btnTing" class="btn-soft" style="background:#f7dca8;">聽牌</button>
-          <button id="btnHu" class="btn-soft" style="background:#e9cbb0;">胡牌 / 記帳</button>
+          <button id="btnHu" class="btn-soft" style="background:#e9cbb0;">自摸 / 胡牌</button>
         </div>
       </div>
       <div class="hand-label">
@@ -762,7 +785,14 @@ function renderRoom(data) {
   const discards = data.discards || [];
   document.getElementById("lastDiscardLabel").textContent = discards.length ? "最新：" + discards[discards.length - 1] : "";
   const discardsEl = document.getElementById("discards"); discardsEl.innerHTML = "";
-  discards.slice(-28).forEach(t => discardsEl.appendChild(createTileEl(t, "discard-tile")));
+  if (!discards.length) {
+    const empty = document.createElement("div");
+    empty.className = "discards-empty";
+    empty.textContent = "海底尚無棄牌（點選手牌出牌或等待 AI 出牌）";
+    discardsEl.appendChild(empty);
+  } else {
+    discards.slice(-36).forEach(t => discardsEl.appendChild(createTileEl(t, "discard-tile")));
+  }
 
   const me = data.players && data.players[playerId];
   document.getElementById("myFlowerCount").textContent = "花牌：" + ((me && me.flowers) ? me.flowers.length : 0) + " 張";
