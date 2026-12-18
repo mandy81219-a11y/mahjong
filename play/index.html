@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover" />
-<title>奶茶豬・豬豬三雀一</title>
+<title>奶茶豬・雀你一個</title>
 <style>
 :root {
   --bg: #f5efe7;
@@ -150,14 +150,18 @@ input, select {
 .p-card {
   background: rgba(255,250,243,0.94); border: 1.5px solid #d6bea3; border-radius: 999px;
   padding: 2px 7px 2px 4px; display: flex; align-items: center; gap: 5px; font-size: 10px; min-width: 0;
-  box-shadow: 0 2px 0 #c5ab8e; cursor: pointer;
+  box-shadow: 0 2px 0 #c5ab8e; cursor: pointer; overflow: visible;
 }
 .p-card.turn {
   border: 2.5px solid var(--turn-border); background: var(--turn-bg);
   box-shadow: 0 0 0 1px #0369a1, 0 0 8px rgba(14,165,233,0.55);
 }
-.p-card svg.pig { width: 38px; height: 38px; flex: 0 0 auto; }
-.p-info { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
+/* 豬頭再大一點，外框維持不變 */
+.p-card svg.pig {
+  width: 38px; height: 38px; flex: 0 0 auto;
+  overflow: visible; transform: scale(1.36); transform-origin: center center;
+}
+.p-info { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; position: relative; z-index: 1; }
 .p-name-row { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 10px; }
 .p-score-row { font-size: 9px; color: var(--muted); font-weight: 700; white-space: nowrap; }
 .badge-d { background: #dc2626; color: #fff; font-size: 7.5px; padding: 0 3px; border-radius: 3px; margin-left: 2px; font-weight: 900; }
@@ -259,11 +263,11 @@ input, select {
 .mj-tile.discard-tile::before { inset: 0 0 2px 0; border-radius: 2.5px; }
 .mj-tile.discard-tile > svg { height: calc(100% - 2px); padding: 0.5px; }
 
-/* 直屏放大：手牌、海底、豬頭 */
+/* 直屏放大：手牌、海底、豬頭（外框不變） */
 @media (max-width: 760px) and (orientation: portrait) {
   .seat-mid-area { display: flex; flex-direction: column; gap: 3px; }
   .side-seat { flex: 0 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
-  .p-card svg.pig { width: 40px; height: 40px; }
+  .p-card svg.pig { width: 40px; height: 40px; transform: scale(1.42); }
   .discards { grid-template-columns: repeat(auto-fill, minmax(28px, 1fr)); gap: 3px; }
   .mj-tile.discard-tile { width: 28px; height: 37px; }
   .bottom-bar { flex-wrap: wrap; }
@@ -279,7 +283,7 @@ input, select {
   .m31-table { grid-template-rows: auto minmax(0, 1fr) auto; gap: 2px; padding: 2px; }
   .seat-top-area .seat-wrap { max-width: 175px; }
   .seat-mid-area { grid-template-columns: minmax(60px, 76px) minmax(0, 1fr) minmax(60px, 76px); gap: 2px; }
-  .p-card svg.pig { width: 30px; height: 30px; }
+  .p-card svg.pig { width: 30px; height: 30px; transform: scale(1.36); }
   .p-name-row { font-size: 9px; }
   .p-score-row { font-size: 8px; }
   .center-board { padding: 2px 4px; gap: 2px; }
@@ -316,7 +320,7 @@ input, select {
 <div id="lobby">
   <div class="card">
     <div>
-      <h1>奶茶豬・豬豬三雀一</h1>
+      <h1>奶茶豬・雀你一個</h1>
       <div class="subtitle">Firebase 即時同步・瞌睡豬＆甜美豬・依豬名變聲</div>
       <div class="field">
         <label for="inpName">暱稱（可含豬名，如：甜美豬、瞌睡豬）</label>
@@ -434,7 +438,7 @@ input, select {
         <button id="btnJoinRoom" class="btn-soft">加入</button>
       </div>
     </div>
-    <div style="text-align:center;"><span class="status-pill">豬豬三雀一・Firebase 即時同步</span></div>
+    <div style="text-align:center;"><span class="status-pill">雀你一個・Firebase 即時同步</span></div>
   </div>
 </div>
 
@@ -487,16 +491,14 @@ input, select {
           <div id="seatSelf"></div>
           <div class="actions">
             <button id="btnSort" class="btn-soft">理牌</button>
-            <button id="btnMoveLeft" class="btn-soft">←</button>
-            <button id="btnMoveRight" class="btn-soft">→</button>
             <button id="btnDraw" class="btn-soft">摸牌</button>
             <button id="btnDiscard" class="btn-soft">出牌</button>
+            <button id="btnCancelMeld" class="btn-soft" disabled>取消</button>
             <button id="btnChi" class="btn-soft">吃</button>
             <button id="btnPong" class="btn-soft">碰</button>
             <button id="btnKong" class="btn-soft">槓</button>
             <button id="btnTing" class="btn-soft" disabled>聽牌</button>
             <button id="btnHu" class="btn-soft" disabled>胡</button>
-            <button id="btnCancelMeld" class="btn-soft" disabled>取消</button>
           </div>
         </div>
         <div class="hand-meta">
@@ -517,7 +519,7 @@ input, select {
 <div id="chatModal" class="modal-bg"><div class="modal"><h2>牌桌聊天 & 互動貼圖</h2><div id="chatLog" class="chat-log"></div><div class="sticker-grid" id="stickerGrid"><button type="button" class="sticker-btn" data-s="🐷 催一下">🐷 催一下</button><button type="button" class="sticker-btn" data-s="🍵 喝奶茶">🍵 喝奶茶</button><button type="button" class="sticker-btn" data-s="😅 放槍啦">😅 放槍啦</button><button type="button" class="sticker-btn" data-s="🔥 聽牌囉">🔥 聽牌囉</button><button type="button" class="sticker-btn" data-s="👏 胡得好">👏 胡得好</button><button type="button" class="sticker-btn" data-s="🙈 碰不到">🙈 碰不到</button><button type="button" class="sticker-btn" data-s="🎲 抓位神手">🎲 抓位神手</button><button type="button" class="sticker-btn" data-s="💤 想睡覺">💤 想睡覺</button></div><div style="display:flex; gap:6px; margin-bottom:8px;"><input id="inpChat" type="text" maxlength="60" placeholder="輸入想說的話..." /><button id="btnSendChat" class="btn-primary" style="width:auto; padding:0 14px;">送出</button></div><button id="btnCloseChat" class="btn-soft" style="width:100%;">關閉</button></div></div>
 <div id="seatDiceModal" class="modal-bg"><div class="modal" style="text-align:center;"><h2 id="seatModalTitle">開局抓位・擲骰抓牌</h2><div id="diceDisplay" class="dice-row">🎲 🎲</div><div id="seatResultBox" class="box" style="text-align:left;">準備抓位...</div><div style="display:flex; gap:8px;"><button id="btnReRollSeat" class="btn-soft" style="flex:0 0 auto;">重抓位</button><button id="btnStartDealAfterSeat" class="btn-primary">開始抓牌＋補花！</button></div></div></div>
 <div id="settleModal" class="modal-bg"><div class="modal"><h2 id="settleTitle">本局結算</h2><div id="settleDetail" class="box"></div><div class="row-2 field"><div><label for="selType">類型</label><select id="selType"><option value="win">放槍</option><option value="zimo">自摸</option><option value="drawGame">流局</option></select></div><div><label for="selWinner">贏家</label><select id="selWinner"></select></div></div><div class="field" id="loserWrap"><label for="selLoser">放槍者</label><select id="selLoser"></select></div><div class="row-2 field"><div><label for="inpBase">底</label><input id="inpBase" type="number" value="50" min="0" /></div><div><label for="inpPerTai">每台</label><input id="inpPerTai" type="number" value="20" min="0" /></div></div><div class="field"><label for="inpTai">台數</label><input id="inpTai" type="number" value="1" min="0" /></div><div id="settlePreview" class="box"></div><div style="display:flex; gap:8px;"><button id="btnConfirmSettle" class="btn-primary">確認入帳並下一局</button><button id="btnCloseSettle" class="btn-soft">關閉</button></div></div></div>
-<div id="taiModal" class="modal-bg"><div class="modal"><h2>計分速查（豬豬三雀一）</h2><div class="ref-row"><span>連莊 / 拉莊</span><strong>每連拉 +1 台（2×streak）</strong></div><div class="ref-row"><span>正花</span><strong>+1 台</strong></div><div class="ref-row"><span>花槓</span><strong>+2 台</strong></div><div class="ref-row"><span>八仙過海</span><strong>+8 台</strong></div><div class="ref-row"><span>圈風/門風刻/三元刻</span><strong>+1 台</strong></div><div class="ref-row"><span>小三元 / 大三元</span><strong>+4 / +8 台</strong></div><div class="ref-row"><span>小四喜 / 大四喜</span><strong>+8 / +16 台</strong></div><div style="margin-top:10px;"><button id="btnCloseTai" class="btn-primary">知道了</button></div></div></div>
+<div id="taiModal" class="modal-bg"><div class="modal"><h2>計分速查（雀你一個）</h2><div class="ref-row"><span>連莊 / 拉莊</span><strong>每連拉 +1 台（2×streak）</strong></div><div class="ref-row"><span>正花</span><strong>+1 台</strong></div><div class="ref-row"><span>花槓</span><strong>+2 台</strong></div><div class="ref-row"><span>八仙過海</span><strong>+8 台</strong></div><div class="ref-row"><span>圈風/門風刻/三元刻</span><strong>+1 台</strong></div><div class="ref-row"><span>小三元 / 大三元</span><strong>+4 / +8 台</strong></div><div class="ref-row"><span>小四喜 / 大四喜</span><strong>+8 / +16 台</strong></div><div style="margin-top:10px;"><button id="btnCloseTai" class="btn-primary">知道了</button></div></div></div>
 <div id="ledgerModal" class="modal-bg"><div class="modal"><h2>分帳總表</h2><div id="ledgerSummary" class="box"></div><div id="ledgerHistory" class="box" style="max-height:190px; overflow-y:auto;"></div><button id="btnCloseLedger" class="btn-primary">關閉</button></div></div>
 
 <script>
@@ -644,7 +646,7 @@ input, select {
     "4": [[29,30,12,"#2f4f6f"],[71,30,12,"#2b6e4c"],[29,86,12,"#2b6e4c"],[71,86,12,"#2f4f6f"]],
     "5": [[27,28,11,"#2f4f6f"],[73,28,11,"#2b6e4c"],[50,58,12,"#c62828"],[27,88,11,"#2b6e4c"],[73,88,11,"#2f4f6f"]],
     "6": [[30,24,11,"#2b6e4c"],[70,24,11,"#2b6e4c"],[30,58,11,"#c62828"],[70,58,11,"#c62828"],[30,92,11,"#c62828"],[70,92,11,"#2b6e4c"]],
-    "7": [[24,21,9.5,"#2b6e4c"],[50,27,9.5,"#2b6e4c"],[76,33,9.5,"#2b6e4c"],[30,62,10,"#c62828"],[70,62,10,"#c62828"],[30,93,10,"#c62828"],[70,93,10,"#c62828"]],
+    "7": [[24,21,9.5,"#2b6e4c"],[50,27,9.5,"#2b6e4c"],[76,33,9.5,"#2b6e4c"],[30,62,10,"#c62828"],[70,62,10,"#c62828"],[30,93,10,"#c62828"],[70,93,10,"#2b6e4c"]],
     "8": [[30,21,9.5,"#2f4f6f"],[70,21,9.5,"#2f4f6f"],[30,45,9.5,"#2f4f6f"],[70,45,9.5,"#2f4f6f"],[30,71,9.5,"#2f4f6f"],[70,71,9.5,"#2f4f6f"],[30,95,9.5,"#2f4f6f"],[70,95,9.5,"#2f4f6f"]],
     "9": [[24,24,9.5,"#2b6e4c"],[50,24,9.5,"#2b6e4c"],[76,24,9.5,"#2b6e4c"],[24,58,9.5,"#c62828"],[50,58,9.5,"#c62828"],[76,58,9.5,"#c62828"],[24,92,9.5,"#2b6e4c"],[50,92,9.5,"#2f4f6f"],[76,92,9.5,"#2b6e4c"]]
   };
@@ -1255,8 +1257,6 @@ input, select {
   document.querySelectorAll("#stickerGrid .sticker-btn").forEach(b => b.addEventListener("click", () => { pushChatMessage(b.dataset.s); document.getElementById("chatModal").style.display = "none"; }));
   document.getElementById("btnCloseDetail").onclick = () => { document.getElementById("playerDetailModal").style.display = "none"; };
   document.getElementById("btnSort").onclick = () => { SFX.click(); const players = JSON.parse(JSON.stringify(roomState.players || {})); players[playerId].hand = sortHand(players[playerId].hand); selectedTileIdx = null; stagedRightIdx = null; writeRoom(currentRoom, Object.assign({}, roomState, { players })); };
-  document.getElementById("btnMoveLeft").onclick = () => { if (selectedTileIdx > 0) moveTile(selectedTileIdx, selectedTileIdx - 1); };
-  document.getElementById("btnMoveRight").onclick = () => { const h = roomState?.players?.[playerId]?.hand || []; if (selectedTileIdx !== null && selectedTileIdx < h.length - 1) moveTile(selectedTileIdx, selectedTileIdx + 1); };
   document.getElementById("btnDraw").onclick = () => {
     if (!canMyDraw(roomState)) return alert("目前不能摸牌");
     const deck = (roomState.deck || []).slice(), players = JSON.parse(JSON.stringify(roomState.players || {}));
