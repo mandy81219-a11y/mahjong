@@ -128,4 +128,220 @@ input[type="text"] {
   flex-wrap: wrap;
   gap: 8px;
   align-items: center;
-  justify-content: space-
+  justify-content: space-between;
+  background: var(--bg-card);
+  padding: 10px 14px;
+  border-radius: 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 14px rgba(59, 42, 30, 0.08);
+}
+.table-wrap {
+  background: var(--table);
+  border-radius: 24px;
+  padding: 16px;
+  box-shadow: inset 0 0 0 4px var(--table-inner);
+}
+.seats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.seat {
+  background: rgba(255, 250, 243, 0.92);
+  border-radius: 14px;
+  padding: 10px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+}
+.seat svg {
+  width: 28px;
+  height: 28px;
+  vertical-align: middle;
+  margin-right: 4px;
+}
+.seat.turn { outline: 3px solid #fff3c4; }
+.center-box {
+  background: rgba(255, 250, 243, 0.85);
+  border-radius: 16px;
+  padding: 12px;
+  margin-bottom: 14px;
+}
+.discards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 44px;
+  margin-top: 6px;
+}
+.hand {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 12px;
+  background: var(--bg-card);
+  border-radius: 18px;
+  min-height: 76px;
+}
+.tile {
+  min-width: 42px;
+  height: 58px;
+  padding: 0 6px;
+  border-radius: 8px;
+  background: var(--tile-bg);
+  border: 1px solid var(--tile-border);
+  box-shadow: 0 3px 0 #cbb49e;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tile.selected { transform: translateY(-8px); border-color: var(--accent); }
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.modal-bg {
+  position: fixed;
+  inset: 0;
+  background: rgba(45, 30, 18, 0.55);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 99;
+}
+.modal {
+  background: var(--bg-card);
+  border-radius: 22px;
+  padding: 22px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+}
+.modal h2 { margin: 0 0 10px; font-size: 19px; }
+.settle-list {
+  background: #f4ece2;
+  border-radius: 14px;
+  padding: 12px;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 12px 0;
+  white-space: pre-wrap;
+}
+</style>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
+</head>
+<body>
+<div id="lobby">
+  <div class="card">
+    <h1>極簡奶茶風・台灣16張麻將</h1>
+    <div class="subtitle">四家同桌・50/20 含花計分・Firebase 即時連線</div>
+
+    <div class="field">
+      <label for="inpName">您的暱稱</label>
+      <input id="inpName" type="text" maxlength="10" placeholder="例如：Mandy" />
+    </div>
+
+    <div class="field">
+      <label>選擇 Q 版豬豬頭像</label>
+      <div id="avatarGrid" class="avatar-grid"></div>
+    </div>
+
+    <button id="btnCreateRoom" class="btn-primary">建立新房間（產生 6 碼房號）</button>
+
+    <div class="divider">—— 或輸入朋友的房號加入 ——</div>
+
+    <div class="field" style="display:flex; gap:8px; margin-bottom:14px;">
+      <input id="inpRoomCode" type="text" maxlength="6" placeholder="輸入 6 碼房號" style="text-transform:uppercase; letter-spacing:2px; font-weight:700;" />
+      <button id="btnJoinRoom" class="btn-soft" style="white-space:nowrap;">加入房間</button>
+    </div>
+
+    <div style="text-align:center;">
+      <span id="fbStatus" class="status-pill">連線 Firebase 中...</span>
+    </div>
+  </div>
+</div>
+
+<div id="game">
+  <div class="topbar">
+    <div>
+      <strong id="roomLabel">房號：------</strong>
+      <span id="remainLabel" style="margin-left:10px; color:var(--muted);">剩餘牌數：--</span>
+    </div>
+    <div style="display:flex; gap:8px;">
+      <button id="btnCopyCode" class="btn-soft">複製房號</button>
+      <button id="btnLeaveRoom" class="btn-soft">離開</button>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <div id="seats" class="seats"></div>
+    <div class="center-box">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong id="turnLabel">等待玩家入座...</strong>
+        <span id="lastDiscardLabel" style="font-size:13px; color:var(--muted);"></span>
+      </div>
+      <div id="discards" class="discards"></div>
+    </div>
+
+    <div id="hand" class="hand"></div>
+
+    <div class="actions">
+      <button id="btnDeal" class="btn-primary" style="width:auto; padding:10px 18px;">發牌 / 開局</button>
+      <button id="btnDraw" class="btn-soft">摸牌</button>
+      <button id="btnDiscard" class="btn-soft">打出選中牌</button>
+      <button id="btnPong" class="btn-soft">碰</button>
+      <button id="btnKong" class="btn-soft">槓</button>
+      <button id="btnHu" class="btn-soft">胡牌結算</button>
+    </div>
+  </div>
+</div>
+
+<div id="settleModal" class="modal-bg">
+  <div class="modal">
+    <h2>本局結算（50/20 含花計分）</h2>
+    <div id="settleContent" class="settle-list"></div>
+    <button id="btnCloseSettle" class="btn-primary">繼續下一局</button>
+  </div>
+</div>
+
+<script>
+const pigSvgBase = (extra = "", eyes = `<circle cx="38" cy="48" r="4" fill="#3b2a1e"/><circle cx="62" cy="48" r="4" fill="#3b2a1e"/>`) => `
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <ellipse cx="26" cy="28" rx="12" ry="15" transform="rotate(-25 26 28)" fill="#f7b2c4" stroke="#8c5e3c" stroke-width="3"/>
+  <ellipse cx="74" cy="28" rx="12" ry="15" transform="rotate(25 74 28)" fill="#f7b2c4" stroke="#8c5e3c" stroke-width="3"/>
+  <ellipse cx="50" cy="54" rx="36" ry="32" fill="#ffd1dc" stroke="#8c5e3c" stroke-width="3"/>
+  <ellipse cx="28" cy="58" rx="6" ry="4" fill="#ff9eb5" opacity="0.7"/>
+  <ellipse cx="72" cy="58" rx="6" ry="4" fill="#ff9eb5" opacity="0.7"/>
+  ${eyes}
+  <ellipse cx="50" cy="60" rx="14" ry="10" fill="#ffadc2" stroke="#8c5e3c" stroke-width="2.5"/>
+  <ellipse cx="45" cy="60" rx="2.5" ry="3.5" fill="#8c5e3c"/>
+  <ellipse cx="55" cy="60" rx="2.5" ry="3.5" fill="#8c5e3c"/>
+  ${extra}
+</svg>`;
+
+window.avatars = [
+  { id: "classic", name: "經典豬", svg: pigSvgBase() },
+  { id: "bow", name: "蝴蝶結豬", svg: pigSvgBase(`<path d="M50 26 C40 16 28 22 36 32 C40 30 45 28 50 26 Z" fill="#ff6b9d" stroke="#8c5e3c" stroke-width="2"/><path d="M50 26 C60 16 72 22 64 32 C60 30 55 28 50 26 Z" fill="#ff6b9d" stroke="#8c5e3c" stroke-width="2"/><circle cx="50" cy="26" r="4" fill="#ffe066" stroke="#8c5e3c" stroke-width="2"/>`) },
+  { id: "glasses", name: "眼鏡豬", svg: pigSvgBase(`<circle cx="38" cy="48" r="9" fill="none" stroke="#5c3d2e" stroke-width="3"/><circle cx="62" cy="48" r="9" fill="none" stroke="#5c3d2e" stroke-width="3"/><line x1="47" y1="48" x2="53" y2="48" stroke="#5c3d2e" stroke-width="3"/>`) },
+  { id: "beret", name: "貝雷帽豬", svg: pigSvgBase(`<ellipse cx="50" cy="24" rx="26" ry="10" fill="#b08968" stroke="#5c3d2e" stroke-width="3"/><circle cx="50" cy="14" r="4" fill="#5c3d2e"/>`) },
+  { id: "crown", name: "皇冠豬", svg: pigSvgBase(`<path d="M34 26 L38 12 L46 21 L50 10 L54 21 L62 12 L66 26 Z" fill="#ffd166" stroke="#8c5e3c" stroke-width="2.5" stroke-linejoin="round"/>`) },
+  { id: "wink", name: "眨眼愛心豬", svg: pigSvgBase(
+    `<path d="M76 28 C76 23 82 23 82 28 C82 32 76 36 76 36 C76 36 70 32 70 28 C70 23 76 23 76 28 Z" fill="#ff5d8f"/>`,
+    <circle cx="38" cy="48" r="4" fill="#3b2a1e"/><path d="M57 48 Q62 43 67 48" fill="none" stroke="#3b2a1e" stroke-width="3.2" stroke-linecap="round"/>
+  )}
+];
+
+window.selectedAvatar = window.avatars[0].svg;
+const avatarGrid = document.getElementById("avatarGrid");
+avatarGrid.innerHTML = "";
+window.avatars.forEach((item, i) => {
+  const b = document.
