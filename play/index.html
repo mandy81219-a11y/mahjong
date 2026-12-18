@@ -236,8 +236,6 @@ input[type="text"] {
   white-space: pre-wrap;
 }
 </style>
-<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
 </head>
 <body>
 <div id="lobby">
@@ -313,6 +311,7 @@ input[type="text"] {
   </div>
 </div>
 
+<!-- 1. 先畫出 6 款不同風格 Q 版豬豬大頭 -->
 <script>
 const pigSvgBase = (extra = "", eyes = `<circle cx="38" cy="48" r="4" fill="#3b2a1e"/><circle cx="62" cy="48" r="4" fill="#3b2a1e"/>`) => `
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
@@ -320,28 +319,4 @@ const pigSvgBase = (extra = "", eyes = `<circle cx="38" cy="48" r="4" fill="#3b2
   <ellipse cx="74" cy="28" rx="12" ry="15" transform="rotate(25 74 28)" fill="#f7b2c4" stroke="#8c5e3c" stroke-width="3"/>
   <ellipse cx="50" cy="54" rx="36" ry="32" fill="#ffd1dc" stroke="#8c5e3c" stroke-width="3"/>
   <ellipse cx="28" cy="58" rx="6" ry="4" fill="#ff9eb5" opacity="0.7"/>
-  <ellipse cx="72" cy="58" rx="6" ry="4" fill="#ff9eb5" opacity="0.7"/>
-  ${eyes}
-  <ellipse cx="50" cy="60" rx="14" ry="10" fill="#ffadc2" stroke="#8c5e3c" stroke-width="2.5"/>
-  <ellipse cx="45" cy="60" rx="2.5" ry="3.5" fill="#8c5e3c"/>
-  <ellipse cx="55" cy="60" rx="2.5" ry="3.5" fill="#8c5e3c"/>
-  ${extra}
-</svg>`;
-
-window.avatars = [
-  { id: "classic", name: "經典豬", svg: pigSvgBase() },
-  { id: "bow", name: "蝴蝶結豬", svg: pigSvgBase(`<path d="M50 26 C40 16 28 22 36 32 C40 30 45 28 50 26 Z" fill="#ff6b9d" stroke="#8c5e3c" stroke-width="2"/><path d="M50 26 C60 16 72 22 64 32 C60 30 55 28 50 26 Z" fill="#ff6b9d" stroke="#8c5e3c" stroke-width="2"/><circle cx="50" cy="26" r="4" fill="#ffe066" stroke="#8c5e3c" stroke-width="2"/>`) },
-  { id: "glasses", name: "眼鏡豬", svg: pigSvgBase(`<circle cx="38" cy="48" r="9" fill="none" stroke="#5c3d2e" stroke-width="3"/><circle cx="62" cy="48" r="9" fill="none" stroke="#5c3d2e" stroke-width="3"/><line x1="47" y1="48" x2="53" y2="48" stroke="#5c3d2e" stroke-width="3"/>`) },
-  { id: "beret", name: "貝雷帽豬", svg: pigSvgBase(`<ellipse cx="50" cy="24" rx="26" ry="10" fill="#b08968" stroke="#5c3d2e" stroke-width="3"/><circle cx="50" cy="14" r="4" fill="#5c3d2e"/>`) },
-  { id: "crown", name: "皇冠豬", svg: pigSvgBase(`<path d="M34 26 L38 12 L46 21 L50 10 L54 21 L62 12 L66 26 Z" fill="#ffd166" stroke="#8c5e3c" stroke-width="2.5" stroke-linejoin="round"/>`) },
-  { id: "wink", name: "眨眼愛心豬", svg: pigSvgBase(
-    `<path d="M76 28 C76 23 82 23 82 28 C82 32 76 36 76 36 C76 36 70 32 70 28 C70 23 76 23 76 28 Z" fill="#ff5d8f"/>`,
-    <circle cx="38" cy="48" r="4" fill="#3b2a1e"/><path d="M57 48 Q62 43 67 48" fill="none" stroke="#3b2a1e" stroke-width="3.2" stroke-linecap="round"/>
-  )}
-];
-
-window.selectedAvatar = window.avatars[0].svg;
-const avatarGrid = document.getElementById("avatarGrid");
-avatarGrid.innerHTML = "";
-window.avatars.forEach((item, i) => {
-  const b = document.
+  <ellipse cx="72" cy="58" rx="6" ry
