@@ -2,14 +2,14 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>極簡奶茶風・台灣16張麻將</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>極簡奶茶風・明星三缺一牌桌版・台灣16張麻將</title>
 <style>
 :root {
   --bg: #f6f1ea;
   --bg-card: #fffaf3;
-  --table: #2d5a43;
-  --table-inner: #1e4230;
+  --table: #255a41;
+  --table-edge: #6b472b;
   --text: #3b2a1e;
   --muted: #7b6250;
   --accent: #8c5e3c;
@@ -25,6 +25,8 @@ html, body {
   background: var(--bg);
   color: var(--text);
 }
+
+/* 大廳樣式 */
 #lobby {
   min-height: 100vh;
   display: flex;
@@ -72,21 +74,22 @@ input[type="text"], input[type="number"], select {
 .avatar-btn.active { border-color: var(--accent); background: #f4e6d8; }
 .btn-primary {
   width: 100%;
-  padding: 13px;
+  padding: 12px;
   border: 0;
-  border-radius: 14px;
+  border-radius: 12px;
   background: var(--accent);
   color: #fff;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
   cursor: pointer;
 }
 .btn-soft {
-  padding: 10px 14px;
+  padding: 8px 12px;
   border: 0;
-  border-radius: 12px;
+  border-radius: 10px;
   background: #e6d7c8;
   color: var(--text);
+  font-size: 13px;
   font-weight: 700;
   cursor: pointer;
 }
@@ -106,16 +109,32 @@ input[type="text"], input[type="number"], select {
 }
 .status-pill.ok { background: #d7f2df; color: #175c32; font-weight: 700; }
 .status-pill.warn { background: #fce6d4; color: #8a4312; font-weight: 700; }
-#game { display: none; min-height: 100vh; padding: 10px 14px; max-width: 1400px; margin: 0 auto; }
+
+/* ===== 明星三缺一 四方位牌桌 ===== */
+#game {
+  display: none;
+  width: 100%;
+  min-height: 100vh;
+  background: #1b3829;
+  flex-direction: column;
+  padding: 6px;
+}
 .topbar {
-  display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
-  background: var(--bg-card); padding: 10px 14px; border-radius: 16px; margin-bottom: 12px;
-  box-shadow: 0 4px 14px rgba(59, 42, 30, 0.08);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255, 250, 243, 0.94);
+  padding: 6px 12px;
+  border-radius: 12px;
+  margin-bottom: 6px;
+  font-size: 13px;
 }
 .rate-tag {
   display: inline-block;
-  margin-left: 8px;
-  padding: 2px 8px;
+  margin-left: 6px;
+  padding: 2px 7px;
   border-radius: 999px;
   background: #efe2d4;
   color: var(--accent);
@@ -132,48 +151,175 @@ input[type="text"], input[type="number"], select {
   font-size: 11px;
   font-weight: 700;
 }
-.table-wrap {
-  background: radial-gradient(circle at 50% 35%, #376e52 0%, var(--table) 68%, #214533 100%);
-  border-radius: 24px;
-  padding: 16px;
-  border: 6px solid #6b472b;
-  box-shadow: inset 0 0 24px rgba(0,0,0,0.35), 0 10px 24px rgba(0,0,0,0.18);
-}
-.seats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
-.seat {
-  background: rgba(255, 250, 243, 0.94); border-radius: 14px; padding: 10px 12px;
-  display: flex; flex-direction: column; gap: 4px; font-size: 14px;
-}
-.seat-top { display: flex; justify-content: space-between; align-items: center; }
-.seat svg.pig { width: 26px; height: 26px; vertical-align: middle; margin-right: 4px; }
-.seat.turn { outline: 3px solid #ffe082; box-shadow: 0 0 12px rgba(255, 224, 130, 0.65); }
-.flower-row { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; min-height: 24px; font-size: 12px; color: var(--muted); }
 .score-pos { color: var(--win); font-weight: 700; }
 .score-neg { color: var(--lose); font-weight: 700; }
-.center-box { background: rgba(255, 250, 243, 0.9); border-radius: 16px; padding: 12px; margin-bottom: 14px; }
-.discards { display: flex; flex-wrap: wrap; gap: 5px; min-height: 54px; margin-top: 8px; align-items: flex-end; }
-.hand-label { color: #fff8e7; font-size: 13px; margin: 0 0 6px 4px; display: flex; justify-content: space-between; }
+
+/* 桌布主體 */
+.m31-table {
+  flex: 1;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 6px;
+  background: radial-gradient(circle at 50% 45%, #377a59 0%, var(--table) 65%, #1a402e 100%);
+  border: 6px solid var(--table-edge);
+  border-radius: 20px;
+  padding: 8px;
+  box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.45);
+  min-height: calc(100vh - 64px);
+}
+
+/* 玩家頭像卡片（四方位共用） */
+.p-card {
+  background: rgba(255, 250, 243, 0.94);
+  border-radius: 12px;
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.p-card.turn {
+  outline: 3px solid #ffe082;
+  box-shadow: 0 0 14px rgba(255, 224, 130, 0.85);
+}
+.p-card svg.pig { width: 32px; height: 32px; flex: 0 0 auto; }
+.p-info { display: flex; flex-direction: column; line-height: 1.3; }
+.p-flowers { display: flex; flex-wrap: wrap; gap: 2px; align-items: center; margin-top: 2px; }
+
+/* 上方：對家 */
+.seat-top-area {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+/* 中段：上家 + 中央牌桌 + 下家 */
+.seat-mid-area {
+  display: grid;
+  grid-template-columns: 128px 1fr 128px;
+  gap: 8px;
+  align-items: center;
+}
+.side-seat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.side-seat .p-card {
+  flex-direction: column;
+  text-align: center;
+  width: 100%;
+  padding: 8px 6px;
+}
+
+/* 中央：海底棄牌＋方位盤 */
+.center-board {
+  background: rgba(18, 52, 36, 0.65);
+  border: 2px solid rgba(255, 232, 163, 0.35);
+  border-radius: 16px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-height: 200px;
+}
+.compass-box {
+  background: #143626;
+  border: 2px solid #d4af37;
+  border-radius: 12px;
+  padding: 6px 14px;
+  color: #ffe082;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+}
+.discards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  justify-content: center;
+  align-content: flex-start;
+  width: 100%;
+  min-height: 110px;
+}
+
+/* 下方：自家資訊 + 操作鈕 + 單排手牌 */
+.seat-bottom-area {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.bottom-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: flex-end;
+}
+.hand-label {
+  color: #fff8e7;
+  font-size: 12px;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 4px;
+}
 .hand {
   display: flex;
   flex-wrap: nowrap;
   gap: 4px;
-  padding: 14px 10px 16px;
+  padding: 12px 10px 14px;
   background: rgba(255, 250, 243, 0.14);
   border: 1px solid rgba(255,255,255,0.2);
-  border-radius: 18px;
-  min-height: 98px;
+  border-radius: 14px;
+  min-height: 92px;
   align-items: flex-end;
   justify-content: center;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
 }
 
-/* 逼真台灣實體麻將牌 3D 樣式（象牙白牌面＋翠綠厚底） */
+/* 蓋牌示意（對家/左右家手牌） */
+.card-backs {
+  display: flex;
+  gap: 2px;
+  opacity: 0.9;
+}
+.card-backs.vertical {
+  flex-direction: column;
+}
+.tile-back {
+  width: 14px;
+  height: 20px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #1b6b45, #124a2f);
+  border: 1px solid #0b2e1d;
+  box-shadow: 0 2px 0 #0a2417;
+}
+.card-backs.vertical .tile-back {
+  width: 20px;
+  height: 10px;
+}
+
+/* 逼真台灣實體麻將牌 3D 樣式 */
 .mj-tile {
   position: relative;
   flex: 0 0 auto;
-  width: clamp(32px, 5vw, 52px);
-  height: clamp(48px, 7.3vw, 76px);
+  width: clamp(32px, 4.9vw, 52px);
+  height: clamp(48px, 7.2vw, 76px);
   border-radius: 7px;
   background: linear-gradient(180deg, #1b6b45 0%, #145234 100%);
   border: 1px solid #0f3f28;
@@ -209,37 +355,24 @@ input[type="text"], input[type="number"], select {
   background: linear-gradient(180deg, #fffdf4 0%, #fff2d6 100%);
 }
 .mj-tile.discard-tile {
-  width: 34px;
-  height: 50px;
+  width: 30px;
+  height: 44px;
   border-radius: 5px;
-  box-shadow: 0 4px 0 #0d3622, 0 5px 7px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 3px 0 #0d3622, 0 4px 6px rgba(0, 0, 0, 0.25);
   cursor: default;
 }
-.mj-tile.discard-tile::before {
-  inset: 0 0 4px 0;
-  border-radius: 4px;
-}
-.mj-tile.discard-tile > svg {
-  height: calc(100% - 4px);
-  padding: 2px 1px;
-}
+.mj-tile.discard-tile::before { inset: 0 0 4px 0; border-radius: 4px; }
+.mj-tile.discard-tile > svg { height: calc(100% - 4px); padding: 2px 1px; }
 .mj-tile.mini-tile {
-  width: 24px;
-  height: 34px;
-  border-radius: 4px;
+  width: 20px;
+  height: 28px;
+  border-radius: 3px;
   box-shadow: 0 2px 0 #0d3622;
   cursor: default;
 }
-.mj-tile.mini-tile::before {
-  inset: 0 0 3px 0;
-  border-radius: 3px;
-}
-.mj-tile.mini-tile > svg {
-  height: calc(100% - 3px);
-  padding: 1px;
-}
+.mj-tile.mini-tile::before { inset: 0 0 2px 0; border-radius: 3px; }
+.mj-tile.mini-tile > svg { height: calc(100% - 2px); padding: 1px; }
 
-.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; justify-content: center; }
 .modal-bg {
   position: fixed; inset: 0; background: rgba(45, 30, 18, 0.55);
   display: none; align-items: center; justify-content: center; padding: 16px; z-index: 99;
@@ -254,8 +387,11 @@ input[type="text"], input[type="number"], select {
   line-height: 1.7; margin: 12px 0; white-space: pre-wrap;
 }
 .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-@media (max-width: 720px) {
-  .seats { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 680px) {
+  .seat-mid-area { grid-template-columns: 92px 1fr 92px; gap: 4px; }
+  .p-card { font-size: 11px; padding: 5px; }
+  .p-card svg.pig { width: 26px; height: 26px; }
+  .card-backs.vertical { display: none; }
 }
 </style>
 </head>
@@ -263,7 +399,7 @@ input[type="text"], input[type="number"], select {
 <div id="lobby">
   <div class="card">
     <h1>極簡奶茶風・台灣16張麻將</h1>
-    <div class="subtitle">正統 144 張含花補花・可加 AI 豬開局・線上分帳</div>
+    <div class="subtitle">明星三缺一牌桌模式・可加 AI 豬・線上分帳</div>
 
     <div class="field">
       <label for="inpName">您的暱稱</label>
@@ -309,49 +445,67 @@ input[type="text"], input[type="number"], select {
   </div>
 </div>
 
+<!-- 明星三缺一 風格牌桌 -->
 <div id="game">
   <div class="topbar">
     <div>
       <strong id="roomLabel">房號：------</strong>
       <span id="rateBadge" class="rate-tag">底 50 / 台 20</span>
-      <span id="remainLabel" style="margin-left:10px; color:var(--muted);">剩餘牌數：--</span>
     </div>
-    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+    <div style="display:flex; gap:6px; flex-wrap:wrap;">
+      <button id="btnAddAI" class="btn-soft" style="background:#ffe0b2;">補滿 AI 豬</button>
+      <button id="btnDeal" class="btn-primary" style="width:auto; padding:6px 14px;">發牌 / 開局</button>
       <button id="btnLedger" class="btn-soft">分帳明細</button>
       <button id="btnCopyCode" class="btn-soft">複製房號</button>
       <button id="btnLeaveRoom" class="btn-soft">離開</button>
     </div>
   </div>
 
-  <div class="table-wrap">
-    <div id="seats" class="seats"></div>
-    <div class="center-box">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <strong id="turnLabel">等待玩家入座...</strong>
-        <span id="lastDiscardLabel" style="font-size:13px; color:var(--muted);"></span>
+  <div class="m31-table">
+    <!-- 上方：對家 -->
+    <div class="seat-top-area">
+      <div id="seatAcross"></div>
+    </div>
+
+    <!-- 中段：上家 | 海底中央盤 | 下家 -->
+    <div class="seat-mid-area">
+      <div class="side-seat" id="seatLeft"></div>
+
+      <div class="center-board">
+        <div class="compass-box">
+          <span id="turnLabel">等待開局...</span>
+          <span id="remainLabel">剩餘：--</span>
+          <span id="lastDiscardLabel" style="color:#fff;"></span>
+        </div>
+        <div id="discards" class="discards"></div>
       </div>
-      <div id="discards" class="discards"></div>
+
+      <div class="side-seat" id="seatRight"></div>
     </div>
 
-    <div class="hand-label">
-      <span>我的手牌（點 1 下選牌、點 2 下出牌）</span>
-      <span id="myFlowerCount">我的花牌：0 張</span>
-    </div>
-    <div id="hand" class="hand"></div>
-
-    <div class="actions">
-      <button id="btnAddAI" class="btn-soft" style="background:#ffe0b2;">補滿 AI 豬</button>
-      <button id="btnDeal" class="btn-primary" style="width:auto; padding:10px 18px;">發牌 / 開局</button>
-      <button id="btnDraw" class="btn-soft">摸牌（遇花自動補）</button>
-      <button id="btnDiscard" class="btn-soft">打出選中牌</button>
-      <button id="btnPong" class="btn-soft">碰</button>
-      <button id="btnKong" class="btn-soft">槓</button>
-      <button id="btnTing" class="btn-soft" style="background:#ffe082;">聽牌</button>
-      <button id="btnHu" class="btn-soft" style="background:#f3d6c4;">胡牌 / 記帳結算</button>
+    <!-- 下方：自家資訊 + 喊牌按鈕 + 單排手牌 -->
+    <div class="seat-bottom-area">
+      <div class="bottom-bar">
+        <div id="seatSelf"></div>
+        <div class="actions">
+          <button id="btnDraw" class="btn-soft">摸牌</button>
+          <button id="btnDiscard" class="btn-soft">出牌</button>
+          <button id="btnPong" class="btn-soft">碰</button>
+          <button id="btnKong" class="btn-soft">槓</button>
+          <button id="btnTing" class="btn-soft" style="background:#ffe082;">聽牌</button>
+          <button id="btnHu" class="btn-soft" style="background:#f3d6c4;">胡牌 / 記帳</button>
+        </div>
+      </div>
+      <div class="hand-label">
+        <span>點 1 下選牌・點 2 下直接出牌</span>
+        <span id="myFlowerCount">花牌：0 張</span>
+      </div>
+      <div id="hand" class="hand"></div>
     </div>
   </div>
 </div>
 
+<!-- 結算視窗 -->
 <div id="settleModal" class="modal-bg">
   <div class="modal">
     <h2>本局結算（含花記帳・可改底台）</h2>
@@ -392,6 +546,7 @@ input[type="text"], input[type="number"], select {
   </div>
 </div>
 
+<!-- 分帳視窗 -->
 <div id="ledgerModal" class="modal-bg">
   <div class="modal">
     <h2>線上分帳總表與紀錄</h2>
@@ -416,12 +571,9 @@ pigButtons.forEach((btn, idx) => {
   });
 });
 
-// 台灣麻將 8 張花牌定義（春1 夏2 秋3 冬4 / 梅1 蘭2 竹3 菊4）
 const SEASON_FLOWERS = { "春": 1, "夏": 2, "秋": 3, "冬": 4 };
 const PLANT_FLOWERS = { "梅": 1, "蘭": 2, "竹": 3, "菊": 4 };
 const ALL_FLOWERS = new Set(["春","夏","秋","冬","梅","蘭","竹","菊"]);
-
-// 逼真台灣麻將牌面 SVG 繪製
 const CN_NUM = { "1": "一", "2": "二", "3": "三", "4": "四", "5": "五", "6": "六", "7": "七", "8": "八", "9": "九" };
 const DOT_POS = {
   "1": [[50, 58, 25, "#c62828"]],
@@ -440,7 +592,6 @@ function drawDot(cx, cy, r, col) {
           <circle cx="${cx}" cy="${cy}" r="${(r * 0.62).toFixed(1)}" fill="none" stroke="#fffdf9" stroke-width="1.8"/>
           <circle cx="${cx}" cy="${cy}" r="${(r * 0.25).toFixed(1)}" fill="#fffdf9"/>`;
 }
-
 function drawBamboo(x, y, h, color) {
   return `<g transform="translate(${x},${y})">
     <rect x="-7" y="${-h/2}" width="14" height="${h}" rx="5" fill="${color}" stroke="#0f2f1f" stroke-width="1"/>
@@ -449,7 +600,6 @@ function drawBamboo(x, y, h, color) {
     <circle cx="0" cy="${h/4}" r="1.8" fill="#fffdf9" opacity="0.8"/>
   </g>`;
 }
-
 function renderTileSvg(tile) {
   const rank = tile.slice(0, 1);
   if (tile.endsWith("萬")) {
@@ -520,7 +670,6 @@ function renderTileSvg(tile) {
     <text x="50" y="80" text-anchor="middle" font-size="68" font-weight="900" fill="${col}" font-family="DFKai-SB, BiauKai, STKaiti, serif">${tile}</text>
   </svg>`;
 }
-
 function createTileEl(tile, sizeClass) {
   const el = document.createElement("div");
   el.className = "mj-tile" + (sizeClass ? " " + sizeClass : "");
@@ -634,11 +783,8 @@ function drawNonFlower(deck, player) {
   player.flowers = player.flowers || [];
   while (deck.length > 0) {
     const t = deck.shift();
-    if (ALL_FLOWERS.has(t)) {
-      player.flowers.push(t);
-    } else {
-      return t;
-    }
+    if (ALL_FLOWERS.has(t)) player.flowers.push(t);
+    else return t;
   }
   return null;
 }
@@ -665,32 +811,26 @@ function scheduleAITurn() {
   if (!turnPlayer || !turnPlayer.isAI) return;
   if (!turnPlayer.hand || turnPlayer.hand.length === 0) return;
 
-  // 給玩家 5 秒思考與反應空間
   aiRemainSec = 5;
   const updateTurnText = () => {
     const el = document.getElementById("turnLabel");
-    if (el) el.textContent = "目前回合：" + turnPlayer.name + "（思考中 " + aiRemainSec + "s...）";
+    if (el) el.textContent = "輪到：" + turnPlayer.name + "（" + aiRemainSec + "s）";
   };
   updateTurnText();
 
   aiCountdownTimer = setInterval(() => {
     aiRemainSec = Math.max(0, aiRemainSec - 1);
     updateTurnText();
-    if (aiRemainSec <= 0) {
-      clearInterval(aiCountdownTimer);
-      aiCountdownTimer = null;
-    }
+    if (aiRemainSec <= 0) { clearInterval(aiCountdownTimer); aiCountdownTimer = null; }
   }, 1000);
 
   aiTimer = setTimeout(async () => {
     stopAITimers();
-    if (!roomState || !currentRoom) return;
-    if (roomState.turn !== turnId) return;
+    if (!roomState || !currentRoom || roomState.turn !== turnId) return;
     const deck = (roomState.deck || []).slice();
     const pCopy = JSON.parse(JSON.stringify(roomState.players || {}));
     const ai = pCopy[turnId];
     if (!ai || !ai.isAI) return;
-
     const drawn = drawNonFlower(deck, ai);
     if (!drawn) return;
     ai.hand = (ai.hand || []).concat([drawn]);
@@ -718,68 +858,117 @@ async function discardTileByIndex(idx) {
   await writeRoom(currentRoom, Object.assign({}, roomState, { players, discards, turn: ids[nextIdx] || playerId }), false);
 }
 
+function renderPlayerCard(entry, turnId, isSelf) {
+  const card = document.createElement("div");
+  if (!entry) {
+    card.className = "p-card";
+    card.innerHTML = '<div class="p-info"><span style="color:var(--muted);">空位</span><span>等待加入</span></div>';
+    return card;
+  }
+  const [pid, p] = entry;
+  card.className = "p-card" + (pid === turnId ? " turn" : "");
+  const tag = isSelf ? " (你)" : (p.isAI ? " [AI]" : "");
+  const tingTag = p.isTing ? '<span class="ting-badge">聽牌</span>' : "";
+  card.innerHTML = (p.avatar || "") +
+    '<div class="p-info">' +
+    '<span><strong>' + p.name + '</strong>' + tag + tingTag + '</span>' +
+    '<span>' + fmtMoney(p.score) + '元｜' + (p.hand || []).length + '張</span>' +
+    '</div>';
+  const fls = p.flowers || [];
+  if (fls.length) {
+    const flRow = document.createElement("div");
+    flRow.className = "p-flowers";
+    fls.forEach(f => flRow.appendChild(createTileEl(f, "mini-tile")));
+    card.querySelector(".p-info").appendChild(flRow);
+  }
+  return card;
+}
+
+function renderCardBacks(count, isVertical) {
+  const wrap = document.createElement("div");
+  wrap.className = "card-backs" + (isVertical ? " vertical" : "");
+  const show = Math.min(count || 0, isVertical ? 10 : 12);
+  for (let i = 0; i < show; i++) {
+    const b = document.createElement("div");
+    b.className = "tile-back";
+    wrap.appendChild(b);
+  }
+  return wrap;
+}
+
 function renderRoom(data) {
   roomState = data;
   if (!data) return;
   const rate = data.rate || { base: Number(document.getElementById("inpBase").value || 50), perTai: Number(document.getElementById("inpPerTai").value || 20) };
   document.getElementById("rateBadge").textContent = "底 " + rate.base + " / 台 " + rate.perTai;
   document.getElementById("roomLabel").textContent = "房號：" + currentRoom;
-  document.getElementById("remainLabel").textContent = "剩餘牌數：" + (data.deck || []).length;
+  document.getElementById("remainLabel").textContent = "剩餘：" + (data.deck || []).length;
 
-  const players = Object.entries(data.players || {});
-  const seatsEl = document.getElementById("seats");
-  seatsEl.innerHTML = "";
+  // 依自己視角旋轉座位：自家(下)、下家(右)、對家(上)、上家(左)
+  const entries = Object.entries(data.players || {});
+  const myIdx = Math.max(0, entries.findIndex(([id]) => id === playerId));
+  const rotated = [];
   for (let i = 0; i < 4; i++) {
-    const entry = players[i];
-    const div = document.createElement("div");
-    div.className = "seat" + (entry && entry[0] === data.turn ? " turn" : "");
-    if (entry) {
-      const [pid, p] = entry;
-      const top = document.createElement("div");
-      top.className = "seat-top";
-      const tag = pid === playerId ? " (你)" : (p.isAI ? " [AI]" : "");
-      const tingTag = p.isTing ? '<span class="ting-badge">聽牌</span>' : "";
-      top.innerHTML = '<span>' + (p.avatar || "") + ' <strong>' + p.name + '</strong>' + tag + tingTag + '</span><span>' + fmtMoney(p.score) + '元｜' + (p.hand || []).length + '張</span>';
-      div.appendChild(top);
-      const flRow = document.createElement("div");
-      flRow.className = "flower-row";
-      const fls = p.flowers || [];
-      if (fls.length) {
-        flRow.textContent = "花：";
-        fls.forEach(f => flRow.appendChild(createTileEl(f, "mini-tile")));
-      } else {
-        flRow.textContent = "花：無";
-      }
-      div.appendChild(flRow);
-    } else {
-      div.innerHTML = '<div class="seat-top"><span style="color:var(--muted);">空位 ' + (i + 1) + '</span><span>可點「補滿 AI 豬」</span></div>';
-    }
-    seatsEl.appendChild(div);
+    const targetIdx = (myIdx + i) % 4;
+    rotated.push(entries[targetIdx] || null);
+  }
+  const [selfE, rightE, acrossE, leftE] = rotated;
+
+  // 對家（上）
+  const acrossEl = document.getElementById("seatAcross");
+  acrossEl.innerHTML = "";
+  const acrossWrap = document.createElement("div");
+  acrossWrap.style.cssText = "display:flex; flex-direction:column; align-items:center; gap:4px;";
+  acrossWrap.appendChild(renderPlayerCard(acrossE, data.turn, false));
+  if (acrossE && (acrossE[1].hand || []).length) {
+    acrossWrap.appendChild(renderCardBacks(acrossE[1].hand.length, false));
+  }
+  acrossEl.appendChild(acrossWrap);
+
+  // 上家（左）
+  const leftEl = document.getElementById("seatLeft");
+  leftEl.innerHTML = "";
+  leftEl.appendChild(renderPlayerCard(leftE, data.turn, false));
+  if (leftE && (leftE[1].hand || []).length) {
+    leftEl.appendChild(renderCardBacks(leftE[1].hand.length, true));
   }
 
+  // 下家（右）
+  const rightEl = document.getElementById("seatRight");
+  rightEl.innerHTML = "";
+  rightEl.appendChild(renderPlayerCard(rightE, data.turn, false));
+  if (rightE && (rightE[1].hand || []).length) {
+    rightEl.appendChild(renderCardBacks(rightE[1].hand.length, true));
+  }
+
+  // 自家（下）
+  const selfEl = document.getElementById("seatSelf");
+  selfEl.innerHTML = "";
+  selfEl.appendChild(renderPlayerCard(selfE, data.turn, true));
+
+  // 中央狀態與海底棄牌
   const turnPlayer = data.players && data.players[data.turn];
-  document.getElementById("turnLabel").textContent = turnPlayer ? "目前回合：" + turnPlayer.name + (turnPlayer.isAI ? "（思考中...）" : "") : "等待開局";
+  document.getElementById("turnLabel").textContent = turnPlayer
+    ? "輪到：" + turnPlayer.name + (turnPlayer.isAI ? "（思考中...）" : "")
+    : "等待開局";
   const discards = data.discards || [];
-  document.getElementById("lastDiscardLabel").textContent = discards.length ? "最新打出：" + discards[discards.length - 1] : "";
+  document.getElementById("lastDiscardLabel").textContent = discards.length ? "最新：" + discards[discards.length - 1] : "";
 
   const discardsEl = document.getElementById("discards");
   discardsEl.innerHTML = "";
-  discards.slice(-24).forEach(t => discardsEl.appendChild(createTileEl(t, "discard-tile")));
+  discards.slice(-36).forEach(t => discardsEl.appendChild(createTileEl(t, "discard-tile")));
 
+  // 我的手牌（單排橫向）
   const me = data.players && data.players[playerId];
-  document.getElementById("myFlowerCount").textContent = "我的花牌：" + ((me && me.flowers) ? me.flowers.length : 0) + " 張";
+  document.getElementById("myFlowerCount").textContent = "花牌：" + ((me && me.flowers) ? me.flowers.length : 0) + " 張";
   const handEl = document.getElementById("hand");
   handEl.innerHTML = "";
   ((me && me.hand) || []).forEach((t, idx) => {
     const el = createTileEl(t, "");
     if (selectedTileIdx === idx) el.classList.add("selected");
     el.onclick = () => {
-      if (selectedTileIdx === idx) {
-        discardTileByIndex(idx);
-      } else {
-        selectedTileIdx = idx;
-        renderRoom(roomState);
-      }
+      if (selectedTileIdx === idx) discardTileByIndex(idx);
+      else { selectedTileIdx = idx; renderRoom(roomState); }
     };
     handEl.appendChild(el);
   });
@@ -788,7 +977,7 @@ function renderRoom(data) {
 function enterRoom(code) {
   currentRoom = code;
   document.getElementById("lobby").style.display = "none";
-  document.getElementById("game").style.display = "block";
+  document.getElementById("game").style.display = "flex";
   const local = loadLocalRoom(code);
   if (local) renderRoom(local);
   if (db && !offlineMode) {
@@ -840,14 +1029,11 @@ document.getElementById("btnAddAI").onclick = async () => {
   if (!roomState || !currentRoom) return;
   const players = JSON.parse(JSON.stringify(roomState.players || {}));
   const aiNames = ["AI小粉", "AI嘟嘟", "AI招財", "AI奶蓋"];
-  const currentIds = Object.keys(players);
-  if (currentIds.length >= 4) return alert("已經滿 4 家囉！");
+  if (Object.keys(players).length >= 4) return alert("已經滿 4 家囉！");
   let added = 0;
   for (let i = 0; i < 4 && Object.keys(players).length < 4; i++) {
     const aiId = "ai_" + (i + 1) + "_" + Math.random().toString(36).slice(2, 5);
-    const name = aiNames[added % aiNames.length];
-    const avatar = pigSvgs[(added + 1) % pigSvgs.length] || "";
-    players[aiId] = { name, avatar, hand: [], flowers: [], score: 0, isAI: true, isTing: false };
+    players[aiId] = { name: aiNames[added % aiNames.length], avatar: pigSvgs[(added + 1) % pigSvgs.length] || "", hand: [], flowers: [], score: 0, isAI: true, isTing: false };
     added++;
   }
   await writeRoom(currentRoom, Object.assign({}, roomState, { players }), false);
@@ -859,10 +1045,7 @@ document.getElementById("btnCopyCode").onclick = () => {
     alert("已複製房號：" + currentRoom);
   }
 };
-document.getElementById("btnLeaveRoom").onclick = () => {
-  stopAITimers();
-  location.reload();
-};
+document.getElementById("btnLeaveRoom").onclick = () => { stopAITimers(); location.reload(); };
 
 document.getElementById("btnDeal").onclick = async () => {
   if (!roomState || !currentRoom) return;
@@ -920,17 +1103,13 @@ function persistRateAndSync() {
   } catch (_) {}
   document.getElementById("rateBadge").textContent = "底 " + base + " / 台 " + perTai;
   updateSettlePreview();
-  if (roomState && currentRoom) {
-    writeRoom(currentRoom, Object.assign({}, roomState, { rate: { base, perTai } }), false);
-  }
+  if (roomState && currentRoom) writeRoom(currentRoom, Object.assign({}, roomState, { rate: { base, perTai } }), false);
 }
-
 function setRate(base, perTai) {
   document.getElementById("inpBase").value = base;
   document.getElementById("inpPerTai").value = perTai;
   persistRateAndSync();
 }
-
 (function loadSavedRate() {
   try {
     const b = localStorage.getItem("mj_rate_base");
