@@ -59,7 +59,7 @@ input, select {
   display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; gap: 2px;
 }
 .avatar-btn.active { border-color: var(--accent); background: #f4e5d4; }
-.avatar-btn svg { width: 46px; height: 46px; display: block; }
+.avatar-btn svg { width: 50px; height: 50px; display: block; }
 .avatar-label { font-size: 10px; font-weight: 800; color: var(--accent-strong); }
 .btn-primary {
   width: 100%; padding: 9px 12px; border: 0; border-radius: 12px;
@@ -78,26 +78,30 @@ input, select {
 .btn-soft.hot-chi {
   background: linear-gradient(180deg, #34d399, #059669); color: #fff;
   border-color: #065f46; box-shadow: 0 0 12px rgba(16,185,129,0.85);
-  transform: scale(1.16); z-index: 2; animation: pulseChi 0.85s infinite alternate;
+  transform: scale(1.12); z-index: 2; animation: pulseChi 0.85s infinite alternate;
 }
 .btn-soft.hot-pong {
   background: linear-gradient(180deg, #38bdf8, #0284c7); color: #fff;
   border-color: #075985; box-shadow: 0 0 12px rgba(2,132,199,0.85);
-  transform: scale(1.18); z-index: 2; animation: pulsePong 0.85s infinite alternate;
+  transform: scale(1.14); z-index: 2; animation: pulsePong 0.85s infinite alternate;
 }
 .btn-soft.hot-hu {
   background: linear-gradient(180deg, #fb923c, #ea580c); color: #fff;
   border-color: #9a3412; box-shadow: 0 0 14px rgba(234,88,12,0.95);
-  transform: scale(1.26); z-index: 3; animation: pulseHu 0.75s infinite alternate;
+  transform: scale(1.2); z-index: 3; animation: pulseHu 0.75s infinite alternate;
 }
 .btn-soft.hot-ting {
   background: linear-gradient(180deg, #facc15, #ca8a04); color: #2b1e16;
   border-color: #854d0e; box-shadow: 0 0 10px rgba(234,179,8,0.8);
-  transform: scale(1.12);
+  transform: scale(1.1);
 }
-@keyframes pulseChi { from { transform: scale(1.12); } to { transform: scale(1.2); } }
-@keyframes pulsePong { from { transform: scale(1.14); } to { transform: scale(1.22); } }
-@keyframes pulseHu { from { transform: scale(1.2); } to { transform: scale(1.3); } }
+.btn-soft.hot-cancel {
+  background: linear-gradient(180deg, #fca5a5, #dc2626); color: #fff;
+  border-color: #991b1b; box-shadow: 0 0 8px rgba(220,38,38,0.55);
+}
+@keyframes pulseChi { from { transform: scale(1.08); } to { transform: scale(1.16); } }
+@keyframes pulsePong { from { transform: scale(1.1); } to { transform: scale(1.18); } }
+@keyframes pulseHu { from { transform: scale(1.15); } to { transform: scale(1.24); } }
 
 .divider { text-align: center; color: #9a7f6b; font-size: 12px; margin: 9px 0; }
 .status-pill { display: inline-block; padding: 5px 12px; border-radius: 999px; font-size: 12px; background: #f6e2cf; color: #7c3f18; font-weight: 700; }
@@ -129,7 +133,7 @@ input, select {
 
 #alertStrip {
   display: none; flex: 0 0 auto; background: #fff0dc; border: 1.5px solid #ea580c;
-  color: #7c2d12; border-radius: 7px; padding: 1px 6px; font-size: 10px; font-weight: 800;
+  color: #7c2d12; border-radius: 7px; padding: 2px 6px; font-size: 10px; font-weight: 800;
   align-items: center; justify-content: space-between; gap: 4px;
 }
 #alertStrip.show { display: flex; }
@@ -145,30 +149,30 @@ input, select {
 .seat-wrap { display: flex; flex-direction: column; min-width: 0; }
 .p-card {
   background: rgba(255,250,243,0.94); border: 1.5px solid #d6bea3; border-radius: 999px;
-  padding: 2px 6px 2px 3px; display: flex; align-items: center; gap: 4px; font-size: 10px; min-width: 0;
+  padding: 2px 7px 2px 4px; display: flex; align-items: center; gap: 5px; font-size: 10px; min-width: 0;
   box-shadow: 0 2px 0 #c5ab8e; cursor: pointer;
 }
 .p-card.turn {
   border: 2.5px solid var(--turn-border); background: var(--turn-bg);
   box-shadow: 0 0 0 1px #0369a1, 0 0 8px rgba(14,165,233,0.55);
 }
-.p-card svg.pig { width: 28px; height: 28px; flex: 0 0 auto; }
-.p-info { display: flex; flex-direction: column; line-height: 1.1; min-width: 0; }
-.p-name-row { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 9.5px; }
-.p-score-row { font-size: 8.5px; color: var(--muted); font-weight: 700; white-space: nowrap; }
+.p-card svg.pig { width: 38px; height: 38px; flex: 0 0 auto; }
+.p-info { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
+.p-name-row { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 10px; }
+.p-score-row { font-size: 9px; color: var(--muted); font-weight: 700; white-space: nowrap; }
 .badge-d { background: #dc2626; color: #fff; font-size: 7.5px; padding: 0 3px; border-radius: 3px; margin-left: 2px; font-weight: 900; }
 .badge-t { background: #ea580c; color: #fff; font-size: 7.5px; padding: 0 3.5px; border-radius: 999px; margin-left: 2px; font-weight: 900; }
 .badge-w { background: #674126; color: #fff; font-size: 7.5px; padding: 0 3px; border-radius: 3px; margin-left: 2px; font-weight: 900; }
 
 .seat-top-area { display: flex; justify-content: center; align-items: flex-start; min-height: 0; }
-.seat-top-area .seat-wrap { max-width: 185px; }
+.seat-top-area .seat-wrap { max-width: 210px; }
 .seat-mid-area {
   min-height: 0; display: grid;
-  grid-template-columns: minmax(56px, 74px) minmax(0, 1fr) minmax(56px, 74px);
+  grid-template-columns: minmax(64px, 84px) minmax(0, 1fr) minmax(64px, 84px);
   gap: 3px; align-items: stretch;
 }
 .side-seat { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 0; min-height: 0; }
-.side-seat .p-card { border-radius: 14px; padding: 2px 4px; width: 100%; justify-content: center; }
+.side-seat .p-card { border-radius: 14px; padding: 3px 5px; width: 100%; justify-content: center; }
 
 .center-board {
   position: relative; min-height: 0; height: 100%; background: rgba(255,250,243,0.95);
@@ -199,7 +203,7 @@ input, select {
 }
 .center-spotlight.show { display: flex; }
 .center-spotlight .spot-label { font-size: 10px; font-weight: 900; color: #9a3412; white-space: nowrap; }
-.center-spotlight .mj-tile { width: 46px; height: 60px; cursor: default; }
+.center-spotlight .mj-tile { width: 48px; height: 64px; cursor: default; }
 @keyframes popSpot {
   from { transform: translate(-50%, -50%) scale(0.75); opacity: 0.3; }
   to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
@@ -207,7 +211,7 @@ input, select {
 
 .discards {
   flex: 1 1 auto; min-height: 0; width: 100%;
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(22px, 1fr));
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(26px, 1fr));
   gap: 2px; justify-items: center; align-content: start; overflow-y: auto; padding: 2px;
 }
 .discards-empty { grid-column: 1 / -1; color: var(--muted); font-size: 10px; text-align: center; padding: 8px 0; }
@@ -215,16 +219,15 @@ input, select {
 .seat-bottom-area { flex: 0 0 auto; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .bottom-bar { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
 .actions { display: flex; gap: 4px; align-items: center; overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 3px 2px; }
-.actions .btn-soft { padding: 5px 9px; font-size: 11.5px; min-height: 30px; }
-.actions #btnPong, .actions #btnKong { padding: 5px 11px; font-size: 12px; background: linear-gradient(180deg, #e0f2fe, #bae6fd); border-color: #0284c7; color: #0c4a6e; }
-.actions #btnHu { padding: 5px 12px; font-size: 12.5px; min-height: 31px; }
+.actions .btn-soft { padding: 5px 9px; font-size: 11.5px; min-height: 31px; }
+.actions #btnHu { padding: 5px 12px; font-size: 12.5px; min-height: 32px; }
 
 .hand-meta { display: flex; justify-content: space-between; font-size: 9.5px; font-weight: 700; color: var(--accent-strong); padding: 0 2px; line-height: 1.15; }
 
 .hand-row-wrap {
   display: flex; align-items: flex-end; gap: 4px;
   background: rgba(255,250,243,0.92); border: 1.5px solid #d2b99c; border-radius: 10px;
-  padding: 3px 4px 3px; overflow-x: auto; -webkit-overflow-scrolling: touch;
+  padding: 4px 4px 4px; overflow-x: auto; -webkit-overflow-scrolling: touch;
 }
 .front-group { flex: 0 0 auto; display: flex; align-items: center; gap: 2px; padding-right: 4px; border-right: 1.5px solid #d2b99c; }
 .front-chip { background: #f3e6d6; border: 1px solid #8c5e3c; color: #56351e; border-radius: 5px; padding: 1px 4px; font-size: 9px; font-weight: 900; white-space: nowrap; }
@@ -237,7 +240,7 @@ input, select {
 .hand-staged-right { margin-left: 10px !important; transform: translateY(-4px); outline: 2px solid #ea580c; }
 
 .mj-tile {
-  position: relative; flex: 0 0 auto; width: 46px; height: 60px; border-radius: 5px;
+  position: relative; flex: 0 0 auto; width: 48px; height: 64px; border-radius: 5px;
   background: linear-gradient(180deg, var(--tile-back-1), var(--tile-back-2));
   border: 1px solid var(--tile-back-edge); box-shadow: 0 3px 0 var(--tile-back-edge);
   cursor: grab; user-select: none; touch-action: none; transition: transform 0.12s ease;
@@ -252,33 +255,37 @@ input, select {
 .mj-tile.selected::before { border-color: var(--turn-border); background: #e0f2fe; }
 .mj-tile.locked { opacity: 0.65; }
 .mj-tile.drag-over { outline: 2.5px solid var(--turn-border); transform: translateY(-3px) scale(1.04); }
-.mj-tile.discard-tile { width: 22px; height: 29px; border-radius: 3px; box-shadow: 0 1.5px 0 var(--tile-back-edge); cursor: default; touch-action: auto; }
+.mj-tile.discard-tile { width: 26px; height: 34px; border-radius: 3px; box-shadow: 0 1.5px 0 var(--tile-back-edge); cursor: default; touch-action: auto; }
 .mj-tile.discard-tile::before { inset: 0 0 2px 0; border-radius: 2.5px; }
 .mj-tile.discard-tile > svg { height: calc(100% - 2px); padding: 0.5px; }
 
+/* 直屏放大：手牌、海底、豬頭 */
 @media (max-width: 760px) and (orientation: portrait) {
   .seat-mid-area { display: flex; flex-direction: column; gap: 3px; }
   .side-seat { flex: 0 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+  .p-card svg.pig { width: 40px; height: 40px; }
+  .discards { grid-template-columns: repeat(auto-fill, minmax(28px, 1fr)); gap: 3px; }
+  .mj-tile.discard-tile { width: 28px; height: 37px; }
   .bottom-bar { flex-wrap: wrap; }
   .hand-row-wrap { flex-wrap: wrap; overflow-x: visible; }
   .front-group { flex-wrap: wrap; border-right: 0; border-bottom: 1px solid #d2b99c; width: 100%; padding-bottom: 3px; padding-right: 0; }
-  .hand { width: 100%; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 2px; align-items: center; overflow-x: visible; }
-  .mj-tile { width: 100%; height: 50px; }
+  .hand { width: 100%; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; align-items: center; overflow-x: visible; }
+  .mj-tile { width: 100%; height: 62px; }
   .hand-staged-right { margin-left: 0 !important; }
 }
 
 @media (orientation: landscape) {
   #alertStrip { padding: 0 6px; font-size: 9px; }
   .m31-table { grid-template-rows: auto minmax(0, 1fr) auto; gap: 2px; padding: 2px; }
-  .seat-top-area .seat-wrap { max-width: 160px; }
-  .seat-mid-area { grid-template-columns: minmax(54px, 68px) minmax(0, 1fr) minmax(54px, 68px); gap: 2px; }
-  .p-card svg.pig { width: 23px; height: 23px; }
+  .seat-top-area .seat-wrap { max-width: 175px; }
+  .seat-mid-area { grid-template-columns: minmax(60px, 76px) minmax(0, 1fr) minmax(60px, 76px); gap: 2px; }
+  .p-card svg.pig { width: 30px; height: 30px; }
   .p-name-row { font-size: 9px; }
   .p-score-row { font-size: 8px; }
   .center-board { padding: 2px 4px; gap: 2px; }
-  .discards { grid-template-columns: repeat(auto-fill, minmax(23px, 1fr)); gap: 2px; }
-  .mj-tile.discard-tile { width: 23px; height: 30px; }
-  .mj-tile { width: 37px; height: 50px; }
+  .discards { grid-template-columns: repeat(auto-fill, minmax(24px, 1fr)); gap: 2px; }
+  .mj-tile.discard-tile { width: 24px; height: 32px; }
+  .mj-tile { width: 38px; height: 52px; }
   .mj-tile::before { inset: 0 0 3px 0; }
   .mj-tile > svg { height: calc(100% - 3px); }
   .seat-bottom-area { gap: 2px; }
@@ -287,7 +294,6 @@ input, select {
   .hand-row-wrap { order: 0; padding: 2px 4px 2px; }
   .actions { width: 100%; justify-content: flex-end; gap: 5px; }
   .actions .btn-soft { padding: 5px 10px; font-size: 11.5px; min-height: 30px; }
-  .actions #btnPong, .actions #btnKong { padding: 5px 12px; font-size: 12px; }
   .actions #btnHu { padding: 5px 14px; font-size: 12.5px; min-height: 32px; }
 }
 
@@ -451,7 +457,7 @@ input, select {
 
     <div id="alertStrip">
       <span id="alertText">提示</span>
-      <button id="btnDismissAlert" class="btn-soft" style="padding:1px 6px; font-size:9px;">過</button>
+      <button id="btnDismissAlert" class="btn-soft" style="padding:1px 6px; font-size:9px;">取消</button>
     </div>
 
     <div class="m31-table">
@@ -488,8 +494,9 @@ input, select {
             <button id="btnChi" class="btn-soft">吃</button>
             <button id="btnPong" class="btn-soft">碰</button>
             <button id="btnKong" class="btn-soft">槓</button>
-            <button id="btnTing" class="btn-soft" style="background:#fde68a;" disabled>聽牌</button>
-            <button id="btnHu" class="btn-soft" style="background:#fed7aa;" disabled>胡</button>
+            <button id="btnTing" class="btn-soft" disabled>聽牌</button>
+            <button id="btnHu" class="btn-soft" disabled>胡</button>
+            <button id="btnCancelMeld" class="btn-soft" disabled>取消</button>
           </div>
         </div>
         <div class="hand-meta">
@@ -529,7 +536,7 @@ input, select {
     const minDim = Math.min(window.innerWidth, window.innerHeight);
     const ratio = isLandscape
       ? Math.min(1.06, Math.max(0.84, window.innerHeight / 380))
-      : Math.min(1.04, Math.max(0.88, minDim / 390));
+      : Math.min(1.04, Math.max(0.9, minDim / 390));
     document.documentElement.style.setProperty("--auto-scale", ratio.toFixed(3));
     document.documentElement.style.setProperty("--ui-scale", uiScale.toFixed(2));
   }
@@ -726,6 +733,7 @@ input, select {
   let currentRoom = null, roomState = null, selectedTileIdx = null, isDiscarding = false;
   let stagedRightIdx = null, stageTimer = null, aiTimer = null, aiTickTimer = null, spotTimer = null, dealTimer = null, bubbleTimer = null;
   let pendingSeatOrder = null, pendingDealer = null, roomStream = null, pollTimer = null;
+  let dismissedDiscardKey = "";
 
   function setSyncBadge(mode, text) {
     const el = document.getElementById("syncBadge");
@@ -772,7 +780,7 @@ input, select {
 
   function startRoomSync(code) {
     stopRoomSync();
-    if (roomStream && "EventSource" in window) {
+    if ("EventSource" in window) {
       try {
         const es = new EventSource(`${DB_URL}/rooms/${code}.json`);
         roomStream = es;
@@ -871,7 +879,7 @@ input, select {
     const players = JSON.parse(JSON.stringify(baseState.players || {}));
     const order = (baseState.seatOrder && baseState.seatOrder.length) ? baseState.seatOrder.filter(id => players[id]) : Object.keys(players);
     if (!order.length) return;
-    stopAITimers(); selectedTileIdx = null; stagedRightIdx = null; isDiscarding = false;
+    stopAITimers(); selectedTileIdx = null; stagedRightIdx = null; isDiscarding = false; dismissedDiscardKey = "";
     const prevDealer = baseState.dealer || order[0], roundStartDealer = baseState.roundStartDealer || prevDealer;
     let nextDealer = prevDealer, nextStreak = Number(baseState.streak || 0), wind = baseState.wind || "東風東局", statusMsg = "";
     if (type === "drawGame" || winnerId === prevDealer) {
@@ -1036,6 +1044,14 @@ input, select {
     wrap.appendChild(card); return wrap;
   }
 
+  function cancelMeldPrompt() {
+    if (!roomState) return;
+    dismissedDiscardKey = `${roomState.lastDiscardBy || ""}:${roomState.lastDiscard || ""}:${(roomState.discards || []).length}`;
+    document.getElementById("alertStrip").classList.remove("show");
+    SFX.click();
+    renderRoom(roomState);
+  }
+
   function renderRoom(data) {
     if (!data) return;
     document.getElementById("roomLabel").textContent = currentRoom;
@@ -1068,7 +1084,12 @@ input, select {
 
     const allowDraw = canMyDraw(data), allowDiscard = canMyDiscard(data), tingReady = Boolean(me && (me.isTing || canTingPlayer(me))), huCheck = canHuPlayer(me, data, playerId);
     const lastT = data.lastDiscard, isOther = lastT && data.lastDiscardBy && data.lastDiscardBy !== playerId, cnt = hand.filter(t => t === lastT).length;
-    const canChi = Boolean(isOther && canChiTile(hand, lastT)), canPong = Boolean(isOther && cnt >= 2), canKong = Boolean(isOther && cnt >= 3);
+    const discardKey = `${data.lastDiscardBy || ""}:${lastT || ""}:${discards.length}`;
+    const isDismissed = Boolean(discardKey && discardKey === dismissedDiscardKey);
+    const canChi = Boolean(!isDismissed && isOther && canChiTile(hand, lastT));
+    const canPong = Boolean(!isDismissed && isOther && cnt >= 2);
+    const canKong = Boolean(!isDismissed && isOther && cnt >= 3);
+    const hasMeldPrompt = canChi || canPong || canKong;
 
     document.getElementById("btnDraw").disabled = !allowDraw;
     document.getElementById("btnDiscard").disabled = !allowDiscard;
@@ -1079,7 +1100,9 @@ input, select {
     document.getElementById("btnTing").classList.toggle("hot-ting", Boolean(me && !me.isTing && tingReady));
     document.getElementById("btnHu").disabled = !huCheck.ok;
     document.getElementById("btnHu").classList.toggle("hot-hu", huCheck.ok);
-    document.getElementById("tingHint").textContent = huCheck.ok ? (huCheck.type === "zimo" ? "系統判定可自摸胡牌！" : `系統判定可胡 ${huCheck.tile}！`) : (me?.isTing ? "已聽牌・等待胡牌" : (tingReady ? "已達聽牌條件，可按「聽牌」" : "點人物看細項・系統判定尚未聽胡"));
+    document.getElementById("btnCancelMeld").disabled = !hasMeldPrompt;
+    document.getElementById("btnCancelMeld").classList.toggle("hot-cancel", hasMeldPrompt);
+    document.getElementById("tingHint").textContent = huCheck.ok ? (huCheck.type === "zimo" ? "系統判定可自摸胡牌！" : `系統判定可胡 ${huCheck.tile}！`) : (me?.isTing ? "已聽牌・等待胡牌" : (tingReady ? "已達聽牌條件，可按「聽牌」" : "點人物看細項・拖曳移牌・點2下出牌"));
 
     const frontGroup = document.getElementById("frontGroup"), frontItems = [];
     melds.forEach(m => frontItems.push(`<span class="front-chip">${m}</span>`));
@@ -1146,7 +1169,7 @@ input, select {
   document.getElementById("btnStartDealAfterSeat").onclick = () => {
     document.getElementById("seatDiceModal").style.display = "none";
     if (!roomState || !pendingSeatOrder) return;
-    stopAITimers(); selectedTileIdx = null; stagedRightIdx = null; isDiscarding = false;
+    stopAITimers(); selectedTileIdx = null; stagedRightIdx = null; isDiscarding = false; dismissedDiscardKey = "";
     const deck = buildDeck(), players = JSON.parse(JSON.stringify(roomState.players || {})), dealer = pendingDealer || pendingSeatOrder[0];
     pendingSeatOrder.forEach(pid => { players[pid].hand = []; players[pid].flowers = []; players[pid].melds = []; players[pid].isTing = false; });
     let round = 0; speakByName("開始抓牌囉！", players[dealer]?.name);
@@ -1250,7 +1273,8 @@ input, select {
     if (!combos) return;
     combos.forEach(t => { const i = hand.indexOf(t); if (i !== -1) hand.splice(i, 1); });
     players[playerId].melds = (players[playerId].melds || []).concat(["吃" + combos.join("") + lastT]);
-    stagedRightIdx = hand.length ? hand.length - 1 : null; SFX.meld("吃牌！", players[playerId].name); scheduleRightStageReturn();
+    stagedRightIdx = hand.length ? hand.length - 1 : null; dismissedDiscardKey = "";
+    SFX.meld("吃牌！", players[playerId].name); scheduleRightStageReturn();
     writeRoom(currentRoom, Object.assign({}, roomState, { players, discards: (roomState.discards || []).slice(0, -1), turn: playerId, mustDiscard: true, lastDiscard: "", lastDiscardBy: "" }));
   };
   document.getElementById("btnPong").onclick = () => {
@@ -1258,7 +1282,8 @@ input, select {
     if (!lastT || roomState.lastDiscardBy === playerId || hand.filter(t => t === lastT).length < 2) return alert("無法碰");
     let rm = 0; players[playerId].hand = hand.filter(t => (t === lastT && rm < 2) ? (rm++, false) : true);
     players[playerId].melds = (players[playerId].melds || []).concat(["碰" + lastT]);
-    stagedRightIdx = players[playerId].hand.length ? players[playerId].hand.length - 1 : null; SFX.meld("碰！", players[playerId].name); scheduleRightStageReturn();
+    stagedRightIdx = players[playerId].hand.length ? players[playerId].hand.length - 1 : null; dismissedDiscardKey = "";
+    SFX.meld("碰！", players[playerId].name); scheduleRightStageReturn();
     writeRoom(currentRoom, Object.assign({}, roomState, { players, discards: (roomState.discards || []).slice(0, -1), turn: playerId, mustDiscard: true, lastDiscard: "", lastDiscardBy: "" }));
   };
   document.getElementById("btnKong").onclick = () => {
@@ -1268,6 +1293,7 @@ input, select {
     players[playerId].melds = (players[playerId].melds || []).concat(["槓" + lastT]);
     const rep = drawNonFlower(deck, players[playerId], false);
     if (rep) { players[playerId].hand.push(rep); stagedRightIdx = players[playerId].hand.length - 1; scheduleRightStageReturn(); }
+    dismissedDiscardKey = "";
     SFX.meld("槓開花！", players[playerId].name); writeRoom(currentRoom, Object.assign({}, roomState, { deck, players, discards: (roomState.discards || []).slice(0, -1), turn: playerId, mustDiscard: true, lastDiscard: "", lastDiscardBy: "" }));
   };
   document.getElementById("btnTing").onclick = () => {
@@ -1277,7 +1303,8 @@ input, select {
     if (players[playerId].isTing) SFX.ting(me.name); else SFX.click();
     writeRoom(currentRoom, Object.assign({}, roomState, { players }));
   };
-  document.getElementById("btnDismissAlert").onclick = () => { SFX.click(); document.getElementById("alertStrip").classList.remove("show"); };
+  document.getElementById("btnCancelMeld").onclick = cancelMeldPrompt;
+  document.getElementById("btnDismissAlert").onclick = cancelMeldPrompt;
   document.getElementById("btnLeaveRoom").onclick = () => { stopAITimers(); stopRoomSync(); location.reload(); };
   document.getElementById("btnHu").onclick = () => {
     const me = roomState?.players?.[playerId], huCheck = canHuPlayer(me, roomState, playerId);
