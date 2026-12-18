@@ -15,8 +15,6 @@
   --muted: #7a604d;
   --accent: #8c5e3c;
   --accent-strong: #674126;
-  --win: #2b6e4c;
-  --lose: #b43f35;
   --turn-border: #0ea5e9;
   --turn-bg: #e0f2fe;
   --hot: #ea580c;
@@ -245,7 +243,7 @@ input, select {
   <div class="card">
     <div>
       <h1>奶茶豬・台灣16張麻將</h1>
-      <div class="subtitle">抓位抓牌・可愛語音丟牌・花牌補花・流局・5秒考慮</div>
+      <div class="subtitle">抓位抓牌・開局補花・可愛語音丟牌・流局・5秒考慮</div>
       <div class="field">
         <label for="inpName">暱稱</label>
         <input id="inpName" type="text" maxlength="10" placeholder="例如：Mandy" />
@@ -268,7 +266,7 @@ input, select {
         <button id="btnJoinRoom" class="btn-soft">加入</button>
       </div>
     </div>
-    <div style="text-align:center;"><span class="status-pill">台灣麻將・可愛語音＋抓位抓牌</span></div>
+    <div style="text-align:center;"><span class="status-pill">台灣麻將・抓位補花</span></div>
   </div>
 </div>
 
@@ -340,7 +338,10 @@ input, select {
     <h2 id="seatModalTitle">開局抓位・擲骰抓牌</h2>
     <div id="diceDisplay" class="dice-row">🎲 🎲</div>
     <div id="seatResultBox" class="box" style="text-align:left;">準備抓位...</div>
-    <button id="btnStartDealAfterSeat" class="btn-primary">開始抓牌！</button>
+    <div style="display:flex; gap:8px;">
+      <button id="btnReRollSeat" class="btn-soft" style="flex:0 0 auto;">重抓位</button>
+      <button id="btnStartDealAfterSeat" class="btn-primary">開始抓牌＋補花！</button>
+    </div>
   </div>
 </div>
 
@@ -428,19 +429,14 @@ input, select {
     try {
       window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
-      u.lang = "zh-TW";
-      u.pitch = 1.48; // 高音調可愛感
-      u.rate = 1.12;  // 輕快節奏
-      u.volume = 0.92;
+      u.lang = "zh-TW"; u.pitch = 1.48; u.rate = 1.12; u.volume = 0.92;
       window.speechSynthesis.speak(u);
     } catch (_) {}
   }
   const TILE_SPEECH_NUM = { "1":"一","2":"二","3":"三","4":"四","5":"五","6":"六","7":"七","8":"八","9":"九" };
   function tileToSpeech(tile) {
     if (!tile) return "";
-    if (tile.endsWith("萬") || tile.endsWith("筒") || tile.endsWith("條")) {
-      return (TILE_SPEECH_NUM[tile[0]] || tile[0]) + tile.slice(-1);
-    }
+    if (tile.endsWith("萬") || tile.endsWith("筒") || tile.endsWith("條")) return (TILE_SPEECH_NUM[tile[0]] || tile[0]) + tile.slice(-1);
     const map = { "東":"東風","南":"南風","西":"西風","北":"北風","中":"紅中","發":"發財","白":"白板" };
     return map[tile] || tile;
   }
@@ -542,7 +538,7 @@ input, select {
 
   const playerId = "p_" + Math.random().toString(36).slice(2, 8);
   let currentRoom = null, roomState = null, selectedTileIdx = null;
-  let stagedRightIdx = null, stageTimer = null, aiTimer = null, aiTickTimer = null, shotTimer = null;
+  let stagedRightIdx = null, stageTimer = null, aiTimer = null, aiTickTimer = null, shotTimer = null, dealTimer = null;
   let pendingSeatOrder = null, pendingDealer = null;
 
   function buildDeck() {
@@ -563,6 +559,21 @@ input, select {
     }
     if (gotFlower && !silentFlower) SFX.flower();
     return null;
+  }
+  function replaceFlowersInHand(deck, p) {
+    p.flowers = p.flowers || [];
+    p.hand = p.hand || [];
+    let replaced = 0;
+    while (deck.length) {
+      const fIdx = p.hand.findIndex(t => ALL_FLOWERS.has(t));
+      if (fIdx === -1) break;
+      const [fl] = p.hand.splice(fIdx, 1);
+      p.flowers.push(fl);
+      const nextTile = deck.shift();
+      if (nextTile) p.hand.push(nextTile);
+      replaced++;
+    }
+    return replaced;
   }
   function saveRoom(code, s) { try { localStorage.setItem("mj_r_" + code, JSON.stringify(s)); } catch (_) {} }
   function loadRoom(code) { try { return JSON.parse(localStorage.getItem("mj_r_" + code) || "null"); } catch (_) { return null; } }
@@ -620,7 +631,8 @@ input, select {
   }
 
   function stopAITimers() {
-    clearTimeout(aiTimer); clearInterval(aiTickTimer); aiTimer = null; aiTickTimer = null;
+    clearTimeout(aiTimer); clearInterval(aiTickTimer); clearTimeout(dealTimer);
+    aiTimer = null; aiTickTimer = null; dealTimer = null;
   }
 
   function writeRoom(code, s) {
@@ -781,8 +793,8 @@ input, select {
     });
   }
 
-  /* 開局抓位與抓牌 */
-  function openSeatGrab() {
+  /* 開局抓位、抓牌與補花 */
+  function rollSeatGrab() {
     if (!roomState) return;
     stopAITimers();
     const ids = Object.keys(roomState.players || {});
@@ -795,15 +807,16 @@ input, select {
     const d1 = 1 + Math.floor(Math.random() * 6), d2 = 1 + Math.floor(Math.random() * 6);
     const faces = ["","⚀","⚁","⚂","⚃","⚄","⚅"];
     document.getElementById("diceDisplay").textContent = `${faces[d1]} ${faces[d2]}（${d1+d2}點）`;
-    const lines = shuffled.map((id, i) => `${SEAT_WINDS[i]}風位：${roomState.players[id].name}${i===0?"（莊家）":""}`);
-    document.getElementById("seatResultBox").textContent = lines.join("\n");
+    document.getElementById("seatResultBox").textContent = shuffled.map((id, i) => `${SEAT_WINDS[i]}風位：${roomState.players[id].name}${i===0?"（莊家）":""}`).join("\n");
     document.getElementById("seatDiceModal").style.display = "flex";
-    speakCute(`擲出${d1+d2}點，${roomState.players[pendingDealer].name}坐莊，準備抓牌囉`);
+    speakCute(`擲出${d1+d2}點，${roomState.players[pendingDealer].name}坐莊`);
   }
+  document.getElementById("btnReRollSeat").onclick = rollSeatGrab;
 
   document.getElementById("btnStartDealAfterSeat").onclick = () => {
     document.getElementById("seatDiceModal").style.display = "none";
     if (!roomState || !pendingSeatOrder) return;
+    stopAITimers();
     selectedTileIdx = null; stagedRightIdx = null;
     const deck = buildDeck();
     const players = JSON.parse(JSON.stringify(roomState.players || {}));
@@ -812,30 +825,41 @@ input, select {
       players[pid].hand = []; players[pid].flowers = []; players[pid].melds = []; players[pid].isTing = false;
     });
 
-    // 分批抓牌動畫感（4輪 x 4張 + 莊家補1張）
     let round = 0;
     speakCute("開始抓牌！");
-    const step = () => {
+    const drawStep = () => {
       if (round < 4) {
         SFX.draw();
         pendingSeatOrder.forEach(pid => {
-          for (let k = 0; k < 4; k++) {
-            const t = drawNonFlower(deck, players[pid], true);
-            if (t) players[pid].hand.push(t);
-          }
+          for (let k = 0; k < 4; k++) { const t = deck.shift(); if (t) players[pid].hand.push(t); }
         });
-        writeRoom(currentRoom, Object.assign({}, roomState, { deck, players, dealer, seatOrder: pendingSeatOrder, discards: [], lastDiscard: "", lastDiscardBy: "", turn: dealer, drawGameShown: false }));
+        roomState = Object.assign({}, roomState, { deck, players, dealer, seatOrder: pendingSeatOrder, discards: [], lastDiscard: "", lastDiscardBy: "", turn: dealer, drawGameShown: false });
+        saveRoom(currentRoom, roomState);
+        renderRoom(roomState);
+        document.getElementById("turnLabel").textContent = `抓牌中 (${round+1}/4)`;
         round++;
-        setTimeout(step, 320);
+        dealTimer = setTimeout(drawStep, 300);
       } else {
-        const extra = drawNonFlower(deck, players[dealer], true);
+        const extra = deck.shift();
         if (extra) players[dealer].hand.push(extra);
+        // 開局補花迴圈
+        let totalFlowers = 0;
+        let guard = 0;
+        while (guard++ < 16) {
+          let roundFlowers = 0;
+          pendingSeatOrder.forEach(pid => { roundFlowers += replaceFlowersInHand(deck, players[pid]); });
+          totalFlowers += roundFlowers;
+          if (roundFlowers === 0 || deck.length === 0) break;
+        }
         pendingSeatOrder.forEach(pid => { players[pid].hand = sortHand(players[pid].hand); });
-        SFX.draw();
-        writeRoom(currentRoom, Object.assign({}, roomState, { deck, players, dealer, seatOrder: pendingSeatOrder, discards: [], lastDiscard: "", lastDiscardBy: "", turn: dealer, drawGameShown: false }));
+        if (totalFlowers > 0) SFX.flower(); else SFX.draw();
+        const finalState = Object.assign({}, roomState, { deck, players, dealer, seatOrder: pendingSeatOrder, discards: [], lastDiscard: "", lastDiscardBy: "", turn: dealer, drawGameShown: false });
+        document.getElementById("alertStrip").classList.add("show");
+        document.getElementById("alertText").textContent = totalFlowers > 0 ? `開局補花完成（共補 ${totalFlowers} 張花牌）` : "開局抓牌完成，莊家先手";
+        writeRoom(currentRoom, finalState);
       }
     };
-    step();
+    drawStep();
   };
 
   function openDrawGameModal() {
@@ -906,7 +930,7 @@ input, select {
     }
     writeRoom(currentRoom, Object.assign({}, roomState, { players, seatOrder: Object.keys(players) }));
   };
-  document.getElementById("btnDeal").onclick = openSeatGrab;
+  document.getElementById("btnDeal").onclick = rollSeatGrab;
   document.getElementById("btnSort").onclick = () => {
     SFX.click();
     const players = JSON.parse(JSON.stringify(roomState.players || {}));
