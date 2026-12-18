@@ -367,8 +367,7 @@ return deck;
 function renderRoom(data) {
 roomState = data;
 if (!data) return;
-document.getElementById("roomLabel").textContent = 房號：${currentRoom}; const deck = data.deck || []; document.getElementById("remainLabel").textContent =剩餘牌數：${deck.length};
-
+document.getElementById("roomLabel").textContent = "房號：" + currentRoom;）
 const players = Object.entries(data.players || {});
 const seatsEl = document.getElementById("seats");
 seatsEl.innerHTML = "";
