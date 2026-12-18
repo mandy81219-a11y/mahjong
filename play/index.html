@@ -13,8 +13,9 @@
   --text: #3b2a1e;
   --muted: #7b6250;
   --accent: #8c5e3c;
-  --tile-bg: #fffdf9;
-  --tile-border: #d9c7b5;
+  --tile-face: linear-gradient(180deg, #fffdf9 0%, #f7efe2 100%);
+  --tile-side: #d8c2aa;
+  --tile-border: #cbb49e;
   --win: #1b6e3a;
   --lose: #a63232;
 }
@@ -108,13 +109,18 @@ input[type="text"], input[type="number"], select {
 }
 .status-pill.ok { background: #d7f2df; color: #175c32; font-weight: 700; }
 .status-pill.warn { background: #fce6d4; color: #8a4312; font-weight: 700; }
-#game { display: none; min-height: 100vh; padding: 14px; max-width: 920px; margin: 0 auto; }
+#game { display: none; min-height: 100vh; padding: 14px; max-width: 960px; margin: 0 auto; }
 .topbar {
   display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
   background: var(--bg-card); padding: 10px 14px; border-radius: 16px; margin-bottom: 12px;
   box-shadow: 0 4px 14px rgba(59, 42, 30, 0.08);
 }
-.table-wrap { background: var(--table); border-radius: 24px; padding: 16px; box-shadow: inset 0 0 0 4px var(--table-inner); }
+.table-wrap {
+  background: radial-gradient(circle at 50% 35%, #c5a688 0%, var(--table) 72%);
+  border-radius: 24px;
+  padding: 16px;
+  box-shadow: inset 0 0 0 4px var(--table-inner);
+}
 .seats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
 .seat {
   background: rgba(255, 250, 243, 0.94); border-radius: 14px; padding: 10px 12px;
@@ -124,15 +130,72 @@ input[type="text"], input[type="number"], select {
 .seat.turn { outline: 3px solid #fff3c4; }
 .score-pos { color: var(--win); font-weight: 700; }
 .score-neg { color: var(--lose); font-weight: 700; }
-.center-box { background: rgba(255, 250, 243, 0.85); border-radius: 16px; padding: 12px; margin-bottom: 14px; }
-.discards { display: flex; flex-wrap: wrap; gap: 6px; min-height: 44px; margin-top: 6px; }
-.hand { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px; background: var(--bg-card); border-radius: 18px; min-height: 76px; }
-.tile {
-  min-width: 42px; height: 58px; padding: 0 6px; border-radius: 8px;
-  background: var(--tile-bg); border: 1px solid var(--tile-border); box-shadow: 0 3px 0 #cbb49e;
-  display: inline-flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; cursor: pointer;
+.center-box { background: rgba(255, 250, 243, 0.88); border-radius: 16px; padding: 12px; margin-bottom: 14px; }
+.discards { display: flex; flex-wrap: wrap; gap: 6px; min-height: 54px; margin-top: 8px; align-items: flex-end; }
+.hand {
+  display: flex; flex-wrap: wrap; gap: 6px; padding: 14px 12px;
+  background: var(--bg-card); border-radius: 18px; min-height: 96px; align-items: flex-end;
 }
-.tile.selected { transform: translateY(-8px); border-color: var(--accent); }
+
+/* 實體麻將牌樣式 */
+.mj-tile {
+  position: relative;
+  width: 48px;
+  height: 68px;
+  padding: 3px;
+  border-radius: 8px;
+  background: var(--tile-side);
+  border: 1px solid #b59b80;
+  box-shadow: 0 5px 0 #8d7258, 0 8px 12px rgba(45, 30, 18, 0.22);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+.mj-tile::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 5px 0;
+  border-radius: 7px;
+  background: var(--tile-face);
+  border: 1px solid var(--tile-border);
+  z-index: 0;
+}
+.mj-tile > svg {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: calc(100% - 5px);
+  margin-bottom: 5px;
+  display: block;
+}
+.mj-tile.selected {
+  transform: translateY(-10px);
+  box-shadow: 0 11px 0 #8c5e3c, 0 14px 18px rgba(140, 94, 60, 0.35);
+}
+.mj-tile.selected::after {
+  border-color: var(--accent);
+  background: #fff8ed;
+}
+.mj-tile.discard-tile {
+  width: 36px;
+  height: 52px;
+  padding: 2px;
+  border-radius: 6px;
+  box-shadow: 0 3px 0 #8d7258, 0 4px 6px rgba(45, 30, 18, 0.18);
+  cursor: default;
+}
+.mj-tile.discard-tile::after {
+  inset: 0 0 3px 0;
+  border-radius: 5px;
+}
+.mj-tile.discard-tile > svg {
+  height: calc(100% - 3px);
+  margin-bottom: 3px;
+}
+
 .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .modal-bg {
   position: fixed; inset: 0; background: rgba(45, 30, 18, 0.55);
@@ -154,7 +217,7 @@ input[type="text"], input[type="number"], select {
 <div id="lobby">
   <div class="card">
     <h1>極簡奶茶風・台灣16張麻將</h1>
-    <div class="subtitle">四家同桌・50/20 含花計分・即時／本機分帳</div>
+    <div class="subtitle">四家同桌・實體牌面・50/20 含花分帳</div>
 
     <div class="field">
       <label for="inpName">您的暱稱</label>
@@ -292,6 +355,84 @@ pigButtons.forEach((btn) => {
   });
 });
 
+// 實體麻將牌 SVG 繪製器
+const CN_NUM = { "1": "一", "2": "二", "3": "三", "4": "四", "5": "五", "6": "六", "7": "七", "8": "八", "9": "九" };
+const DOT_POS = {
+  "1": [[50, 52, 20, "#c82828"]],
+  "2": [[50, 28, 12, "#1f6b43"], [50, 76, 12, "#c82828"]],
+  "3": [[28, 26, 10, "#1f6b43"], [50, 52, 10, "#c82828"], [72, 78, 10, "#2b241f"]],
+  "4": [[30, 28, 11, "#1f6b43"], [70, 28, 11, "#2b241f"], [30, 76, 11, "#2b241f"], [70, 76, 11, "#c82828"]],
+  "5": [[30, 28, 10, "#1f6b43"], [70, 28, 10, "#2b241f"], [50, 52, 11, "#c82828"], [30, 76, 10, "#2b241f"], [70, 76, 10, "#1f6b43"]],
+  "6": [[30, 24, 9.5, "#1f6b43"], [70, 24, 9.5, "#1f6b43"], [30, 52, 9.5, "#c82828"], [70, 52, 9.5, "#c82828"], [30, 80, 9.5, "#c82828"], [70, 80, 9.5, "#c82828"]],
+  "7": [[28, 22, 8.5, "#1f6b43"], [50, 28, 8.5, "#1f6b43"], [72, 34, 8.5, "#1f6b43"], [30, 58, 8.5, "#c82828"], [70, 58, 8.5, "#c82828"], [30, 81, 8.5, "#c82828"], [70, 81, 8.5, "#c82828"]],
+  "8": [[30, 22, 8.5, "#2b241f"], [70, 22, 8.5, "#2b241f"], [30, 42, 8.5, "#2b241f"], [70, 42, 8.5, "#2b241f"], [30, 62, 8.5, "#2b241f"], [70, 62, 8.5, "#2b241f"], [30, 82, 8.5, "#2b241f"], [70, 82, 8.5, "#2b241f"]],
+  "9": [[27, 24, 8.5, "#1f6b43"], [50, 24, 8.5, "#1f6b43"], [73, 24, 8.5, "#1f6b43"], [27, 52, 8.5, "#c82828"], [50, 52, 8.5, "#c82828"], [73, 52, 8.5, "#c82828"], [27, 80, 8.5, "#2b241f"], [50, 80, 8.5, "#2b241f"], [73, 80, 8.5, "#2b241f"]]
+};
+
+function drawBamboo(x, y, h, color) {
+  return `<g transform="translate(${x},${y})"><rect x="-7" y="${-h/2}" width="14" height="${h}" rx="4" fill="${color}"/><line x1="-7" y1="0" x2="7" y2="0" stroke="#fffdf9" stroke-width="2.5"/></g>`;
+}
+
+function renderTileSvg(tile) {
+  const rank = tile.slice(0, 1);
+  if (tile.endsWith("萬")) {
+    const cn = CN_NUM[rank] || rank;
+    return `<svg viewBox="0 0 100 116" xmlns="http://www.w3.org/2000/svg">
+      <text x="50" y="47" text-anchor="middle" font-size="40" font-weight="900" fill="#2b241f" font-family="DFKai-SB, BiauKai, serif">${cn}</text>
+      <text x="50" y="96" text-anchor="middle" font-size="42" font-weight="900" fill="#c82828" font-family="DFKai-SB, BiauKai, serif">萬</text>
+    </svg>`;
+  }
+  if (tile.endsWith("筒")) {
+    const dots = (DOT_POS[rank] || DOT_POS["1"]).map(([cx, cy, r, col]) =>
+      `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${col}"/><circle cx="${cx}" cy="${cy}" r="${(r * 0.42).toFixed(1)}" fill="#fffdf9"/>`
+    ).join("");
+    return `<svg viewBox="0 0 100 116" xmlns="http://www.w3.org/2000/svg">${dots}</svg>`;
+  }
+  if (tile.endsWith("條")) {
+    if (rank === "1") {
+      return `<svg viewBox="0 0 100 116" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="58" r="28" fill="#1f6b43"/>
+        <circle cx="50" cy="58" r="18" fill="#c82828"/>
+        <circle cx="50" cy="58" r="7" fill="#fffdf9"/>
+        <path d="M50 22 L56 34 L44 34 Z" fill="#f2b705"/><path d="M50 94 L56 82 L44 82 Z" fill="#f2b705"/>
+        <path d="M14 58 L26 52 L26 64 Z" fill="#f2b705"/><path d="M86 58 L74 52 L74 64 Z" fill="#f2b705"/>
+      </svg>`;
+    }
+    const n = Number(rank) || 2;
+    const cols = n <= 3 ? [50] : n <= 6 ? [30, 70] : [25, 50, 75];
+    const rows = n === 2 ? [36, 80] : n === 3 ? [26, 58, 90] : n === 4 ? [36, 80] : [26, 58, 90];
+    let bars = "";
+    let count = 0;
+    for (let r = 0; r < rows.length && count < n; r++) {
+      for (let c = 0; c < cols.length && count < n; c++) {
+        if (n === 5 && r === 1 && c === 1) {
+          bars += `<circle cx="${cols[c]}" cy="${rows[r]}" r="9" fill="#c82828"/>`;
+        } else {
+          const col = (r === 0 && n >= 4) ? "#c82828" : "#1f6b43";
+          bars += drawBamboo(cols[c], rows[r], 22, col);
+        }
+        count++;
+      }
+    }
+    return `<svg viewBox="0 0 100 116" xmlns="http://www.w3.org/2000/svg">${bars}</svg>`;
+  }
+  const colorMap = { "中": "#c82828", "發": "#1f6b43", "白": "#4f6d8a" };
+  const col = colorMap[tile] || "#2b241f";
+  const isFlower = ["春","夏","秋","冬","梅","蘭","菊","竹"].includes(tile);
+  return `<svg viewBox="0 0 100 116" xmlns="http://www.w3.org/2000/svg">
+    ${isFlower ? `<rect x="14" y="14" width="72" height="88" rx="8" fill="none" stroke="#c82828" stroke-width="2.5" opacity="0.45"/>` : ""}
+    <text x="50" y="75" text-anchor="middle" font-size="60" font-weight="900" fill="${isFlower ? "#b83b5e" : col}" font-family="DFKai-SB, BiauKai, serif">${tile}</text>
+  </svg>`;
+}
+
+function createTileEl(tile, isDiscard) {
+  const el = document.createElement("div");
+  el.className = "mj-tile" + (isDiscard ? " discard-tile" : "");
+  el.title = tile;
+  el.innerHTML = renderTileSvg(tile);
+  return el;
+}
+
 const firebaseConfig = {
   apiKey: "AIzaSyDsF2tjpbxAdYg9giXN2bKgo7qgNce7msA",
   authDomain: "mandy168-d1eb8.firebaseapp.com",
@@ -425,23 +566,14 @@ function renderRoom(data) {
 
   const discardsEl = document.getElementById("discards");
   discardsEl.innerHTML = "";
-  discards.slice(-18).forEach(t => {
-    const el = document.createElement("div");
-    el.className = "tile";
-    el.style.minWidth = "34px";
-    el.style.height = "46px";
-    el.style.fontSize = "14px";
-    el.textContent = t;
-    discardsEl.appendChild(el);
-  });
+  discards.slice(-18).forEach(t => discardsEl.appendChild(createTileEl(t, true)));
 
   const me = data.players && data.players[playerId];
   const handEl = document.getElementById("hand");
   handEl.innerHTML = "";
   ((me && me.hand) || []).forEach((t, idx) => {
-    const el = document.createElement("div");
-    el.className = "tile" + (selectedTileIdx === idx ? " selected" : "");
-    el.textContent = t;
+    const el = createTileEl(t, false);
+    if (selectedTileIdx === idx) el.classList.add("selected");
     el.onclick = () => { selectedTileIdx = selectedTileIdx === idx ? null : idx; renderRoom(roomState); };
     handEl.appendChild(el);
   });
