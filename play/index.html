@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<title>奶茶豬・明星三缺一（台灣16張）</title>
+<title>奶茶豬・台灣16張麻將</title>
 <style>
 :root {
   --bg: #f5efe7;
   --bg-card: #fffaf3;
   --table: #e6d3bd;
-  --table-dark: #cfaE8d;
+  --table-dark: #cfae8d;
   --table-edge: #8d5f3c;
   --text: #3a281c;
   --muted: #7a604d;
@@ -84,7 +84,7 @@ input, select {
 #game {
   display: none; position: fixed; inset: 0; width: 100vw; height: 100dvh;
   flex-direction: column; padding: env(safe-area-inset-top, 4px) 4px env(safe-area-inset-bottom, 4px);
-  gap: 4px; background: var(--bg); overflow: hidden;
+  gap: 3px; background: var(--bg); overflow: hidden;
 }
 .topbar {
   flex: 0 0 auto; display: flex; gap: 4px; align-items: center; justify-content: space-between;
@@ -95,32 +95,20 @@ input, select {
 .topbar .btn-soft, .topbar .btn-primary { padding: 4px 7px; font-size: 11px; width: auto; box-shadow: 0 2px 0 #56351e; }
 .rate-tag { background: #ebd8c3; color: var(--accent-strong); padding: 1px 6px; border-radius: 999px; font-size: 10px; font-weight: 800; }
 
-.m31-table {
-  position: relative; flex: 1 1 auto; min-height: 0; width: 100%;
-  display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 4px;
-  background:
-    radial-gradient(circle at 50% 45%, #f5e8d8 0%, var(--table) 65%, var(--table-dark) 100%);
-  border: 3px solid var(--table-edge); border-radius: 16px; padding: 5px; overflow: hidden;
-  box-shadow: inset 0 0 24px rgba(86,53,30,0.22);
-}
-
-/* Center fly-out discard */
-#centerShot {
-  display: none; position: fixed; left: 50%; top: 44%; transform: translate(-50%, -50%) scale(1.12);
-  z-index: 60; pointer-events: none; flex-direction: column; align-items: center; gap: 4px;
-  background: rgba(58,40,28,0.88); color: #fff8ed; padding: 8px 12px; border-radius: 14px;
-  border: 2px solid #f3d2a8; box-shadow: 0 12px 28px rgba(0,0,0,0.35);
-}
-#centerShot.show { display: flex; }
-#centerShot .shot-lbl { font-size: 11px; font-weight: 800; }
-
-/* Alert strip */
 #alertStrip {
   display: none; flex: 0 0 auto; background: #fff0dc; border: 2px solid #ea580c;
-  color: #7c2d12; border-radius: 10px; padding: 3px 8px; font-size: 11px; font-weight: 800;
+  color: #7c2d12; border-radius: 9px; padding: 2px 8px; font-size: 11px; font-weight: 800;
   align-items: center; justify-content: space-between; gap: 6px;
 }
 #alertStrip.show { display: flex; }
+
+.m31-table {
+  position: relative; flex: 1 1 auto; min-height: 0; width: 100%;
+  display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 4px;
+  background: radial-gradient(circle at 50% 45%, #f5e8d8 0%, var(--table) 65%, var(--table-dark) 100%);
+  border: 3px solid var(--table-edge); border-radius: 16px; padding: 5px; overflow: hidden;
+  box-shadow: inset 0 0 24px rgba(86,53,30,0.22);
+}
 
 .p-card {
   background: var(--bg-card); border: 2px solid #dcc6ae; border-radius: 11px;
@@ -148,8 +136,8 @@ input, select {
 .side-seat .p-card { flex-direction: column; text-align: center; width: 100%; padding: 3px 2px; }
 
 .center-board {
-  min-height: 0; height: 100%; background: rgba(255,250,243,0.92);
-  border: 2px solid #c5a684; border-radius: 13px; padding: 5px 6px;
+  position: relative; min-height: 0; height: 100%; background: rgba(255,250,243,0.94);
+  border: 2px solid #c5a684; border-radius: 13px; padding: 4px 6px;
   display: flex; flex-direction: column; gap: 4px; overflow: hidden;
 }
 .compass-box {
@@ -158,6 +146,13 @@ input, select {
   font-size: 11px; font-weight: 800; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px;
 }
 .turn-pill { background: var(--turn-border); color: #fff; padding: 1px 8px; border-radius: 999px; border: 1.5px solid #fff; }
+.shot-badge {
+  display: none; position: absolute; right: 8px; top: 34px; z-index: 15;
+  background: rgba(58,40,28,0.92); color: #fff8ed; border: 1.5px solid #f3d2a8;
+  border-radius: 10px; padding: 3px 7px; font-size: 10px; font-weight: 800;
+  pointer-events: none; box-shadow: 0 4px 10px rgba(0,0,0,0.22);
+}
+.shot-badge.show { display: block; }
 .discards {
   flex: 1 1 auto; min-height: 0; width: 100%;
   display: grid; grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
@@ -171,12 +166,33 @@ input, select {
 .actions .btn-soft { padding: 5px 8px; font-size: 11px; min-height: 30px; }
 
 .hand-meta { display: flex; justify-content: space-between; font-size: 10px; font-weight: 700; color: var(--accent-strong); padding: 0 2px; }
+
+/* Front strip: melds & flowers before hand */
+.hand-row-wrap {
+  display: flex; align-items: flex-end; gap: 6px;
+  background: rgba(255,250,243,0.92); border: 1.5px solid #d2b99c; border-radius: 12px;
+  padding: 6px 5px 4px; overflow-x: auto; -webkit-overflow-scrolling: touch;
+}
+.front-group {
+  flex: 0 0 auto; display: flex; align-items: center; gap: 3px;
+  padding-right: 6px; border-right: 2px solid #d2b99c;
+}
+.front-chip {
+  background: #f3e6d6; border: 1.5px solid #8c5e3c; color: #56351e;
+  border-radius: 7px; padding: 2px 5px; font-size: 10px; font-weight: 900; white-space: nowrap;
+}
+.front-chip.flower { background: #e8f5ee; border-color: #2b6e4c; color: #1f5339; }
+
 .hand {
-  display: flex; flex-wrap: nowrap; gap: 2px; padding: 8px 5px 4px;
-  background: rgba(255,250,243,0.9); border: 1.5px solid #d2b99c; border-radius: 12px;
+  flex: 1 1 auto; min-width: 0;
+  display: flex; flex-wrap: nowrap; gap: 2px;
   align-items: flex-end; justify-content: flex-start; overflow-x: auto; -webkit-overflow-scrolling: touch;
 }
-.hand-drawn-gap { margin-left: 14px !important; border-left: 2px dashed #ea580c; padding-left: 6px; }
+.hand-staged-right {
+  margin-left: 16px !important;
+  transform: translateY(-6px);
+  outline: 2.5px solid #ea580c;
+}
 
 /* 3D Mahjong Tile */
 .mj-tile {
@@ -204,18 +220,20 @@ input, select {
   .side-seat { flex: 0 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
   .side-seat .p-card { flex-direction: row; text-align: left; padding: 3px 5px; }
   .bottom-bar { flex-wrap: wrap; }
+  .hand-row-wrap { flex-wrap: wrap; overflow-x: visible; }
+  .front-group { flex-wrap: wrap; border-right: 0; border-bottom: 1.5px solid #d2b99c; width: 100%; padding-bottom: 4px; padding-right: 0; }
   .hand {
+    width: 100%;
     display: grid;
     grid-template-columns: repeat(9, minmax(0, 1fr));
     gap: 3px 2px;
-    padding: 6px 4px 4px;
     align-items: center;
     overflow-x: visible;
   }
-  .mj-tile { width: 100%; height: 48px; }
+  .mj-tile { width: 100%; height: 46px; }
   .mj-tile > svg { height: calc(100% - 4px); padding: 1px; }
   .mj-tile::before { inset: 0 0 4px 0; }
-  .hand-drawn-gap { margin-left: 0 !important; border-left: 0; padding-left: 0; outline: 2px solid #ea580c; }
+  .hand-staged-right { margin-left: 0 !important; }
 }
 
 /* Landscape: 1 row */
@@ -239,8 +257,8 @@ input, select {
 <div id="lobby">
   <div class="card">
     <div>
-      <h1>奶茶豬・明星三缺一</h1>
-      <div class="subtitle">台灣16張・花牌補花・流局・聽吃碰提醒・聽牌自動胡</div>
+      <h1>奶茶豬・台灣16張麻將</h1>
+      <div class="subtitle">花牌補花・流局・聽吃碰提醒・5秒考慮・聽牌自動胡</div>
       <div class="field">
         <label for="inpName">暱稱</label>
         <input id="inpName" type="text" maxlength="10" placeholder="例如：Mandy" />
@@ -295,6 +313,7 @@ input, select {
           <span id="remainLabel">剩:--</span>
           <span id="lastDiscardLabel"></span>
         </div>
+        <div id="shotBadge" class="shot-badge">出牌</div>
         <div id="discards" class="discards"></div>
       </div>
       <div class="side-seat" id="seatRight"></div>
@@ -319,21 +338,19 @@ input, select {
         <span id="tingHint">拖曳移牌・點1下選牌・點2下出牌</span>
         <span id="myFlowerInfo">花:0 (0台)</span>
       </div>
-      <div id="hand" class="hand"></div>
+      <div class="hand-row-wrap">
+        <div id="frontGroup" class="front-group" style="display:none;"></div>
+        <div id="hand" class="hand"></div>
+      </div>
     </div>
   </div>
-</div>
-
-<div id="centerShot">
-  <div class="shot-lbl" id="shotLabel">出牌</div>
-  <div id="shotTile"></div>
 </div>
 
 <div id="settleModal" class="modal-bg">
   <div class="modal">
     <h2 id="settleTitle">本局結算</h2>
     <div id="settleDetail" class="box"></div>
-    <div class="row-2 field" id="settleControls">
+    <div class="row-2 field">
       <div><label for="selType">類型</label><select id="selType"><option value="win">放槍</option><option value="zimo">自摸</option><option value="drawGame">流局</option></select></div>
       <div><label for="selWinner">贏家</label><select id="selWinner"></select></div>
     </div>
@@ -342,7 +359,7 @@ input, select {
       <div><label for="inpBase">底</label><input id="inpBase" type="number" value="50" min="0" /></div>
       <div><label for="inpPerTai">每台</label><input id="inpPerTai" type="number" value="20" min="0" /></div>
     </div>
-    <div class="field"><label for="inpTai">台數（自動算花/刻/聽）</label><input id="inpTai" type="number" value="1" min="0" /></div>
+    <div class="field"><label for="inpTai">台數</label><input id="inpTai" type="number" value="1" min="0" /></div>
     <div id="settlePreview" class="box"></div>
     <div style="display:flex; gap:8px;">
       <button id="btnConfirmSettle" class="btn-primary">確認入帳</button>
@@ -354,15 +371,13 @@ input, select {
 <div id="taiModal" class="modal-bg">
   <div class="modal">
     <h2>計分速查（台灣麻將・含花牌）</h2>
-    <div class="ref-row"><span>正花（門風/圈風對應）</span><strong>+1 台</strong></div>
-    <div class="ref-row"><span>花槓（春夏秋冬 或 梅蘭竹菊）</span><strong>+2 台</strong></div>
-    <div class="ref-row"><span>八仙過海（8張花全齊）</span><strong>+8 台</strong></div>
-    <div class="ref-row"><span>圈風刻 / 門風刻</span><strong>+1 台</strong></div>
-    <div class="ref-row"><span>三元刻（中/發/白）</span><strong>+1 台</strong></div>
+    <div class="ref-row"><span>正花</span><strong>+1 台</strong></div>
+    <div class="ref-row"><span>花槓（四季/四君子）</span><strong>+2 台</strong></div>
+    <div class="ref-row"><span>八仙過海</span><strong>+8 台</strong></div>
+    <div class="ref-row"><span>圈風/門風刻/三元刻</span><strong>+1 台</strong></div>
     <div class="ref-row"><span>小三元 / 大三元</span><strong>+4 / +8 台</strong></div>
     <div class="ref-row"><span>小四喜 / 大四喜</span><strong>+8 / +16 台</strong></div>
-    <div class="ref-row"><span>碰碰胡 / 混一色 / 清一色 / 字一色</span><strong>+4 / +4 / +8 / +16 台</strong></div>
-    <div class="ref-row"><span>聽牌 / 自摸</span><strong>+1 / +1 台</strong></div>
+    <div class="ref-row"><span>碰碰胡/混一色/清一色/字一色</span><strong>+4/4/8/16 台</strong></div>
     <div style="margin-top:10px;"><button id="btnCloseTai" class="btn-primary">知道了</button></div>
   </div>
 </div>
@@ -422,9 +437,7 @@ input, select {
 
   function renderTileSvg(tile) {
     const r = tile[0];
-    if (tile.endsWith("萬")) {
-      return `<svg viewBox="0 0 100 120"><text x="50" y="47" text-anchor="middle" font-size="44" font-weight="900" fill="#2b1e16">${CN_NUM[r]||r}</text><text x="50" y="102" text-anchor="middle" font-size="48" font-weight="900" fill="#c62828">萬</text></svg>`;
-    }
+    if (tile.endsWith("萬")) return `<svg viewBox="0 0 100 120"><text x="50" y="47" text-anchor="middle" font-size="44" font-weight="900" fill="#2b1e16">${CN_NUM[r]||r}</text><text x="50" y="102" text-anchor="middle" font-size="48" font-weight="900" fill="#c62828">萬</text></svg>`;
     if (tile.endsWith("筒")) {
       const dots = (DOT_POS[r] || DOT_POS["1"]).map(([cx,cy,rad,col]) =>
         `<circle cx="${cx}" cy="${cy}" r="${rad}" fill="${col}" stroke="#2b1e16" stroke-width="1"/><circle cx="${cx}" cy="${cy}" r="${(rad*0.55).toFixed(1)}" fill="none" stroke="#fffdf9" stroke-width="1.8"/><circle cx="${cx}" cy="${cy}" r="${(rad*0.22).toFixed(1)}" fill="#fffdf9"/>`
@@ -440,8 +453,8 @@ input, select {
       if (n===4) return `<svg viewBox="0 0 100 120">${b(30,36,34,"#2f4f6f")}${b(70,36,34,"#2b6e4c")}${b(30,84,34,"#2b6e4c")}${b(70,84,34,"#2f4f6f")}</svg>`;
       if (n===5) return `<svg viewBox="0 0 100 120">${b(26,34,30,"#2b6e4c")}${b(74,34,30,"#2f4f6f")}${b(50,60,30,"#c62828")}${b(26,88,30,"#2f4f6f")}${b(74,88,30,"#2b6e4c")}</svg>`;
       if (n===6) return `<svg viewBox="0 0 100 120">${b(26,36,34,"#2b6e4c")}${b(50,36,34,"#2b6e4c")}${b(74,36,34,"#2b6e4c")}${b(26,84,34,"#2b6e4c")}${b(50,84,34,"#2b6e4c")}${b(74,84,34,"#2b6e4c")}</svg>`;
-      if (n===7) return `<svg viewBox="0 0 100 120">${b(50,24,26,"#c62828")}${b(26,60,26,"#2b6e4c")}${b(50,60,26,"#2b6e4c")}${b(74,60,26,"#2b6e4c")}${b(26,95,26,"#2f4f6f")}${b(50,95,26,"#2f4f6f")}${b(74,95,26,"#2f4f6f")}</svg>`;
-      if (n===8) return `<svg viewBox="0 0 100 120">${b(26,34,26,"#2b6e4c")}${b(50,34,26,"#2b6e4c")}${b(74,34,26,"#2b6e4c")}${b(26,86,26,"#2f4f6f")}${b(50,86,26,"#2f4f6f")}${b(74,86,26,"#2f4f6f")}</svg>`;
+      if (n===7) return `<svg viewBox="0 0 100 120">${b(50,24,26,"#c62828")}${b(26,60,26,"#2b6e4c")}${b(50,60,26,"#2b6e4c")}${b(74,60,26,"#2b6e4c")}${b(26,95,26,"#2f4f6f")}${b(50,95,26,"#2f4f6f")}${b(74,95,26,"#2b6e4c")}</svg>`;
+      if (n===8) return `<svg viewBox="0 0 100 120">${b(26,34,26,"#2b6e4c")}${b(50,34,26,"#2b6e4c")}${b(74,34,26,"#2b6e4c")}${b(26,86,26,"#2f4f6f")}${b(50,86,26,"#2f4f6f")}${b(74,86,26,"#2b6e4c")}</svg>`;
       return `<svg viewBox="0 0 100 120">${b(25,24,26,"#c62828")}${b(50,24,26,"#2f4f6f")}${b(75,24,26,"#2b6e4c")}${b(25,60,26,"#c62828")}${b(50,60,26,"#2f4f6f")}${b(75,60,26,"#2b6e4c")}${b(25,96,26,"#c62828")}${b(50,96,26,"#2f4f6f")}${b(75,96,26,"#2b6e4c")}</svg>`;
     }
     if (tile === "白") return `<svg viewBox="0 0 100 120"><rect x="16" y="16" width="68" height="88" rx="6" fill="none" stroke="#2f4f6f" stroke-width="6"/></svg>`;
@@ -463,7 +476,8 @@ input, select {
   }
 
   const playerId = "p_" + Math.random().toString(36).slice(2, 8);
-  let currentRoom = null, roomState = null, selectedTileIdx = null, lastDrawnIdx = null, aiTimer = null, shotTimer = null;
+  let currentRoom = null, roomState = null, selectedTileIdx = null;
+  let stagedRightIdx = null, stageTimer = null, aiTimer = null, aiTickTimer = null, shotTimer = null;
 
   function buildDeck() {
     const suits = ["萬","筒","條"].flatMap(s => [1,2,3,4,5,6,7,8,9].flatMap(n => Array(4).fill(n + s)));
@@ -495,48 +509,52 @@ input, select {
     let tai = 0; const reasons = [];
     const mySeatNum = (seatIdx % 4) + 1;
     const windNum = windName.includes("南") ? 2 : windName.includes("西") ? 3 : windName.includes("北") ? 4 : 1;
-
-    // 花牌計台
     if (flowers.length === 8) { tai += 8; reasons.push("八仙過海 +8"); }
     else {
-      const sCnt = flowers.filter(f => SEASON_MAP[f]).length;
-      const pCnt = flowers.filter(f => PLANT_MAP[f]).length;
-      if (sCnt === 4) { tai += 2; reasons.push("春夏秋冬花槓 +2"); }
-      if (pCnt === 4) { tai += 2; reasons.push("梅蘭竹菊花槓 +2"); }
-      const rightFlowers = flowers.filter(f => (SEASON_MAP[f] === mySeatNum) || (PLANT_MAP[f] === mySeatNum) || (SEASON_MAP[f] === windNum)).length;
-      if (rightFlowers) { tai += rightFlowers; reasons.push("正花×" + rightFlowers + " +" + rightFlowers); }
+      if (flowers.filter(f => SEASON_MAP[f]).length === 4) { tai += 2; reasons.push("春夏秋冬花槓 +2"); }
+      if (flowers.filter(f => PLANT_MAP[f]).length === 4) { tai += 2; reasons.push("梅蘭竹菊花槓 +2"); }
+      const rf = flowers.filter(f => (SEASON_MAP[f] === mySeatNum) || (PLANT_MAP[f] === mySeatNum) || (SEASON_MAP[f] === windNum)).length;
+      if (rf) { tai += rf; reasons.push("正花×" + rf + " +" + rf); }
     }
     if (p.isTing) { tai += 1; reasons.push("聽牌 +1"); }
     if (isZimo) { tai += 1; reasons.push("自摸 +1"); }
-
-    // 刻子/花色快速估算
     const cntMap = {};
     hand.forEach(t => cntMap[t] = (cntMap[t] || 0) + 1);
     melds.forEach(m => { const t = m.slice(1); cntMap[t] = Math.max(cntMap[t] || 0, 3); });
     const dragons = ["中","發","白"].filter(d => (cntMap[d] || 0) >= 3).length;
-    if (dragons === 3) { tai += 8; reasons.push("大三元 +8"); }
-    else if (dragons) { tai += dragons; reasons.push("三元刻 +" + dragons); }
+    if (dragons === 3) { tai += 8; reasons.push("大三元 +8"); } else if (dragons) { tai += dragons; reasons.push("三元刻 +" + dragons); }
     const winds = ["東","南","西","北"].filter(w => (cntMap[w] || 0) >= 3).length;
-    if (winds === 4) { tai += 16; reasons.push("大四喜 +16"); }
-    else if (winds === 3) { tai += 8; reasons.push("小四喜 +8"); }
-
+    if (winds === 4) { tai += 16; reasons.push("大四喜 +16"); } else if (winds === 3) { tai += 8; reasons.push("小四喜 +8"); }
     const suits = new Set(hand.filter(t => !HONOR_ORDER[t]).map(t => t.slice(-1)));
     const hasHonor = hand.some(t => Boolean(HONOR_ORDER[t]));
     if (suits.size === 0 && hasHonor) { tai += 16; reasons.push("字一色 +16"); }
     else if (suits.size === 1 && !hasHonor) { tai += 8; reasons.push("清一色 +8"); }
     else if (suits.size === 1 && hasHonor) { tai += 4; reasons.push("混一色 +4"); }
-
     if (tai === 0) { tai = 1; reasons.push("基本台 +1"); }
     return { tai, text: reasons.join("、") };
   }
 
-  function showCenterShot(actorName, tile) {
-    const box = document.getElementById("centerShot");
-    document.getElementById("shotLabel").textContent = actorName + " 出牌";
-    document.getElementById("shotTile").replaceChildren(createTileEl(tile, "discard-tile"));
-    box.classList.add("show");
+  function showShotBadge(actorName, tile) {
+    const el = document.getElementById("shotBadge");
+    el.textContent = actorName + " 出：" + tile;
+    el.classList.add("show");
     clearTimeout(shotTimer);
-    shotTimer = setTimeout(() => box.classList.remove("show"), 650);
+    shotTimer = setTimeout(() => el.classList.remove("show"), 900);
+  }
+
+  function scheduleRightStageReturn() {
+    clearTimeout(stageTimer);
+    stageTimer = setTimeout(() => {
+      stagedRightIdx = null;
+      if (roomState) renderRoom(roomState);
+    }, 1400);
+  }
+
+  function stopAITimers() {
+    clearTimeout(aiTimer);
+    clearInterval(aiTickTimer);
+    aiTimer = null;
+    aiTickTimer = null;
   }
 
   function writeRoom(code, s) {
@@ -544,7 +562,6 @@ input, select {
     saveRoom(code, s);
     renderRoom(s);
 
-    // 沒牌流局
     const ids = Object.keys(s.players || {});
     if (ids.length === 4 && (s.deck || []).length === 0 && !s.drawGameShown) {
       s.drawGameShown = true;
@@ -553,35 +570,38 @@ input, select {
       return;
     }
 
-    clearTimeout(aiTimer);
+    stopAITimers();
     const tp = s.players && s.players[s.turn];
     if (tp && tp.isAI && (tp.hand || []).length) {
+      let sec = 5;
+      const updateSec = () => {
+        const el = document.getElementById("turnLabel");
+        if (el) el.textContent = "輪到:" + tp.name + " (" + sec + "s)";
+      };
+      updateSec();
+      aiTickTimer = setInterval(() => { sec = Math.max(0, sec - 1); updateSec(); }, 1000);
       aiTimer = setTimeout(() => {
+        stopAITimers();
         if (!roomState || roomState.turn !== s.turn) return;
         const deck = (roomState.deck || []).slice();
         const players = JSON.parse(JSON.stringify(roomState.players || {}));
         const ai = players[s.turn];
         const drawn = drawNonFlower(deck, ai);
-        if (!drawn) {
-          writeRoom(code, Object.assign({}, roomState, { deck: [] }));
-          return;
-        }
+        if (!drawn) { writeRoom(code, Object.assign({}, roomState, { deck: [] })); return; }
         ai.hand.push(drawn);
         const drop = ai.hand.splice(Math.floor(Math.random() * ai.hand.length), 1)[0];
         const discards = (roomState.discards || []).concat([drop]);
         const nextId = ids[(ids.indexOf(s.turn) + 1) % ids.length] || playerId;
-        let drawnIdx = null;
         if (players[nextId] && !players[nextId].isAI && deck.length && ((players[nextId].hand || []).length % 3 === 1)) {
           const auto = drawNonFlower(deck, players[nextId]);
           if (auto) {
             players[nextId].hand.push(auto);
-            drawnIdx = players[nextId].hand.length - 1;
+            stagedRightIdx = players[nextId].hand.length - 1;
+            scheduleRightStageReturn();
           }
         }
-        lastDrawnIdx = drawnIdx;
-        showCenterShot(ai.name, drop);
+        showShotBadge(ai.name, drop);
         const nextState = Object.assign({}, roomState, { deck, players, discards, turn: nextId, lastDiscard: drop, lastDiscardBy: s.turn });
-        // 聽牌自動胡牌提示/結算（若玩家聽牌且摸到牌或別人打牌可胡）
         if (players[playerId] && players[playerId].isTing && (nextId === playerId || drop)) {
           const calc = calcTai(players[playerId], ids.indexOf(playerId), roomState.wind || "東風東局", nextId === playerId, nextId === playerId ? null : drop);
           if (calc.tai >= 2 && Math.random() < 0.18) {
@@ -591,7 +611,7 @@ input, select {
           }
         }
         writeRoom(code, nextState);
-      }, 1700);
+      }, 5000);
     }
   }
 
@@ -603,7 +623,7 @@ input, select {
     hand.splice(to, 0, t);
     players[playerId].hand = hand;
     selectedTileIdx = to;
-    if (lastDrawnIdx === from) lastDrawnIdx = to;
+    stagedRightIdx = null;
     writeRoom(currentRoom, Object.assign({}, roomState, { players }));
   }
 
@@ -613,12 +633,12 @@ input, select {
     if (idx < 0 || idx >= hand.length) return;
     const tile = hand.splice(idx, 1)[0];
     selectedTileIdx = null;
-    lastDrawnIdx = null;
+    stagedRightIdx = null;
     players[playerId].hand = hand;
     const discards = (roomState.discards || []).concat([tile]);
     const ids = Object.keys(players);
     const nextId = ids[(ids.indexOf(playerId) + 1) % ids.length] || playerId;
-    showCenterShot(players[playerId].name, tile);
+    showShotBadge(players[playerId].name, tile);
     writeRoom(currentRoom, Object.assign({}, roomState, { players, discards, turn: nextId, lastDiscard: tile, lastDiscardBy: playerId }));
   }
 
@@ -646,7 +666,7 @@ input, select {
     document.getElementById("seatSelf").replaceChildren(renderCard(rot[0], data.turn, data.dealer, true));
 
     const tp = data.players && data.players[data.turn];
-    document.getElementById("turnLabel").textContent = tp ? "輪到:" + tp.name : "等待開局";
+    if (tp && !tp.isAI) document.getElementById("turnLabel").textContent = "輪到:" + tp.name;
     const discards = data.discards || [];
     document.getElementById("lastDiscardLabel").textContent = discards.length ? "最新:" + discards[discards.length - 1] : "";
     const discEl = document.getElementById("discards");
@@ -655,12 +675,25 @@ input, select {
 
     const me = data.players && data.players[playerId];
     const hand = (me && me.hand) || [];
+    const melds = me?.melds || [];
     const fl = me?.flowers || [];
     const taiInfo = me ? calcTai(me, myIdx, data.wind || "東風東局", false, null) : { tai: 0 };
     document.getElementById("myFlowerInfo").textContent = `花:${fl.length} (${taiInfo.tai}台)`;
     document.getElementById("tingHint").textContent = me?.isTing ? "已聽牌・符合胡牌將自動胡牌" : "拖曳移牌・點1下選牌・點2下出牌";
 
-    // 聽、吃、碰提醒
+    // 吃、碰、槓、花牌列在手牌前面
+    const frontGroup = document.getElementById("frontGroup");
+    const frontItems = [];
+    melds.forEach(m => frontItems.push(`<span class="front-chip">${m}</span>`));
+    fl.forEach(f => frontItems.push(`<span class="front-chip flower">花${f}</span>`));
+    if (frontItems.length) {
+      frontGroup.style.display = "flex";
+      frontGroup.innerHTML = frontItems.join("");
+    } else {
+      frontGroup.style.display = "none";
+      frontGroup.innerHTML = "";
+    }
+
     const lastT = data.lastDiscard;
     const isOther = lastT && data.lastDiscardBy && data.lastDiscardBy !== playerId;
     const cnt = hand.filter(t => t === lastT).length;
@@ -677,12 +710,8 @@ input, select {
     if (canPong) alerts.push("可碰 " + lastT);
     if (canKong) alerts.push("可槓 " + lastT);
     const strip = document.getElementById("alertStrip");
-    if (alerts.length) {
-      strip.classList.add("show");
-      document.getElementById("alertText").textContent = "提醒：" + alerts.join(" / ");
-    } else {
-      strip.classList.remove("show");
-    }
+    if (alerts.length) { strip.classList.add("show"); document.getElementById("alertText").textContent = "提醒：" + alerts.join(" / "); }
+    else strip.classList.remove("show");
 
     const handEl = document.getElementById("hand");
     handEl.innerHTML = "";
@@ -690,7 +719,7 @@ input, select {
     hand.forEach((t, idx) => {
       const el = createTileEl(t, "");
       if (selectedTileIdx === idx) el.classList.add("selected");
-      if (lastDrawnIdx === idx && idx === hand.length - 1) el.classList.add("hand-drawn-gap");
+      if (stagedRightIdx === idx) el.classList.add("hand-staged-right");
       el.addEventListener("pointerdown", e => { dragFrom = idx; dragMoved = false; el.setPointerCapture(e.pointerId); });
       el.addEventListener("pointermove", e => {
         if (dragFrom === null) return;
@@ -717,7 +746,7 @@ input, select {
 
   function openDrawGameModal() {
     document.getElementById("settleTitle").textContent = "流局（牌山已空）";
-    document.getElementById("settleDetail").textContent = "本局無人胡牌，依台灣麻將規則流局，莊家續莊或開新局。";
+    document.getElementById("settleDetail").textContent = "本局無人胡牌，流局不扣分。";
     document.getElementById("selType").value = "drawGame";
     document.getElementById("loserWrap").style.display = "none";
     document.getElementById("inpTai").value = 0;
@@ -781,7 +810,7 @@ input, select {
   };
   document.getElementById("btnDeal").onclick = () => {
     if (!roomState) return;
-    selectedTileIdx = null; lastDrawnIdx = null;
+    selectedTileIdx = null; stagedRightIdx = null;
     const deck = buildDeck();
     const players = JSON.parse(JSON.stringify(roomState.players || {}));
     const ids = Object.keys(players);
@@ -797,7 +826,7 @@ input, select {
   document.getElementById("btnSort").onclick = () => {
     const players = JSON.parse(JSON.stringify(roomState.players || {}));
     players[playerId].hand = sortHand(players[playerId].hand);
-    selectedTileIdx = null; lastDrawnIdx = null;
+    selectedTileIdx = null; stagedRightIdx = null;
     writeRoom(currentRoom, Object.assign({}, roomState, { players }));
   };
   document.getElementById("btnMoveLeft").onclick = () => { if (selectedTileIdx > 0) moveTile(selectedTileIdx, selectedTileIdx - 1); };
@@ -807,8 +836,9 @@ input, select {
     const players = JSON.parse(JSON.stringify(roomState.players || {}));
     const t = drawNonFlower(deck, players[playerId]);
     if (t) {
-      players[playerId].hand = sortHand((players[playerId].hand || []).concat([t]));
-      lastDrawnIdx = players[playerId].hand.length - 1;
+      players[playerId].hand = (players[playerId].hand || []).concat([t]);
+      stagedRightIdx = players[playerId].hand.length - 1;
+      scheduleRightStageReturn();
     }
     writeRoom(currentRoom, Object.assign({}, roomState, { deck, players }));
   };
@@ -823,6 +853,8 @@ input, select {
     if (!combos) return;
     combos.forEach(t => { const i = hand.indexOf(t); if (i !== -1) hand.splice(i, 1); });
     players[playerId].melds = (players[playerId].melds || []).concat(["吃" + combos.join("") + lastT]);
+    stagedRightIdx = hand.length ? hand.length - 1 : null;
+    scheduleRightStageReturn();
     writeRoom(currentRoom, Object.assign({}, roomState, { players, discards: (roomState.discards || []).slice(0, -1), turn: playerId, lastDiscard: "", lastDiscardBy: "" }));
   };
   document.getElementById("btnPong").onclick = () => {
@@ -832,6 +864,8 @@ input, select {
     if (!lastT || roomState.lastDiscardBy === playerId || hand.filter(t => t === lastT).length < 2) return alert("無法碰");
     let rm = 0; players[playerId].hand = hand.filter(t => (t === lastT && rm < 2) ? (rm++, false) : true);
     players[playerId].melds = (players[playerId].melds || []).concat(["碰" + lastT]);
+    stagedRightIdx = players[playerId].hand.length ? players[playerId].hand.length - 1 : null;
+    scheduleRightStageReturn();
     writeRoom(currentRoom, Object.assign({}, roomState, { players, discards: (roomState.discards || []).slice(0, -1), turn: playerId, lastDiscard: "", lastDiscardBy: "" }));
   };
   document.getElementById("btnKong").onclick = () => {
@@ -842,7 +876,8 @@ input, select {
     if (!lastT || roomState.lastDiscardBy === playerId || hand.filter(t => t === lastT).length < 3) return alert("無法槓");
     let rm = 0; players[playerId].hand = hand.filter(t => (t === lastT && rm < 3) ? (rm++, false) : true);
     players[playerId].melds = (players[playerId].melds || []).concat(["槓" + lastT]);
-    const rep = drawNonFlower(deck, players[playerId]); if (rep) { players[playerId].hand = sortHand(players[playerId].hand.concat([rep])); lastDrawnIdx = players[playerId].hand.length - 1; }
+    const rep = drawNonFlower(deck, players[playerId]);
+    if (rep) { players[playerId].hand.push(rep); stagedRightIdx = players[playerId].hand.length - 1; scheduleRightStageReturn(); }
     writeRoom(currentRoom, Object.assign({}, roomState, { deck, players, discards: (roomState.discards || []).slice(0, -1), turn: playerId, lastDiscard: "", lastDiscardBy: "" }));
   };
   document.getElementById("btnTing").onclick = () => {
@@ -851,7 +886,7 @@ input, select {
     writeRoom(currentRoom, Object.assign({}, roomState, { players }));
   };
   document.getElementById("btnDismissAlert").onclick = () => document.getElementById("alertStrip").classList.remove("show");
-  document.getElementById("btnLeaveRoom").onclick = () => { clearTimeout(aiTimer); location.reload(); };
+  document.getElementById("btnLeaveRoom").onclick = () => { stopAITimers(); location.reload(); };
 
   document.getElementById("btnHu").onclick = () => {
     const ps = Object.entries(roomState?.players || {});
