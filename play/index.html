@@ -163,116 +163,19 @@ input[type="text"], input[type="number"], select {
 
     <div class="field">
       <label>選擇 Q 版豬豬頭像</label>
-      <div id="avatarGrid" class="avatar-grid"></div>
-    </div>
-
-    <button id="btnCreateRoom" class="btn-primary">建立新房間（產生 6 碼房號）</button>
-
-    <div class="divider">—— 或輸入朋友的房號加入 ——</div>
-
-    <div class="field" style="display:flex; gap:8px; margin-bottom:14px;">
-      <input id="inpRoomCode" type="text" maxlength="6" placeholder="輸入 6 碼房號" style="text-transform:uppercase; letter-spacing:2px; font-weight:700;" />
-      <button id="btnJoinRoom" class="btn-soft" style="white-space:nowrap;">加入房間</button>
-    </div>
-
-    <div style="text-align:center;">
-      <span id="fbStatus" class="status-pill">連線 Firebase 中...</span>
-    </div>
-  </div>
-</div>
-
-<div id="game">
-  <div class="topbar">
-    <div>
-      <strong id="roomLabel">房號：------</strong>
-      <span id="remainLabel" style="margin-left:10px; color:var(--muted);">剩餘牌數：--</span>
-    </div>
-    <div style="display:flex; gap:8px; flex-wrap:wrap;">
-      <button id="btnLedger" class="btn-soft">分帳明細</button>
-      <button id="btnCopyCode" class="btn-soft">複製房號</button>
-      <button id="btnLeaveRoom" class="btn-soft">離開</button>
-    </div>
-  </div>
-
-  <div class="table-wrap">
-    <div id="seats" class="seats"></div>
-    <div class="center-box">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <strong id="turnLabel">等待玩家入座...</strong>
-        <span id="lastDiscardLabel" style="font-size:13px; color:var(--muted);"></span>
-      </div>
-      <div id="discards" class="discards"></div>
-    </div>
-
-    <div id="hand" class="hand"></div>
-
-    <div class="actions">
-      <button id="btnDeal" class="btn-primary" style="width:auto; padding:10px 18px;">發牌 / 開局</button>
-      <button id="btnDraw" class="btn-soft">摸牌</button>
-      <button id="btnDiscard" class="btn-soft">打出選中牌</button>
-      <button id="btnPong" class="btn-soft">碰</button>
-      <button id="btnKong" class="btn-soft">槓</button>
-      <button id="btnHu" class="btn-soft" style="background:#f3d6c4;">胡牌 / 記帳結算</button>
-    </div>
-  </div>
-</div>
-
-<div id="settleModal" class="modal-bg">
-  <div class="modal">
-    <h2>本局結算（50/20 含花記帳）</h2>
-    <div class="row-2 field">
-      <div>
-        <label for="selType">類型</label>
-        <select id="selType">
-          <option value="win">放槍（一人付）</option>
-          <option value="zimo">自摸（其餘三家付）</option>
-        </select>
-      </div>
-      <div>
-        <label for="selWinner">贏家</label>
-        <select id="selWinner"></select>
-      </div>
-    </div>
-    <div class="field" id="loserWrap">
-      <label for="selLoser">放槍者</label>
-      <select id="selLoser"></select>
-    </div>
-    <div class="row-2 field">
-      <div><label for="inpBase">底（元）</label><input id="inpBase" type="number" value="50" min="0" /></div>
-      <div><label for="inpPerTai">每台（元）</label><input id="inpPerTai" type="number" value="20" min="0" /></div>
-    </div>
-    <div class="field"><label for="inpTai">台數（含花）</label><input id="inpTai" type="number" value="1" min="0" /></div>
-    <div id="settlePreview" class="settle-list">預覽：放槍者付 70 元給贏家</div>
-    <div style="display:flex; gap:8px;">
-      <button id="btnConfirmSettle" class="btn-primary">確認入帳</button>
-      <button id="btnCloseSettle" class="btn-soft">取消</button>
-    </div>
-  </div>
-</div>
-
-<div id="ledgerModal" class="modal-bg">
-  <div class="modal">
-    <h2>線上分帳總表與紀錄</h2>
-    <div id="ledgerSummary" class="settle-list"></div>
-    <div id="ledgerHistory" class="settle-list" style="max-height:200px; overflow-y:auto;">尚無紀錄</div>
-    <div style="display:flex; gap:8px;">
-      <button id="btnCopyLedger" class="btn-primary">複製總結到 LINE</button>
-      <button id="btnCloseLedger" class="btn-soft">關閉</button>
-    </div>
-  </div>
-</div>
-
-<script>
-// 1. 6 款 Q 版可愛豬豬大頭（SVG）
-const pigSvgBase = (extra = "", eyes = '<circle cx="38" cy="48" r="4" fill="#3b2a1e"/><circle cx="62" cy="48" r="4" fill="#3b2a1e"/>') =>
-  '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
-  '<ellipse cx="26" cy="28" rx="12" ry="15" transform="rotate(-25 26 28)" fill="#f7b2c4" stroke="#8c5e3c" stroke-width="3"/>' +
-  '<ellipse cx="74" cy="28" rx="12" ry="15" transform="rotate(25 74 28)" fill="#f7b2c4" stroke="#8c5e3c" stroke-width="3"/>' +
-  '<ellipse cx="50" cy="54" rx="36" ry="32" fill="#ffd1dc" stroke="#8c5e3c" stroke-width="3"/>' +
-  '<ellipse cx="28" cy="58" rx="6" ry="4" fill="#ff9eb5" opacity="0.7"/>' +
-  '<ellipse cx="72" cy="58" rx="6" ry="4" fill="#ff9eb5" opacity="0.7"/>' +
-  eyes +
-  '<ellipse cx="50" cy="60" rx="14" ry="10" fill="#ffadc2" stroke="#8c5e3c" stroke-width="2.5"/>' +
-  '<ellipse cx="45" cy="60" rx="2.5" ry="3.5" fill="#8c5e3c"/>' +
-  '<ellipse cx="55" cy="60" rx="2.5" ry="3.5" fill="#8c5e3c"/>' +
-  extra +
+      <!-- 6 款可愛 Q 版豬豬大頭直接寫死在 HTML，絕對會顯示 -->
+      <div id="avatarGrid" class="avatar-grid">
+        <button type="button" class="avatar-btn active" data-pig="0" title="經典豬">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><ellipse cx="26" cy="28" rx="12" ry="15" transform="rotate(-25 26 28)" fill="#f7b2c4" stroke="#8c5e3c" stroke-width="3"/><ellipse cx="74" cy="28" rx="12" ry="15" transform="rotate(25 74 28)" fill="#f7b2c4" stroke="#8c5e3c" stroke-width="3"/><ellipse cx="50" cy="54" rx="36" ry="32" fill="#ffd1dc" stroke="#8c5e3c" stroke-width="3"/><ellipse cx="28" cy="58" rx="6" ry="4" fill="#ff9eb5" opacity="0.7"/><ellipse cx="72" cy="58" rx="6" ry="4" fill="#ff9eb5" opacity="0.7"/><circle cx="38" cy="48" r="4" fill="#3b2a1e"/><circle cx="62" cy="48" r="4" fill="#3b2a1e"/><ellipse cx="50" cy="60" rx="14" ry="10" fill="#ffadc2" stroke="#8c5e3c" stroke-width="2.5"/><ellipse cx="45" cy="60" rx="2.5" ry="3.5" fill="#8c5e3c"/><ellipse cx="55" cy="60" rx="2.5" ry="3.5" fill="#8c5e3c"/></svg>
+        </button>
+        <button type="button" class="avatar-btn" data-pig="1" title="蝴蝶結豬">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><ellipse cx="26" cy="28" rx="12" ry="15" transform="rotate(-25 26 28)" fill="#f7b2c4" stroke="#8c5e3c" stroke-width="3"/><ellipse cx="74" cy="28" rx="12" ry="15" transform="rotate(25 74 28)" fill="#f7b2c4" stroke="#8c5e3c" stroke-width="3"/><ellipse cx="50" cy="54" rx="36" ry="32" fill="#ffd1dc" stroke="#8c5e3c" stroke-width="3"/><ellipse cx="28" cy="58" rx="6" ry="4" fill="#ff9eb5" opacity="0.7"/><ellipse cx="72" cy="58" rx="6" ry="4" fill="#ff9eb5" opacity="0.7"/><circle cx="38" cy="48" r="4" fill="#3b2a1e"/><circle cx="62" cy="48" r="4" fill="#3b2a1e"/><ellipse cx="50" cy="60" rx="14" ry="10" fill="#ffadc2" stroke="#8c5e3c" stroke-width="2.5"/><ellipse cx="45" cy="60" rx="2.5" ry="3.5" fill="#8c5e3c"/><ellipse cx="55" cy="60" rx="2.5" ry="3.5" fill="#8c5e3c"/><path d="M50 26 C40 16 28 22 36 32 C40 30 45 28 50 26 Z" fill="#ff6b9d" stroke="#8c5e3c" stroke-width="2"/><path d="M50 26 C60 16 72 22 64 32 C60 30 55 28 50 26 Z" fill="#ff6b9d" stroke="#8c5e3c" stroke-width="2"/><circle cx="50" cy="26" r="4" fill="#ffe066" stroke="#8c5e3c" stroke-width="2"/></svg>
+        </button>
+        <button type="button" class="avatar-btn" data-pig="2" title="眼鏡豬">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><ellipse cx="26" cy="28" rx="12" ry="15" transform="rotate(-25 26 28)" fill="#f7b2c4" stroke="#8c5e3c" stroke-width="3"/><ellipse cx="74" cy="28" rx="12" ry="15" transform="rotate(25 74 28)" fill="#f7b2c4" stroke="#8c5e3c" stroke-width="3"/><ellipse cx="50" cy="54" rx="36" ry="32" fill="#ffd1dc" stroke="#8c5e3c" stroke-width="3"/><ellipse cx="28" cy="58" rx="6" ry="4" fill="#ff9eb5" opacity="0.7"/><ellipse cx="72" cy="58" rx="6" ry="4" fill="#ff9eb5" opacity="0.7"/><circle cx="38" cy="48" r="4" fill="#3b2a1e"/><circle cx="62" cy="48" r="4" fill="#3b2a1e"/><ellipse cx="50" cy="60" rx="14" ry="10" fill="#ffadc2" stroke="#8c5e3c" stroke-width="2.5"/><ellipse cx="45" cy="60" rx="2.5" ry="3.5" fill="#8c5e3c"/><ellipse cx="55" cy="60" rx="2.5" ry="3.5" fill="#8c5e3c"/><circle cx="38" cy="48" r="9" fill="none" stroke="#5c3d2e" stroke-width="3"/><circle cx="62" cy="48" r="9" fill="none" stroke="#5c3d2e" stroke-width="3"/><line x1="47" y1="48" x2="53" y2="48" stroke="#5c3d2e" stroke-width="3"/></svg>
+        </button>
+        <button type="button" class="avatar-btn" data-pig="3" title="貝雷帽豬">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><ellipse cx="26" cy="28" rx="12" ry="15" transform="rotate(-25 26 28)" fill="#f7b2c4" stroke="#8c5e3c" stroke-width="3"/><ellipse cx="74" cy="28" rx="12" ry="15" transform="rotate(25 74 28)" fill="#f7b2c4" stroke="#8c5e3c" stroke-width="3"/><ellipse cx="50" cy="54" rx="36" ry="32" fill="#ffd1dc" stroke="#8c5e3c" stroke-width="3"/><ellipse cx="28" cy="58" rx="6" ry="4" fill="#ff9eb5" opacity="0.7"/><ellipse cx="72" cy="58" rx="6" ry="4" fill="#ff9eb5" opacity="0.7"/><circle cx="38" cy="48" r="4" fill="#3b2a1e"/><circle cx="62" cy="48" r="4" fill="#3b2a1e"/><ellipse cx="50" cy="60" rx="14" ry="10" fill="#ffadc2" stroke="#8c5e3c" stroke-width="2.5"/><ellipse cx="45" cy="60" rx="2.5" ry="3.5" fill="#8c5e3c"/><ellipse cx="55" cy="60" rx="2.5" ry="3.5" fill="#8c5e3c"/><ellipse cx="50" cy="24" rx="26" ry="10" fill="#b08968" stroke="#5c3d2e" stroke-width="3"/><circle cx="50" cy="14" r="4" fill="#5c3d2e"/></svg>
+        </button>
+        <button type="button" class="avatar-btn" data-pig="4" title="皇冠豬">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><ellips
