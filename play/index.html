@@ -240,7 +240,7 @@ input[type="text"], input[type="number"], select {
 <div id="lobby">
   <div class="card">
     <h1>極簡奶茶風・台灣16張麻將</h1>
-    <div class="subtitle">正統 144 張含花補花・自訂底台・線上即時分帳</div>
+    <div class="subtitle">正統 144 張含花補花・可加 AI 豬開局・線上分帳</div>
 
     <div class="field">
       <label for="inpName">您的暱稱</label>
@@ -317,6 +317,7 @@ input[type="text"], input[type="number"], select {
     <div id="hand" class="hand"></div>
 
     <div class="actions">
+      <button id="btnAddAI" class="btn-soft" style="background:#ffe0b2;">補滿 AI 豬</button>
       <button id="btnDeal" class="btn-primary" style="width:auto; padding:10px 18px;">發牌 / 開局</button>
       <button id="btnDraw" class="btn-soft">摸牌（遇花自動補）</button>
       <button id="btnDiscard" class="btn-soft">打出選中牌</button>
@@ -381,12 +382,13 @@ input[type="text"], input[type="number"], select {
 
 <script>
 const pigButtons = Array.from(document.querySelectorAll("#avatarGrid .avatar-btn"));
-window.selectedAvatar = pigButtons[0] ? pigButtons[0].innerHTML.replace("<svg ", '<svg class="pig" ') : "";
-pigButtons.forEach((btn) => {
+const pigSvgs = pigButtons.map(b => b.innerHTML.replace("<svg ", '<svg class="pig" '));
+window.selectedAvatar = pigSvgs[0] || "";
+pigButtons.forEach((btn, idx) => {
   btn.addEventListener("click", () => {
     pigButtons.forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
-    window.selectedAvatar = btn.innerHTML.replace("<svg ", '<svg class="pig" ');
+    window.selectedAvatar = pigSvgs[idx];
   });
 });
 
@@ -566,6 +568,7 @@ const playerId = "p_" + Math.random().toString(36).slice(2, 8);
 let currentRoom = null;
 let roomState = null;
 let selectedTileIdx = null;
+let aiTimer = null;
 
 function saveLocalRoom(code, state) {
   try { localStorage.setItem("mj_room_" + code, JSON.stringify(state)); } catch (_) {}
@@ -583,6 +586,7 @@ async function writeRoom(code, state, isSet) {
       else await db.ref("rooms/" + code).update(state);
     } catch (_) {}
   }
+  scheduleAITurn();
 }
 
 function buildDeck() {
@@ -620,6 +624,36 @@ function fmtMoney(n) {
   return '<span>0</span>';
 }
 
+function scheduleAITurn() {
+  if (aiTimer) clearTimeout(aiTimer);
+  if (!roomState || !currentRoom) return;
+  const players = roomState.players || {};
+  const turnId = roomState.turn;
+  const turnPlayer = players[turnId];
+  if (!turnPlayer || !turnPlayer.isAI) return;
+  // 只有牌局已經發牌（AI 手上有牌）且牌山還有牌時才自動打
+  if (!turnPlayer.hand || turnPlayer.hand.length === 0) return;
+
+  aiTimer = setTimeout(async () => {
+    if (!roomState || !currentRoom) return;
+    if (roomState.turn !== turnId) return;
+    const deck = (roomState.deck || []).slice();
+    const pCopy = JSON.parse(JSON.stringify(roomState.players || {}));
+    const ai = pCopy[turnId];
+    if (!ai || !ai.isAI) return;
+
+    const drawn = drawNonFlower(deck, ai);
+    if (!drawn) return;
+    ai.hand = (ai.hand || []).concat([drawn]);
+    const dropIdx = Math.floor(Math.random() * ai.hand.length);
+    const dropTile = ai.hand.splice(dropIdx, 1)[0];
+    const discards = (roomState.discards || []).concat([dropTile]);
+    const ids = Object.keys(pCopy);
+    const nextIdx = (ids.indexOf(turnId) + 1) % ids.length;
+    await writeRoom(currentRoom, Object.assign({}, roomState, { deck, players: pCopy, discards, turn: ids[nextIdx] || playerId }), false);
+  }, 800);
+}
+
 function renderRoom(data) {
   roomState = data;
   if (!data) return;
@@ -639,7 +673,8 @@ function renderRoom(data) {
       const [pid, p] = entry;
       const top = document.createElement("div");
       top.className = "seat-top";
-      top.innerHTML = '<span>' + (p.avatar || "") + ' <strong>' + p.name + '</strong> ' + (pid === playerId ? "(你)" : "") + '</span><span>' + fmtMoney(p.score) + '元｜' + (p.hand || []).length + '張</span>';
+      const tag = pid === playerId ? " (你)" : (p.isAI ? " [AI]" : "");
+      top.innerHTML = '<span>' + (p.avatar || "") + ' <strong>' + p.name + '</strong>' + tag + '</span><span>' + fmtMoney(p.score) + '元｜' + (p.hand || []).length + '張</span>';
       div.appendChild(top);
       const flRow = document.createElement("div");
       flRow.className = "flower-row";
@@ -652,13 +687,13 @@ function renderRoom(data) {
       }
       div.appendChild(flRow);
     } else {
-      div.innerHTML = '<div class="seat-top"><span style="color:var(--muted);">空位 ' + (i + 1) + '</span><span>等待加入</span></div>';
+      div.innerHTML = '<div class="seat-top"><span style="color:var(--muted);">空位 ' + (i + 1) + '</span><span>可點「補滿 AI 豬」</span></div>';
     }
     seatsEl.appendChild(div);
   }
 
   const turnPlayer = data.players && data.players[data.turn];
-  document.getElementById("turnLabel").textContent = turnPlayer ? "目前回合：" + turnPlayer.name : "等待開局";
+  document.getElementById("turnLabel").textContent = turnPlayer ? "目前回合：" + turnPlayer.name + (turnPlayer.isAI ? "（思考中...）" : "") : "等待開局";
   const discards = data.discards || [];
   document.getElementById("lastDiscardLabel").textContent = discards.length ? "最新打出：" + discards[discards.length - 1] : "";
 
@@ -703,7 +738,7 @@ document.getElementById("btnCreateRoom").onclick = async () => {
     ledger: [],
     rate: { base, perTai },
     turn: playerId,
-    players: { [playerId]: { name, avatar: window.selectedAvatar, hand: [], flowers: [], score: 0 } }
+    players: { [playerId]: { name, avatar: window.selectedAvatar, hand: [], flowers: [], score: 0, isAI: false } }
   };
   currentRoom = code;
   await writeRoom(code, state, true);
@@ -723,10 +758,27 @@ document.getElementById("btnJoinRoom").onclick = async () => {
   }
   if (!state) return alert("找不到這個房號（跨裝置需 Firebase 連線）");
   state.players = state.players || {};
-  state.players[playerId] = { name, avatar: window.selectedAvatar, hand: [], flowers: [], score: 0 };
+  state.players[playerId] = { name, avatar: window.selectedAvatar, hand: [], flowers: [], score: 0, isAI: false };
   currentRoom = code;
   await writeRoom(code, state, false);
   enterRoom(code);
+};
+
+document.getElementById("btnAddAI").onclick = async () => {
+  if (!roomState || !currentRoom) return;
+  const players = JSON.parse(JSON.stringify(roomState.players || {}));
+  const aiNames = ["AI小粉", "AI嘟嘟", "AI招財", "AI奶蓋"];
+  const currentIds = Object.keys(players);
+  if (currentIds.length >= 4) return alert("已經滿 4 家囉！");
+  let added = 0;
+  for (let i = 0; i < 4 && Object.keys(players).length < 4; i++) {
+    const aiId = "ai_" + (i + 1) + "_" + Math.random().toString(36).slice(2, 5);
+    const name = aiNames[added % aiNames.length];
+    const avatar = pigSvgs[(added + 1) % pigSvgs.length] || "";
+    players[aiId] = { name, avatar, hand: [], flowers: [], score: 0, isAI: true };
+    added++;
+  }
+  await writeRoom(currentRoom, Object.assign({}, roomState, { players }), false);
 };
 
 document.getElementById("btnCopyCode").onclick = () => {
@@ -735,7 +787,10 @@ document.getElementById("btnCopyCode").onclick = () => {
     alert("已複製房號：" + currentRoom);
   }
 };
-document.getElementById("btnLeaveRoom").onclick = () => location.reload();
+document.getElementById("btnLeaveRoom").onclick = () => {
+  if (aiTimer) clearTimeout(aiTimer);
+  location.reload();
+};
 
 document.getElementById("btnDeal").onclick = async () => {
   if (!roomState || !currentRoom) return;
