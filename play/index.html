@@ -32,7 +32,6 @@ html, body {
   overflow: hidden;
 }
 
-/* 大廳允許捲動 */
 #lobby {
   height: 100dvh;
   overflow-y: auto;
@@ -110,7 +109,6 @@ input[type="text"], input[type="number"], select {
 .status-pill.ok { background: #e8dfd4; color: #5b3b24; font-weight: 700; }
 .status-pill.warn { background: #f7e3d2; color: #8c4a1f; font-weight: 700; }
 
-/* 遊戲主畫面：固定可視區，避免網址列/100dvh 撐高 */
 #game {
   display: none;
   position: fixed;
@@ -300,7 +298,6 @@ input[type="text"], input[type="number"], select {
 }
 .card-backs.vertical .tile-back { width: 18px; height: 8px; }
 
-/* 依畫面自動縮放且清楚的麻將牌 */
 .mj-tile {
   position: relative;
   flex: 0 0 auto;
@@ -343,19 +340,9 @@ input[type="text"], input[type="number"], select {
 .mj-tile.discard-tile::before { inset: 0 0 4px 0; border-radius: 4px; }
 .mj-tile.discard-tile > svg { height: calc(100% - 4px); padding: 1px; }
 
-/* 手機直式自適應 */
 @media (max-width: 760px) and (orientation: portrait) {
-  .seat-mid-area {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-  }
-  .side-seat {
-    flex: 0 0 auto;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 5px;
-  }
+  .seat-mid-area { display: flex; flex-direction: column; gap: 5px; }
+  .side-seat { flex: 0 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
   .side-seat .p-card { flex-direction: row; text-align: left; padding: 4px 6px; }
   .card-backs, .card-backs.vertical { display: none; }
   .hand { justify-content: flex-start; }
@@ -363,7 +350,6 @@ input[type="text"], input[type="number"], select {
   .mj-tile.discard-tile { width: 38px; height: 54px; }
 }
 
-/* 手機橫向緊湊自適應 */
 @media (orientation: landscape) and (max-height: 540px) {
   .topbar { padding: 3px 8px; gap: 4px; }
   .topbar .btn-soft, .topbar .btn-primary { padding: 4px 8px; font-size: 11px; }
@@ -522,21 +508,14 @@ input[type="text"], input[type="number"], select {
 window.addEventListener("error", function (e) {
   const lobby = document.getElementById("lobby");
   const game = document.getElementById("game");
-  if (lobby && (!game || game.style.display !== "flex")) {
-    lobby.style.display = "flex";
-  }
+  if (lobby && (!game || game.style.display !== "flex")) lobby.style.display = "flex";
   const st = document.getElementById("fbStatus");
-  if (st) {
-    st.textContent = "腳本錯誤：" + (e.message || "請檢查貼上內容");
-    st.className = "status-pill warn";
-  }
+  if (st) { st.textContent = "腳本錯誤：" + (e.message || "請檢查貼上內容"); st.className = "status-pill warn"; }
 });
 document.addEventListener("DOMContentLoaded", function () {
   const lobby = document.getElementById("lobby");
   const game = document.getElementById("game");
-  if (lobby && (!game || game.style.display === "none" || !game.style.display)) {
-    lobby.style.display = "flex";
-  }
+  if (lobby && (!game || game.style.display === "none" || !game.style.display)) lobby.style.display = "flex";
 });
 
 const pigButtons = Array.from(document.querySelectorAll("#avatarGrid .avatar-btn"));
