@@ -6,24 +6,23 @@
 <title>奶茶豬・雀你一個</title>
 <style>
 :root {
-  --bg: #24150c;
+  --bg: #26160c;
   --bg-card: #fffaf3;
-  --table: #ebd2b2;
-  --table-dark: #c79c6d;
-  --table-edge: #8d5832;
-  --wood-dark: #472713;
-  --wood-light: #b88154;
+  --table: #edd5b7;
+  --table-dark: #c99e70;
+  --table-edge: #8d5731;
+  --wood-dark: #452512;
+  --wood-light: #bc8659;
   --text: #3a281c;
   --muted: #7a604d;
   --accent: #8c5e3c;
   --accent-strong: #674126;
   --turn-border: #0ea5e9;
   --turn-bg: #e0f2fe;
-  --tile-back-1: #62ab88;
-  --tile-back-2: #3a7559;
-  --tile-back-edge: #1e4332;
+  --tile-back-1: #67b38e;
+  --tile-back-2: #3b785b;
+  --tile-back-edge: #1d4231;
   --ui-scale: 1;
-  --auto-scale: 1;
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body {
@@ -70,8 +69,12 @@ input, select {
   background: linear-gradient(180deg, #b37d54, #7a4f30); color: #fff;
   font-size: 13px; font-weight: 800; cursor: pointer; box-shadow: 0 3px 0 #56351e;
 }
+.btn-primary:disabled {
+  background: linear-gradient(180deg, #c2b5a8, #9e9082); color: #f5efe8;
+  box-shadow: none; cursor: not-allowed; opacity: 0.78;
+}
 .btn-soft {
-  padding: 5px 8px; border: 1px solid #d6c0a8; border-radius: 9px;
+  padding: 4px 8px; border: 1px solid #d6c0a8; border-radius: 9px;
   background: linear-gradient(180deg, #fffaf2, #ead8c3); color: var(--text);
   font-size: 11px; font-weight: 800; cursor: pointer; white-space: nowrap; flex-shrink: 0;
   box-shadow: 0 2px 0 #b89b7c; transition: transform 0.14s ease, box-shadow 0.14s ease;
@@ -82,57 +85,50 @@ input, select {
 .btn-soft.hot-chi {
   background: linear-gradient(180deg, #34d399, #059669); color: #fff;
   border-color: #065f46; box-shadow: 0 0 12px rgba(16,185,129,0.85);
-  transform: scale(1.12); z-index: 2; animation: pulseChi 0.85s infinite alternate;
+  transform: scale(1.1); z-index: 2;
 }
 .btn-soft.hot-pong {
   background: linear-gradient(180deg, #38bdf8, #0284c7); color: #fff;
   border-color: #075985; box-shadow: 0 0 12px rgba(2,132,199,0.85);
-  transform: scale(1.14); z-index: 2; animation: pulsePong 0.85s infinite alternate;
+  transform: scale(1.1); z-index: 2;
 }
 .btn-soft.hot-hu {
   background: linear-gradient(180deg, #fb923c, #ea580c); color: #fff;
   border-color: #9a3412; box-shadow: 0 0 14px rgba(234,88,12,0.95);
-  transform: scale(1.2); z-index: 3; animation: pulseHu 0.75s infinite alternate;
+  transform: scale(1.16); z-index: 3;
 }
 .btn-soft.hot-ting {
   background: linear-gradient(180deg, #facc15, #ca8a04); color: #2b1e16;
   border-color: #854d0e; box-shadow: 0 0 10px rgba(234,179,8,0.8);
-  transform: scale(1.1);
 }
 .btn-soft.hot-cancel {
   background: linear-gradient(180deg, #fca5a5, #dc2626); color: #fff;
   border-color: #991b1b; box-shadow: 0 0 8px rgba(220,38,38,0.55);
 }
-@keyframes pulseChi { from { transform: scale(1.08); } to { transform: scale(1.16); } }
-@keyframes pulsePong { from { transform: scale(1.1); } to { transform: scale(1.18); } }
-@keyframes pulseHu { from { transform: scale(1.15); } to { transform: scale(1.24); } }
 
 .divider { text-align: center; color: #9a7f6b; font-size: 12px; margin: 9px 0; }
 .status-pill { display: inline-block; padding: 5px 12px; border-radius: 999px; font-size: 12px; background: #f6e2cf; color: #7c3f18; font-weight: 700; }
 
-/* Game */
+/* Game Root */
 #game {
   display: none; position: fixed; inset: 0; width: 100vw; height: 100dvh;
-  flex-direction: column; padding: env(safe-area-inset-top, 3px) 5px env(safe-area-inset-bottom, 3px);
-  background:
-    radial-gradient(ellipse at 50% 35%, rgba(126,82,47,0.45) 0%, rgba(34,19,10,0.92) 72%, #120904 100%);
+  flex-direction: column;
+  padding: env(safe-area-inset-top, 2px) env(safe-area-inset-right, 4px) env(safe-area-inset-bottom, 2px) env(safe-area-inset-left, 4px);
+  background: radial-gradient(ellipse at 50% 35%, #694429 0%, #2b180c 72%, #130904 100%);
   overflow: hidden;
 }
 .game-inner {
-  display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; width: 100%; height: 100%; gap: 3px;
-  zoom: calc(var(--ui-scale) * var(--auto-scale));
-}
-@supports not (zoom: 1) {
-  .game-inner { transform: scale(calc(var(--ui-scale) * var(--auto-scale))); transform-origin: top center; }
+  display: flex; flex-direction: column; width: 100%; height: 100%; min-height: 0; gap: 3px;
 }
 
 .topbar {
-  flex: 0 0 auto; display: flex; flex-wrap: wrap; gap: 3px; align-items: center; justify-content: space-between;
-  background: linear-gradient(180deg, #fffdf8, #ecd9c1); border: 1.5px solid #c5986b; border-radius: 10px; padding: 2px 7px; font-size: 10px;
-  box-shadow: 0 3px 0 rgba(36,19,8,0.55);
+  flex: 0 0 auto; display: flex; flex-wrap: nowrap; gap: 4px; align-items: center; justify-content: space-between;
+  background: linear-gradient(180deg, #fffdf8, #ecd9c1); border: 1.5px solid #c5986b; border-radius: 9px;
+  padding: 2px 7px; font-size: 10px; overflow-x: auto;
+  box-shadow: 0 2px 0 rgba(36,19,8,0.55);
 }
-.topbar-actions { display: flex; flex-wrap: wrap; gap: 3px; align-items: center; }
-.topbar .btn-soft, .topbar .btn-primary { padding: 3px 6px; font-size: 10px; width: auto; flex-shrink: 0; box-shadow: 0 2px 0 #56351e; }
+.topbar-actions { display: flex; flex-wrap: nowrap; gap: 3px; align-items: center; }
+.topbar .btn-soft, .topbar .btn-primary { padding: 2px 6px; font-size: 10px; width: auto; flex-shrink: 0; }
 .rate-tag { background: #ebd8c3; color: var(--accent-strong); padding: 1px 5px; border-radius: 999px; font-size: 9px; font-weight: 800; }
 .sync-tag { padding: 1px 6px; border-radius: 999px; font-size: 9px; font-weight: 800; background: #dcfce7; color: #166534; }
 .sync-tag.offline { background: #fef3c7; color: #92400e; }
@@ -140,235 +136,203 @@ input, select {
 
 #alertStrip {
   display: none; flex: 0 0 auto; background: #fff0dc; border: 1.5px solid #ea580c;
-  color: #7c2d12; border-radius: 9px; padding: 2px 8px; font-size: 10px; font-weight: 800;
+  color: #7c2d12; border-radius: 8px; padding: 1px 8px; font-size: 10px; font-weight: 800;
   align-items: center; justify-content: space-between; gap: 4px;
 }
 #alertStrip.show { display: flex; }
 
-/* 立體 3D 梯形木框牌桌 */
+/* 3D 牌桌主體（用 flex 保護中間層不重疊） */
 .table-stage {
-  position: relative; flex: 1 1 auto; min-height: 0; width: 100%;
-  display: flex; align-items: center; justify-content: center;
-  perspective: 920px; padding: 2px 4px 10px;
+  position: relative; flex: 1 1 0%; min-height: 0; width: 100%;
+  display: flex; flex-direction: column; overflow: hidden;
+  perspective: 820px;
 }
 .m31-table {
-  position: relative; width: 100%; height: 100%; min-height: 0;
-  display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 4px;
+  position: relative; flex: 1 1 0%; min-height: 0; width: 100%;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 3px;
   background:
-    linear-gradient(180deg, rgba(255,250,240,0.52) 0%, rgba(235,208,176,0.12) 48%, rgba(92,52,24,0.34) 100%),
-    repeating-linear-gradient(90deg, rgba(255,244,226,0.16) 0 14px, rgba(72,40,18,0.12) 14px 28px),
+    linear-gradient(180deg, rgba(255,251,242,0.55) 0%, rgba(235,208,176,0.12) 50%, rgba(92,52,24,0.38) 100%),
+    repeating-linear-gradient(90deg, rgba(255,244,226,0.15) 0 12px, rgba(72,40,18,0.1) 12px 24px),
     radial-gradient(circle at 50% 45%, #fff9f0 0%, var(--table) 58%, var(--table-dark) 100%);
-  border-top: 9px solid var(--wood-light);
-  border-left: 11px solid var(--table-edge);
-  border-right: 11px solid var(--table-edge);
-  border-bottom: 13px solid var(--wood-dark);
-  border-radius: 24px 24px 18px 18px;
-  padding: 6px 10px; overflow: hidden;
-  transform: rotateX(11deg);
-  transform-style: preserve-3d;
+  border-top: 7px solid var(--wood-light);
+  border-left: 9px solid var(--table-edge);
+  border-right: 9px solid var(--table-edge);
+  border-bottom: 10px solid var(--wood-dark);
+  border-radius: 20px 20px 14px 14px;
+  padding: 4px 6px;
+  overflow: hidden;
   box-shadow:
-    inset 0 5px 12px rgba(255,255,255,0.75),
-    inset 0 -10px 22px rgba(68,36,14,0.38),
-    0 12px 0 #341b0c,
-    0 24px 36px rgba(0,0,0,0.68);
-}
-.m31-table::after {
-  content: ""; position: absolute; left: 6%; right: 6%; bottom: -13px; height: 10px;
-  border-radius: 0 0 16px 16px;
-  background: linear-gradient(180deg, #6e3f1f, #2b1508);
-  pointer-events: none;
+    inset 0 4px 10px rgba(255,255,255,0.72),
+    inset 0 -8px 18px rgba(68,36,14,0.36),
+    0 8px 0 #2e180a,
+    0 16px 26px rgba(0,0,0,0.62);
 }
 
-/* 四邊立體暗牌門牆 */
-.wall-bar { display: flex; gap: 2px; justify-content: center; align-items: center; pointer-events: none; }
+/* 四邊立體牌牆 */
+.wall-bar { display: flex; gap: 2px; justify-content: center; align-items: center; pointer-events: none; flex: 0 0 auto; }
 .wall-tile {
-  width: 16px; height: 12px; border-radius: 2.5px;
+  width: 14px; height: 10px; border-radius: 2px;
   background: linear-gradient(180deg, #74bd99 0%, #448868 65%, #2b5a44 100%);
   border: 1px solid #1d3c2e;
-  box-shadow: 0 3px 0 #142b20, inset 0 1px 0 rgba(255,255,255,0.45);
+  box-shadow: 0 2px 0 #142b20, inset 0 1px 0 rgba(255,255,255,0.45);
 }
 .side-wall { display: flex; flex-direction: column; gap: 2px; align-items: center; justify-content: center; pointer-events: none; }
-.side-wall .wall-tile { width: 12px; height: 15px; box-shadow: 2px 3px 0 #142b20, inset 0 1px 0 rgba(255,255,255,0.4); }
+.side-wall .wall-tile { width: 10px; height: 11px; }
 
+/* 玩家卡片（立體可愛豬豬） */
 .seat-wrap { display: flex; flex-direction: column; min-width: 0; }
 .p-card {
   background: linear-gradient(180deg, #fffdf9, #f2dec5);
-  border: 2px solid #c99f72; border-radius: 14px;
-  padding: 2px 8px 2px 5px; display: flex; align-items: center; gap: 5px; font-size: 10px; min-width: 0;
-  box-shadow: 0 4px 0 #936741, 0 7px 12px rgba(36,19,8,0.34); cursor: pointer; overflow: visible;
+  border: 2px solid #c99f72; border-radius: 13px;
+  padding: 2px 7px 2px 4px; display: flex; align-items: center; gap: 5px; font-size: 9.5px; min-width: 0;
+  box-shadow: 0 3px 0 #936741, 0 5px 9px rgba(36,19,8,0.32); cursor: pointer;
 }
 .p-card.turn {
-  border: 2.5px solid var(--turn-border); background: var(--turn-bg);
-  box-shadow: 0 0 0 1px #0369a1, 0 4px 0 #0284c7, 0 0 12px rgba(14,165,233,0.72);
+  border: 2px solid var(--turn-border); background: var(--turn-bg);
+  box-shadow: 0 0 0 1px #0369a1, 0 3px 0 #0284c7, 0 0 10px rgba(14,165,233,0.68);
 }
 .p-card svg.pig {
-  width: 38px; height: 38px; flex: 0 0 auto;
-  overflow: visible; transform: scale(1.36); transform-origin: center center;
-  filter: drop-shadow(0 4px 3px rgba(68,39,18,0.34));
+  width: 34px; height: 34px; flex: 0 0 auto;
+  filter: drop-shadow(0 3px 2px rgba(68,39,18,0.36));
 }
-.p-info { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; position: relative; z-index: 1; }
-.p-name-row { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 10px; }
-.p-score-row { font-size: 9px; color: var(--muted); font-weight: 700; white-space: nowrap; }
+.p-info { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
+.p-name-row { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 9.5px; }
+.p-score-row { font-size: 8.5px; color: var(--muted); font-weight: 700; white-space: nowrap; }
 .badge-d { background: #dc2626; color: #fff; font-size: 7.5px; padding: 0 3px; border-radius: 3px; margin-left: 2px; font-weight: 900; }
-.badge-t { background: #ea580c; color: #fff; font-size: 7.5px; padding: 0 3.5px; border-radius: 999px; margin-left: 2px; font-weight: 900; }
+.badge-t { background: #ea580c; color: #fff; font-size: 7.5px; padding: 0 3px; border-radius: 999px; margin-left: 2px; font-weight: 900; }
 .badge-w { background: #674126; color: #fff; font-size: 7.5px; padding: 0 3px; border-radius: 3px; margin-left: 2px; font-weight: 900; }
 
-.seat-top-area { display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 0; }
-.seat-top-area .seat-wrap { max-width: 215px; }
+/* 上方對家 */
+.seat-top-area { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+
+/* 中間層：嚴格限制高度，不讓手牌蓋住左右豬豬 */
 .seat-mid-area {
-  min-height: 0; display: grid;
-  grid-template-columns: minmax(76px, 98px) minmax(0, 1fr) minmax(76px, 98px);
-  gap: 6px; align-items: stretch;
+  flex: 1 1 0%; min-height: 0; width: 100%;
+  display: grid;
+  grid-template-columns: minmax(96px, 118px) minmax(0, 1fr) minmax(96px, 118px);
+  gap: 5px; align-items: stretch; overflow: hidden;
 }
-.side-seat { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 0; min-height: 0; }
-.side-seat .p-card { border-radius: 14px; padding: 3px 5px; width: 100%; justify-content: center; }
+.side-seat {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 3px; min-width: 0; min-height: 0; overflow: hidden;
+}
+.side-seat .p-card { width: 100%; flex-direction: column; text-align: center; padding: 3px 4px; gap: 1px; }
+.side-seat .p-info { align-items: center; }
 
 .center-board {
   position: relative; min-height: 0; height: 100%;
-  background:
-    radial-gradient(circle at 50% 45%, rgba(255,254,250,0.97), rgba(235,212,182,0.95));
-  border: 2.5px solid #c79d6f; border-radius: 16px; padding: 5px 7px;
-  display: flex; flex-direction: column; gap: 4px; overflow: hidden;
-  box-shadow:
-    inset 0 7px 16px rgba(74,42,18,0.28),
-    inset 0 -3px 8px rgba(255,255,255,0.7),
-    0 3px 0 rgba(255,250,242,0.65);
+  background: radial-gradient(circle at 50% 45%, rgba(255,254,250,0.97), rgba(235,212,182,0.94));
+  border: 2px solid #c79d6f; border-radius: 14px; padding: 3px 5px;
+  display: flex; flex-direction: column; gap: 3px; overflow: hidden;
+  transform: perspective(600px) rotateX(6deg);
+  box-shadow: inset 0 6px 14px rgba(74,42,18,0.28), 0 3px 0 rgba(255,250,242,0.65);
 }
 .compass-box {
   flex: 0 0 auto; width: 100%;
   background: linear-gradient(180deg, #a46e46, #5f381e);
-  border: 1.5px solid #f0d5b0; border-radius: 999px; padding: 2px 9px; color: #fff8ed;
-  font-size: 9.5px; font-weight: 800; display: flex; flex-wrap: wrap; justify-content: center; gap: 5px;
-  box-shadow: 0 3px 0 rgba(42,22,10,0.42), inset 0 1px 0 rgba(255,255,255,0.35);
+  border: 1.5px solid #f0d5b0; border-radius: 999px; padding: 1px 8px; color: #fff8ed;
+  font-size: 9px; font-weight: 800; display: flex; flex-wrap: wrap; justify-content: center; gap: 5px;
 }
-.turn-pill { background: var(--turn-border); color: #fff; padding: 0 6px; border-radius: 999px; border: 1px solid #fff; }
+.turn-pill { background: var(--turn-border); color: #fff; padding: 0 5px; border-radius: 999px; border: 1px solid #fff; }
 
 .yaku-badge {
-  position: absolute; left: 50%; bottom: 6px; transform: translateX(-50%);
+  position: absolute; left: 50%; bottom: 3px; transform: translateX(-50%);
   background: linear-gradient(180deg, #fff7db, #f2c36b);
-  border: 1.5px solid #ba6f20; color: #682805;
-  font-size: 10px; font-weight: 900; padding: 1px 12px; border-radius: 999px;
-  box-shadow: 0 3px 0 #9b5a17, 0 5px 10px rgba(80,42,10,0.3); pointer-events: none; z-index: 5;
+  border: 1px solid #ba6f20; color: #682805;
+  font-size: 9px; font-weight: 900; padding: 0 9px; border-radius: 999px;
+  box-shadow: 0 2px 0 #9b5a17; pointer-events: none; z-index: 5;
 }
 
 .chat-bubble {
-  display: none; position: absolute; right: 8px; top: 28px; z-index: 30;
-  max-width: 240px; background: #fffdf8; border: 2px solid #8c5e3c;
-  border-radius: 12px; padding: 4px 8px; font-size: 11px; font-weight: 800;
-  box-shadow: 0 6px 16px rgba(58,40,28,0.26); pointer-events: none;
+  display: none; position: absolute; right: 6px; top: 24px; z-index: 30;
+  max-width: 220px; background: #fffdf8; border: 2px solid #8c5e3c;
+  border-radius: 10px; padding: 3px 7px; font-size: 10px; font-weight: 800;
+  box-shadow: 0 6px 14px rgba(58,40,28,0.26); pointer-events: none;
 }
 .chat-bubble.show { display: block; }
 
 .center-spotlight {
-  display: none; position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%) scale(0.95);
-  z-index: 25; background: rgba(255, 250, 243, 0.98); border: 2.5px solid #ea580c;
-  border-radius: 14px; padding: 6px 10px; box-shadow: 0 10px 24px rgba(58,40,28,0.35);
-  flex-direction: column; align-items: center; gap: 3px; pointer-events: none;
-  animation: popSpot 0.2s ease-out forwards;
+  display: none; position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%);
+  z-index: 25; background: rgba(255, 250, 243, 0.98); border: 2px solid #ea580c;
+  border-radius: 12px; padding: 5px 8px; box-shadow: 0 8px 20px rgba(58,40,28,0.35);
+  flex-direction: column; align-items: center; gap: 2px; pointer-events: none;
 }
 .center-spotlight.show { display: flex; }
-.center-spotlight .spot-label { font-size: 10px; font-weight: 900; color: #9a3412; white-space: nowrap; }
-.center-spotlight .mj-tile { width: 50px; height: 68px; cursor: default; }
-@keyframes popSpot {
-  from { transform: translate(-50%, -50%) scale(0.75); opacity: 0.3; }
-  to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
-}
+.center-spotlight .spot-label { font-size: 10px; font-weight: 900; color: #9a3412; }
+.center-spotlight .mj-tile { width: 42px; height: 56px; cursor: default; }
 
 .discards {
-  flex: 1 1 auto; min-height: 0; width: 100%;
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(28px, 1fr));
-  gap: 3px; justify-items: center; align-content: start; overflow-y: auto; padding: 3px 3px 24px;
+  flex: 1 1 0%; min-height: 0; width: 100%;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(22px, 1fr));
+  gap: 2px; justify-items: center; align-content: start; overflow-y: auto; padding: 2px 2px 18px;
 }
-.discards-empty { grid-column: 1 / -1; color: var(--muted); font-size: 10px; text-align: center; padding: 8px 0; }
+.discards-empty { grid-column: 1 / -1; color: var(--muted); font-size: 9.5px; text-align: center; padding: 6px 0; }
 
-.seat-bottom-area { flex: 0 0 auto; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.bottom-bar { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
-.actions { display: flex; gap: 4px; align-items: center; overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 3px 2px; }
-.actions .btn-soft { padding: 5px 9px; font-size: 11.5px; min-height: 31px; }
-.actions #btnHu { padding: 5px 12px; font-size: 12.5px; min-height: 32px; }
+/* 底部自己區域：高度固定緊湊，絕不覆蓋中間層 */
+.seat-bottom-area {
+  flex: 0 0 auto; display: flex; flex-direction: column; gap: 2px; min-width: 0;
+  background: linear-gradient(180deg, #5a341a, #3b200e);
+  border-top: 2px solid #a8754a;
+  padding: 3px 5px 4px;
+}
+.bottom-bar { display: flex; align-items: center; justify-content: space-between; gap: 5px; }
+.actions { display: flex; gap: 4px; align-items: center; overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 1px 0; }
+.actions .btn-soft { padding: 4px 8px; font-size: 10.5px; min-height: 27px; }
+.actions #btnHu { padding: 4px 11px; font-size: 11.5px; }
 
-.hand-meta { display: flex; justify-content: space-between; font-size: 9.5px; font-weight: 700; color: #ffe7c6; padding: 0 4px; line-height: 1.2; }
+.hand-meta { display: flex; justify-content: space-between; font-size: 8.5px; font-weight: 700; color: #ffe7c6; padding: 0 2px; line-height: 1.1; }
 
 .hand-row-wrap {
-  display: flex; align-items: flex-end; gap: 5px;
-  background: linear-gradient(180deg, #fffdf8, #e8d2b6); border: 2px solid #c2996d; border-radius: 15px;
-  padding: 5px 6px 7px; overflow-x: auto; -webkit-overflow-scrolling: touch;
-  box-shadow: 0 6px 0 #4d2c15, 0 11px 18px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.9);
+  display: flex; align-items: flex-end; gap: 4px;
+  background: linear-gradient(180deg, #fffdf8, #e8d2b6); border: 1.5px solid #c2996d; border-radius: 11px;
+  padding: 3px 4px 5px; overflow-x: auto; -webkit-overflow-scrolling: touch;
+  box-shadow: 0 3px 0 #261408, inset 0 1px 0 rgba(255,255,255,0.9);
 }
 .front-group { flex: 0 0 auto; display: flex; align-items: center; gap: 2px; padding-right: 4px; border-right: 1.5px solid #d2b99c; }
-.front-chip { background: #f3e6d6; border: 1px solid #8c5e3c; color: #56351e; border-radius: 5px; padding: 1px 4px; font-size: 9px; font-weight: 900; white-space: nowrap; box-shadow: 0 2px 0 #c4a787; }
+.front-chip { background: #f3e6d6; border: 1px solid #8c5e3c; color: #56351e; border-radius: 4px; padding: 1px 3px; font-size: 8.5px; font-weight: 900; white-space: nowrap; }
 .front-chip.flower { background: #e8f5ee; border-color: #2b6e4c; color: #1f5339; }
 
 .hand {
-  flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: nowrap; gap: 3px;
+  flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: nowrap; gap: 2px;
   align-items: flex-end; justify-content: flex-start; overflow-x: auto; -webkit-overflow-scrolling: touch;
 }
-.hand-staged-right { margin-left: 10px !important; transform: translateY(-5px); outline: 2px solid #ea580c; }
+.hand-staged-right { margin-left: 8px !important; transform: translateY(-3px); outline: 2px solid #ea580c; }
 
 /* 3D 厚牌面 */
 .mj-tile {
-  position: relative; flex: 0 0 auto; width: 50px; height: 68px; border-radius: 7px;
+  position: relative; flex: 0 0 auto; width: 34px; height: 46px; border-radius: 5px;
   background: linear-gradient(180deg, var(--tile-back-1), var(--tile-back-2));
   border: 1px solid var(--tile-back-edge);
-  box-shadow:
-    0 6px 0 var(--tile-back-edge),
-    0 8px 12px rgba(24,12,4,0.38),
-    inset 0 1px 0 rgba(255,255,255,0.45);
+  box-shadow: 0 4px 0 var(--tile-back-edge), 0 5px 8px rgba(24,12,4,0.34);
   cursor: grab; user-select: none; touch-action: none; transition: transform 0.12s ease;
 }
 .mj-tile::before {
-  content: ""; position: absolute; inset: 0 0 6px 0; border-radius: 6px;
-  background: linear-gradient(180deg, #ffffff 0%, #fbf5ea 68%, #e2d1ba 100%);
+  content: ""; position: absolute; inset: 0 0 4px 0; border-radius: 4px;
+  background: linear-gradient(180deg, #ffffff 0%, #fbf5ea 70%, #e2d1ba 100%);
   border: 1px solid #cfb699;
-  box-shadow: inset 0 2px 0 rgba(255,255,255,0.95), inset 0 -2px 3px rgba(130,95,62,0.22);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.95);
   z-index: 0;
 }
-.mj-tile > svg { position: relative; z-index: 1; width: 100%; height: calc(100% - 6px); padding: 1.5px; display: block; pointer-events: none; }
-.mj-tile.selected { transform: translateY(-6px); }
+.mj-tile > svg { position: relative; z-index: 1; width: 100%; height: calc(100% - 4px); padding: 1px; display: block; pointer-events: none; }
+.mj-tile.selected { transform: translateY(-4px); }
 .mj-tile.selected::before { border-color: var(--turn-border); background: linear-gradient(180deg, #f0f9ff, #bae6fd); }
-.mj-tile.locked { opacity: 0.72; }
-.mj-tile.drag-over { outline: 2.5px solid var(--turn-border); transform: translateY(-4px) scale(1.04); }
-.mj-tile.discard-tile { width: 28px; height: 37px; border-radius: 4.5px; box-shadow: 0 3.5px 0 var(--tile-back-edge), 0 4px 6px rgba(0,0,0,0.24); cursor: default; touch-action: auto; }
-.mj-tile.discard-tile::before { inset: 0 0 3.5px 0; border-radius: 3.5px; }
-.mj-tile.discard-tile > svg { height: calc(100% - 3.5px); padding: 0.5px; }
+.mj-tile.locked { opacity: 0.78; }
+.mj-tile.drag-over { outline: 2px solid var(--turn-border); transform: translateY(-3px); }
+.mj-tile.discard-tile { width: 22px; height: 29px; border-radius: 3.5px; box-shadow: 0 2.5px 0 var(--tile-back-edge); cursor: default; touch-action: auto; }
+.mj-tile.discard-tile::before { inset: 0 0 2.5px 0; border-radius: 3px; }
+.mj-tile.discard-tile > svg { height: calc(100% - 2.5px); padding: 0.5px; }
 
+/* 手機直向優化 */
 @media (max-width: 760px) and (orientation: portrait) {
   .seat-mid-area { display: flex; flex-direction: column; gap: 3px; }
-  .side-seat { flex: 0 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+  .side-seat { flex: 0 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+  .side-seat .p-card { flex-direction: row; text-align: left; }
   .side-wall { display: none; }
-  .p-card svg.pig { width: 40px; height: 40px; transform: scale(1.42); }
-  .discards { grid-template-columns: repeat(auto-fill, minmax(30px, 1fr)); gap: 3px; }
-  .mj-tile.discard-tile { width: 30px; height: 39px; }
-  .bottom-bar { flex-wrap: wrap; }
-  .hand-row-wrap { flex-wrap: wrap; overflow-x: visible; }
-  .front-group { flex-wrap: wrap; border-right: 0; border-bottom: 1px solid #d2b99c; width: 100%; padding-bottom: 3px; padding-right: 0; }
-  .hand { width: 100%; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; align-items: center; overflow-x: visible; }
-  .mj-tile { width: 100%; height: 64px; }
+  .hand { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; overflow-x: visible; }
+  .mj-tile { width: 100%; height: 50px; }
+  .mj-tile.discard-tile { width: 25px; height: 33px; }
   .hand-staged-right { margin-left: 0 !important; }
-}
-
-@media (orientation: landscape) {
-  #alertStrip { padding: 0 6px; font-size: 9px; }
-  .table-stage { padding: 2px 4px 6px; }
-  .m31-table { grid-template-rows: auto minmax(0, 1fr) auto; gap: 2px; padding: 4px 6px; transform: rotateX(7deg); }
-  .seat-top-area .seat-wrap { max-width: 175px; }
-  .seat-mid-area { grid-template-columns: minmax(68px, 86px) minmax(0, 1fr) minmax(68px, 86px); gap: 3px; }
-  .p-card svg.pig { width: 30px; height: 30px; transform: scale(1.36); }
-  .p-name-row { font-size: 9px; }
-  .p-score-row { font-size: 8px; }
-  .center-board { padding: 3px 5px; gap: 2px; }
-  .discards { grid-template-columns: repeat(auto-fill, minmax(26px, 1fr)); gap: 2px; }
-  .mj-tile.discard-tile { width: 26px; height: 35px; }
-  .mj-tile { width: 40px; height: 55px; }
-  .mj-tile::before { inset: 0 0 4.5px 0; }
-  .mj-tile > svg { height: calc(100% - 4.5px); }
-  .seat-bottom-area { gap: 2px; }
-  .bottom-bar { order: 2; margin-top: 1px; }
-  .hand-meta { order: 1; font-size: 9px; }
-  .hand-row-wrap { order: 0; padding: 3px 5px 5px; }
-  .actions { width: 100%; justify-content: flex-end; gap: 5px; }
-  .actions .btn-soft { padding: 5px 10px; font-size: 11.5px; min-height: 30px; }
-  .actions #btnHu { padding: 5px 14px; font-size: 12.5px; min-height: 32px; }
+  .bottom-bar { flex-wrap: wrap; }
 }
 
 .modal-bg { position: fixed; inset: 0; background: rgba(58,40,28,0.58); display: none; align-items: center; justify-content: center; padding: 12px; z-index: 99; }
@@ -389,7 +353,7 @@ input, select {
 }
 .chi-choice-btn:hover { border-color: #059669; background: #ecfdf5; }
 .chi-choice-tiles { display: flex; gap: 4px; align-items: center; }
-.chi-choice-tiles .mj-tile { width: 36px; height: 49px; cursor: pointer; }
+.chi-choice-tiles .mj-tile { width: 32px; height: 43px; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -399,7 +363,7 @@ input, select {
   <div class="card">
     <div>
       <h1>奶茶豬・雀你一個</h1>
-      <div class="subtitle">3D 梯形木框牌桌・吃牌自選組合・台灣麻將截胡順序</div>
+      <div class="subtitle">3D 立體牌桌・牌局鎖定・吃牌自選組合</div>
       <div class="field">
         <label for="inpName">暱稱（可含豬名，如：甜美豬、瞌睡豬）</label>
         <input id="inpName" type="text" maxlength="10" placeholder="例如：甜美豬" />
@@ -413,10 +377,10 @@ input, select {
               <path d="M22 30 C14 26 12 36 18 44 C22 40 26 36 28 32 Z" fill="#ffd1dc" stroke="#5b3b2c" stroke-width="2.5" stroke-linejoin="round"/>
               <path d="M78 30 C86 26 88 36 82 44 C78 40 74 36 72 32 Z" fill="#ffd1dc" stroke="#5b3b2c" stroke-width="2.5" stroke-linejoin="round"/>
               <ellipse cx="50" cy="54" rx="33" ry="30" fill="url(#pigPink)" stroke="#5b3b2c" stroke-width="2.5"/>
-              <ellipse cx="38" cy="36" rx="11" ry="5" fill="#ffffff" opacity="0.55" transform="rotate(-14 38 36)"/>
+              <ellipse cx="38" cy="36" rx="11" ry="5" fill="#ffffff" opacity="0.6" transform="rotate(-14 38 36)"/>
               <ellipse cx="28" cy="60" rx="7.5" ry="4.8" fill="#ff8fab" opacity="0.72"/><ellipse cx="72" cy="60" rx="7.5" ry="4.8" fill="#ff8fab" opacity="0.72"/>
-              <circle cx="34" cy="52" r="4" fill="#3f271b"/><circle cx="32.8" cy="50.6" r="1.3" fill="#fff"/>
-              <circle cx="66" cy="52" r="4" fill="#3f271b"/><circle cx="64.8" cy="50.6" r="1.3" fill="#fff"/>
+              <circle cx="34" cy="52" r="4" fill="#3f271b"/><circle cx="32.8" cy="50.6" r="1.4" fill="#fff"/>
+              <circle cx="66" cy="52" r="4" fill="#3f271b"/><circle cx="64.8" cy="50.6" r="1.4" fill="#fff"/>
               <ellipse cx="50" cy="59" rx="11.5" ry="8.5" fill="#ffb8c9" stroke="#5b3b2c" stroke-width="2.1"/>
               <circle cx="46.5" cy="58.5" r="1.9" fill="#5b3b2c"/><circle cx="53.5" cy="58.5" r="1.9" fill="#5b3b2c"/>
               <path d="M47 64 L53 64 L53 81 L47 81 Z" fill="#fff2f5" stroke="#5b3b2c" stroke-width="2.1"/>
@@ -529,7 +493,7 @@ input, select {
         <button id="btnJoinRoom" class="btn-soft">加入</button>
       </div>
     </div>
-    <div style="text-align:center;"><span class="status-pill">雀你一個・3D 立體桌 v3d5</span></div>
+    <div style="text-align:center;"><span class="status-pill">雀你一個・3D 防重疊版 v3d6</span></div>
   </div>
 </div>
 
@@ -538,8 +502,6 @@ input, select {
     <div class="topbar">
       <div><strong id="roomLabel">------</strong> <span id="rateBadge" class="rate-tag">50/20</span> <span id="syncBadge" class="sync-tag offline">本機</span></div>
       <div class="topbar-actions">
-        <button id="btnZoomOut" class="btn-soft" title="縮小">－</button>
-        <button id="btnZoomIn" class="btn-soft" title="放大">＋</button>
         <button id="btnChat" class="btn-soft">💬聊天</button>
         <button id="btnSound" class="btn-soft">🔊童趣</button>
         <button id="btnAddAI" class="btn-soft">補滿AI</button>
@@ -566,9 +528,9 @@ input, select {
         <div class="seat-mid-area">
           <div class="side-seat">
             <div class="side-wall" aria-hidden="true">
-              <span class="wall-tile"></span><span class="wall-tile"></span><span class="wall-tile"></span><span class="wall-tile"></span><span class="wall-tile"></span><span class="wall-tile"></span><span class="wall-tile"></span>
+              <span class="wall-tile"></span><span class="wall-tile"></span><span class="wall-tile"></span><span class="wall-tile"></span><span class="wall-tile"></span>
             </div>
-            <div id="seatLeft"></div>
+            <div id="seatLeft" style="width:100%;"></div>
           </div>
           <div class="center-board">
             <div class="compass-box">
@@ -589,34 +551,35 @@ input, select {
           </div>
           <div class="side-seat">
             <div class="side-wall" aria-hidden="true">
-              <span class="wall-tile"></span><span class="wall-tile"></span><span class="wall-tile"></span><span class="wall-tile"></span><span class="wall-tile"></span><span class="wall-tile"></span><span class="wall-tile"></span>
+              <span class="wall-tile"></span><span class="wall-tile"></span><span class="wall-tile"></span><span class="wall-tile"></span><span class="wall-tile"></span>
             </div>
-            <div id="seatRight"></div>
+            <div id="seatRight" style="width:100%;"></div>
           </div>
         </div>
-        <div class="seat-bottom-area">
-          <div class="bottom-bar">
-            <div id="seatSelf"></div>
-            <div class="actions">
-              <button id="btnSort" class="btn-soft">理牌</button>
-              <button id="btnDraw" class="btn-soft">摸牌</button>
-              <button id="btnDiscard" class="btn-soft">出牌</button>
-              <button id="btnCancelMeld" class="btn-soft" disabled>過水</button>
-              <button id="btnChi" class="btn-soft">吃</button>
-              <button id="btnPong" class="btn-soft">碰</button>
-              <button id="btnKong" class="btn-soft">槓</button>
-              <button id="btnTing" class="btn-soft" disabled>聽牌</button>
-              <button id="btnHu" class="btn-soft" disabled>胡</button>
-            </div>
+      </div>
+
+      <div class="seat-bottom-area">
+        <div class="bottom-bar">
+          <div id="seatSelf"></div>
+          <div class="actions">
+            <button id="btnSort" class="btn-soft">理牌</button>
+            <button id="btnDraw" class="btn-soft">摸牌</button>
+            <button id="btnDiscard" class="btn-soft">出牌</button>
+            <button id="btnCancelMeld" class="btn-soft" disabled>過水</button>
+            <button id="btnChi" class="btn-soft">吃</button>
+            <button id="btnPong" class="btn-soft">碰</button>
+            <button id="btnKong" class="btn-soft">槓</button>
+            <button id="btnTing" class="btn-soft" disabled>聽牌</button>
+            <button id="btnHu" class="btn-soft" disabled>胡</button>
           </div>
-          <div class="hand-meta">
-            <span id="tingHint">點人物看細項・拖曳移牌・點2下出牌</span>
-            <span id="myFlowerInfo">花:0 (0台)</span>
-          </div>
-          <div class="hand-row-wrap">
-            <div id="frontGroup" class="front-group" style="display:none;"></div>
-            <div id="hand" class="hand"></div>
-          </div>
+        </div>
+        <div class="hand-meta">
+          <span id="tingHint">點人物看細項・拖曳移牌・點2下出牌</span>
+          <span id="myFlowerInfo">花:0 (0台)</span>
+        </div>
+        <div class="hand-row-wrap">
+          <div id="frontGroup" class="front-group" style="display:none;"></div>
+          <div id="hand" class="hand"></div>
         </div>
       </div>
     </div>
@@ -633,7 +596,6 @@ input, select {
   </div>
 </div>
 
-<!-- 彈窗群 -->
 <div id="playerDetailModal" class="modal-bg"><div class="modal"><h2 id="detailTitle">玩家細項</h2><div id="detailBody" class="box"></div><button id="btnCloseDetail" class="btn-primary">關閉</button></div></div>
 <div id="chatModal" class="modal-bg"><div class="modal"><h2>牌桌聊天 & 互動貼圖</h2><div id="chatLog" class="chat-log"></div><div class="sticker-grid" id="stickerGrid"><button type="button" class="sticker-btn" data-s="🐷 催一下">🐷 催一下</button><button type="button" class="sticker-btn" data-s="🍵 喝奶茶">🍵 喝奶茶</button><button type="button" class="sticker-btn" data-s="😅 放槍啦">😅 放槍啦</button><button type="button" class="sticker-btn" data-s="🔥 聽牌囉">🔥 聽牌囉</button><button type="button" class="sticker-btn" data-s="👏 胡得好">👏 胡得好</button><button type="button" class="sticker-btn" data-s="🙈 碰不到">🙈 碰不到</button><button type="button" class="sticker-btn" data-s="🎲 抓位神手">🎲 抓位神手</button><button type="button" class="sticker-btn" data-s="💤 想睡覺">💤 想睡覺</button></div><div style="display:flex; gap:6px; margin-bottom:8px;"><input id="inpChat" type="text" maxlength="60" placeholder="輸入想說的話..." /><button id="btnSendChat" class="btn-primary" style="width:auto; padding:0 14px;">送出</button></div><button id="btnCloseChat" class="btn-soft" style="width:100%;">關閉</button></div></div>
 <div id="seatDiceModal" class="modal-bg"><div class="modal" style="text-align:center;"><h2 id="seatModalTitle">開局抓位・擲骰抓牌</h2><div id="diceDisplay" class="dice-row">🎲 🎲</div><div id="seatResultBox" class="box" style="text-align:left;">準備抓位...</div><div style="display:flex; gap:8px;"><button id="btnReRollSeat" class="btn-soft" style="flex:0 0 auto;">重抓位</button><button id="btnStartDealAfterSeat" class="btn-primary">開始抓牌＋補花！</button></div></div></div>
@@ -651,21 +613,10 @@ input, select {
     errBanner.textContent = "錯誤：" + (e.message || "未知錯誤");
   });
 
-  let uiScale = 1;
-  function updateViewportScale() {
-    const isLandscape = window.innerWidth > window.innerHeight;
-    const minDim = Math.min(window.innerWidth, window.innerHeight);
-    const ratio = isLandscape
-      ? Math.min(1.06, Math.max(0.84, window.innerHeight / 380))
-      : Math.min(1.04, Math.max(0.9, minDim / 390));
-    document.documentElement.style.setProperty("--auto-scale", ratio.toFixed(3));
-    document.documentElement.style.setProperty("--ui-scale", uiScale.toFixed(2));
+  function isRoundInProgress(data) {
+    if (!data || !data.players) return false;
+    return Object.values(data.players).some(p => (p?.hand || []).length > 0) && !data.drawGameShown;
   }
-  window.addEventListener("resize", updateViewportScale);
-  window.addEventListener("orientationchange", () => setTimeout(updateViewportScale, 120));
-  updateViewportScale();
-  document.getElementById("btnZoomOut").onclick = () => { uiScale = Math.max(0.8, uiScale - 0.05); updateViewportScale(); };
-  document.getElementById("btnZoomIn").onclick = () => { uiScale = Math.min(1.2, uiScale + 0.05); updateViewportScale(); };
 
   let soundEnabled = true, audioCtx = null;
   const VOICE_PROFILES = [
@@ -934,7 +885,7 @@ input, select {
       if (r === "1") return `<svg viewBox="0 0 100 120"><ellipse cx="52" cy="64" rx="22" ry="25" fill="#2b6e4c"/><ellipse cx="48" cy="68" rx="13" ry="17" fill="#c62828"/><circle cx="52" cy="34" r="13" fill="#2b6e4c"/><path d="M38 30 L22 35 L38 40 Z" fill="#e09f3e"/></svg>`;
       const n = Number(r) || 2;
       const b = (x,y,h,col)=>`<rect x="${x-7}" y="${y-h/2}" width="14" height="${h}" rx="5" fill="${col}" stroke="#2b1e16" stroke-width="1"/><line x1="${x-6}" y1="${y}" x2="${x+6}" y2="${y}" stroke="#fffdf9" stroke-width="2.2"/>`;
-      const map = { 2:`${b(50,36,36,"#2f4f6f")}${b(50,84,36,"#2b6e4c")}`, 3:`${b(50,32,32,"#2b6e4c")}${b(30,84,34,"#2b6e4c")}${b(70,84,34,"#2b6e4c")}`, 4:`${b(30,36,34,"#2f4f6f")}${b(70,36,34,"#2b6e4c")}${b(30,84,34,"#2b6e4c")}${b(70,84,34,"#2f4f6f")}`, 5:`${b(26,34,30,"#2b6e4c")}${b(74,34,30,"#2f4f6f")}${b(50,60,30,"#c62828")}${b(26,88,30,"#2b6e4c")}${b(74,88,30,"#2f4f6f")}`, 6:`${b(26,36,34,"#2b6e4c")}${b(50,36,34,"#2b6e4c")}${b(74,36,34,"#2b6e4c")}${b(26,84,34,"#2b6e4c")}${b(50,84,34,"#2b6e4c")}${b(74,84,34,"#2b6e4c")}`, 7:`${b(50,24,26,"#c62828")}${b(26,60,26,"#2b6e4c")}${b(50,60,26,"#2b6e4c")}${b(74,60,26,"#2b6e4c")}${b(26,95,26,"#2b6e4c")}${b(50,95,26,"#2f4f6f")}${b(74,95,26,"#2b6e4c")}`, 8:`${b(26,34,26,"#2b6e4c")}${b(50,34,26,"#2b6e4c")}${b(74,34,26,"#2b6e4c")}${b(26,86,26,"#2b6e4c")}${b(50,86,26,"#2b6e4c")}${b(74,86,26,"#2b6e4c")}`, 9:`${b(25,24,26,"#c62828")}${b(50,24,26,"#2f4f6f")}${b(75,24,26,"#2b6e4c")}${b(25,60,26,"#c62828")}${b(50,60,26,"#2b6e4c")}${b(75,60,26,"#2b6e4c")}${b(25,96,26,"#c62828")}${b(50,96,26,"#2f4f6f")}${b(75,96,26,"#2b6e4c")}` };
+      const map = { 2:`${b(50,36,36,"#2f4f6f")}${b(50,84,36,"#2b6e4c")}`, 3:`${b(50,32,32,"#2b6e4c")}${b(30,84,34,"#2b6e4c")}${b(70,84,34,"#2b6e4c")}`, 4:`${b(30,36,34,"#2f4f6f")}${b(70,36,34,"#2b6e4c")}${b(30,84,34,"#2b6e4c")}${b(70,84,34,"#2f4f6f")}`, 5:`${b(26,34,30,"#2b6e4c")}${b(74,34,30,"#2f4f6f")}${b(50,60,30,"#c62828")}${b(26,88,30,"#2b6e4c")}${b(74,88,30,"#2f4f6f")}`, 6:`${b(26,36,34,"#2b6e4c")}${b(50,36,34,"#2b6e4c")}${b(74,36,34,"#2b6e4c")}${b(26,84,34,"#2b6e4c")}${b(50,84,34,"#2b6e4c")}${b(74,84,34,"#2b6e4c")}`, 7:`${b(50,24,26,"#c62828")}${b(26,60,26,"#2b6e4c")}${b(50,60,26,"#2b6e4c")}${b(74,60,26,"#2b6e4c")}${b(26,95,26,"#2b6e4c")}${b(50,95,26,"#2f4f6f")}${b(74,95,26,"#2b6e4c")}`, 8:`${b(26,34,26,"#2b6e4c")}${b(50,34,26,"#2b6e4c")}${b(74,34,26,"#2b6e4c")}${b(26,86,26,"#2b6e4c")}${b(50,86,26,"#2f4f6f")}${b(74,86,26,"#2b6e4c")}`, 9:`${b(25,24,26,"#c62828")}${b(50,24,26,"#2f4f6f")}${b(75,24,26,"#2b6e4c")}${b(25,60,26,"#c62828")}${b(50,60,26,"#2b6e4c")}${b(75,60,26,"#2b6e4c")}${b(25,96,26,"#c62828")}${b(50,96,26,"#2f4f6f")}${b(75,96,26,"#2b6e4c")}` };
       return `<svg viewBox="0 0 100 120">${map[n] || map[2]}</svg>`;
     }
     if (tile === "白") return `<svg viewBox="0 0 100 120"><rect x="16" y="16" width="68" height="88" rx="6" fill="none" stroke="#2f4f6f" stroke-width="6"/></svg>`;
@@ -1294,6 +1245,11 @@ input, select {
 
   function renderRoom(data) {
     if (!data) return;
+    const inProgress = isRoundInProgress(data);
+    const dealBtn = document.getElementById("btnDeal");
+    dealBtn.disabled = inProgress;
+    dealBtn.textContent = inProgress ? "牌局進行中" : "抓位開局";
+
     document.getElementById("roomLabel").textContent = currentRoom;
     document.getElementById("remainLabel").textContent = "剩:" + (data.deck || []).length;
     document.getElementById("windLabel").textContent = data.wind || "東風東局";
@@ -1401,7 +1357,12 @@ input, select {
   }
 
   function rollSeatGrab() {
-    if (!roomState) return; stopAITimers();
+    if (!roomState) return;
+    if (isRoundInProgress(roomState)) {
+      alert("牌局尚未結束，不能重新開局！請先完成胡牌或流局結算。");
+      return;
+    }
+    stopAITimers();
     const ids = Object.keys(roomState.players || {}); if (ids.length < 2) { alert("請先按「補滿AI」再抓位開局！"); return; }
     SFX.dice();
     const baseOrder = (roomState.seatOrder && roomState.seatOrder.length === ids.length) ? roomState.seatOrder.slice() : ids.slice();
@@ -1417,12 +1378,13 @@ input, select {
     speakByName(`擲出${d1+d2}點，${roomState.players[pendingDealer].name}坐莊囉！`, roomState.players[pendingDealer].name);
   }
   document.getElementById("btnReRollSeat").onclick = () => {
-    if (!roomState) return;
+    if (!roomState || isRoundInProgress(roomState)) return;
     const shuffled = Object.keys(roomState.players || {}).slice();
     for (let i = shuffled.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]; }
     roomState.seatOrder = shuffled; roomState.dealer = shuffled[0]; roomState.roundStartDealer = shuffled[0]; roomState.streak = 0; rollSeatGrab();
   };
   document.getElementById("btnStartDealAfterSeat").onclick = () => {
+    if (isRoundInProgress(roomState)) return;
     document.getElementById("seatDiceModal").style.display = "none";
     if (!roomState || !pendingSeatOrder) return;
     stopAITimers(); selectedTileIdx = null; stagedRightIdx = null; isDiscarding = false; dismissedDiscardKey = "";
@@ -1467,7 +1429,6 @@ input, select {
   }
   function enter(code) {
     currentRoom = code; document.getElementById("lobby").style.display = "none"; document.getElementById("game").style.display = "flex";
-    updateViewportScale();
     const s = loadLocalRoom(code); if (s) { roomState = s; renderRoom(s); }
     startRoomSync(code);
   }
