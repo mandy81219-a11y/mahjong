@@ -6,13 +6,13 @@
 <title>奶茶豬・雀你一個</title>
 <style>
 :root {
-  --bg: #26160c;
+  --bg: #23140b;
   --bg-card: #fffaf3;
   --table: #edd5b7;
-  --table-dark: #c79a6b;
-  --table-edge: #9a633b;
-  --wood-dark: #4a2713;
-  --wood-light: #c89364;
+  --table-dark: #c59666;
+  --table-edge: #9b643b;
+  --wood-dark: #472512;
+  --wood-light: #cfa072;
   --text: #3a281c;
   --muted: #7a604d;
   --accent: #8c5e3c;
@@ -22,7 +22,6 @@
   --tile-back-1: #67b38e;
   --tile-back-2: #3b785b;
   --tile-back-edge: #1d4231;
-  --stage-scale: 1;
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body {
@@ -42,7 +41,7 @@ html, body {
   background: radial-gradient(circle at 50% 20%, #8e6648, #2f1d11);
 }
 .card {
-  background: var(--bg-card); border-radius: 22px; padding: 16px; width: 100%; max-width: 920px; min-height: min(100%, 640px);
+  background: var(--bg-card); border-radius: 22px; padding: 16px; width: 100%; max-width: 920px; min-height: min(100%, 620px);
   display: flex; flex-direction: column; justify-content: space-between;
   border: 2px solid #dfc8ae; box-shadow: 0 14px 32px rgba(36,21,11,0.34);
 }
@@ -58,12 +57,12 @@ input, select {
 @media (min-width: 780px) { .avatar-grid { grid-template-columns: repeat(8, 1fr); } }
 .avatar-btn {
   border: 2px solid #e3d1be; background: linear-gradient(180deg, #ffffff, #f8efe4);
-  border-radius: 16px; padding: 6px 4px;
+  border-radius: 18px; padding: 6px 4px;
   display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; gap: 3px;
-  box-shadow: 0 4px 0 #cfb69b, 0 7px 12px rgba(74,46,26,0.18);
+  box-shadow: 0 4px 0 #cfb69b, 0 8px 14px rgba(74,46,26,0.2);
 }
-.avatar-btn.active { border-color: var(--accent); background: #f4e5d4; box-shadow: 0 4px 0 #8c5e3c, 0 8px 14px rgba(103,65,38,0.28); }
-.avatar-btn svg { width: 56px; height: 56px; display: block; filter: drop-shadow(0 4px 3px rgba(74,46,26,0.26)); }
+.avatar-btn.active { border-color: var(--accent); background: #f4e5d4; box-shadow: 0 4px 0 #8c5e3c, 0 9px 16px rgba(103,65,38,0.3); }
+.avatar-btn svg { width: 58px; height: 58px; display: block; filter: drop-shadow(0 5px 4px rgba(74,46,26,0.28)); }
 .avatar-label { font-size: 10.5px; font-weight: 800; color: var(--accent-strong); }
 .btn-primary {
   width: 100%; padding: 9px 12px; border: 0; border-radius: 12px;
@@ -97,12 +96,14 @@ input, select {
   display: none; position: fixed; inset: 0; width: 100vw; height: 100dvh;
   flex-direction: column; align-items: stretch; justify-content: flex-start;
   padding: env(safe-area-inset-top, 4px) env(safe-area-inset-right, 6px) env(safe-area-inset-bottom, 4px) env(safe-area-inset-left, 6px);
-  background: radial-gradient(ellipse at 50% 35%, #694429 0%, #2b180c 72%, #130904 100%);
+  background:
+    radial-gradient(circle at 50% 18%, rgba(168, 118, 72, 0.36), transparent 58%),
+    radial-gradient(ellipse at 50% 45%, #5b3921 0%, #26140a 72%, #110804 100%);
   overflow: hidden;
 }
 .game-inner {
   display: flex; flex-direction: column; width: 100%; height: 100%; min-height: 0; gap: 4px;
-  max-width: 1440px; margin: 0 auto;
+  max-width: 1480px; margin: 0 auto;
 }
 
 .topbar {
@@ -126,40 +127,50 @@ input, select {
 
 .table-stage {
   position: relative; flex: 1 1 0%; min-height: 0; width: 100%;
-  display: flex; flex-direction: column; overflow: hidden; perspective: 1040px;
+  display: flex; flex-direction: column; overflow: hidden;
 }
 .m31-table {
   position: relative; flex: 1 1 0%; min-height: 0; width: 100%;
   display: flex; flex-direction: column; justify-content: space-between; gap: 5px;
-  transform: rotateX(4.5deg) scale(calc(0.99 * var(--stage-scale)));
-  transform-origin: center top;
   background:
-    linear-gradient(180deg, rgba(255,252,245,0.7) 0%, rgba(235,206,171,0.16) 52%, rgba(96,54,25,0.42) 100%),
-    repeating-linear-gradient(90deg, rgba(255,244,226,0.15) 0 12px, rgba(72,40,18,0.1) 12px 24px),
-    radial-gradient(circle at 50% 42%, #fff9f0 0%, var(--table) 60%, var(--table-dark) 100%);
-  border-top: 9px solid var(--wood-light); border-left: 13px solid var(--table-edge);
-  border-right: 13px solid var(--table-edge); border-bottom: 11px solid var(--wood-dark);
-  border-radius: 22px 22px 14px 14px; padding: 6px 8px; overflow: hidden;
-  box-shadow: inset 0 4px 10px rgba(255,255,255,0.75), inset 0 -10px 18px rgba(68,36,14,0.38), 0 8px 0 #2e180a, 0 16px 26px rgba(0,0,0,0.62);
+    linear-gradient(180deg, rgba(255,253,248,0.72) 0%, rgba(235,206,171,0.12) 48%, rgba(86,47,20,0.48) 100%),
+    radial-gradient(circle at 50% 42%, #fff9f0 0%, var(--table) 62%, var(--table-dark) 100%);
+  border-top: 10px solid var(--wood-light);
+  border-left: 16px solid var(--table-edge);
+  border-right: 16px solid var(--table-edge);
+  border-bottom: 14px solid var(--wood-dark);
+  border-radius: 26px 26px 18px 18px;
+  padding: 6px 10px;
+  overflow: hidden;
+  box-shadow:
+    inset 0 6px 14px rgba(255,255,255,0.75),
+    inset 0 -14px 22px rgba(56,28,10,0.42),
+    0 10px 0 #2b1609,
+    0 20px 32px rgba(0,0,0,0.68);
+}
+.m31-table::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  border-radius: 18px 18px 10px 10px;
+  box-shadow: inset 0 0 0 2px rgba(255, 245, 228, 0.45);
 }
 
 .wall-bar { display: flex; gap: 2px; justify-content: center; align-items: center; pointer-events: none; flex: 0 0 auto; }
 .wall-tile {
-  width: 15px; height: 10px; border-radius: 2px;
-  background: linear-gradient(180deg, #74bd99 0%, #448868 65%, #2b5a44 100%);
-  border: 1px solid #1d3c2e; box-shadow: 0 2px 0 #142b20, inset 0 1px 0 rgba(255,255,255,0.45);
+  width: 16px; height: 10px; border-radius: 2.5px;
+  background: linear-gradient(180deg, #77c29d 0%, #448868 65%, #2a5842 100%);
+  border: 1px solid #1d3c2e; box-shadow: 0 2px 0 #142b20, inset 0 1px 0 rgba(255,255,255,0.5);
 }
 .side-wall { display: flex; flex-direction: column; gap: 2px; align-items: center; justify-content: center; pointer-events: none; }
-.side-wall .wall-tile { width: 10px; height: 11px; }
+.side-wall .wall-tile { width: 10px; height: 12px; }
 
 .seat-wrap { display: flex; flex-direction: column; min-width: 0; }
 .p-card {
-  background: linear-gradient(180deg, #fffdf9, #f2dec5); border: 2px solid #c99f72; border-radius: 13px;
+  background: linear-gradient(180deg, #fffdf9, #f0d8bc); border: 2px solid #c69a6b; border-radius: 14px;
   padding: 2px 8px 2px 4px; display: flex; align-items: center; gap: 6px; font-size: 10px; min-width: 0;
-  box-shadow: 0 3px 0 #936741, 0 5px 9px rgba(36,19,8,0.32); cursor: pointer;
+  box-shadow: 0 3.5px 0 #8d613c, 0 6px 10px rgba(36,19,8,0.34); cursor: pointer;
 }
-.p-card.turn { border: 2px solid var(--turn-border); background: var(--turn-bg); box-shadow: 0 0 0 1px #0369a1, 0 3px 0 #0284c7, 0 0 10px rgba(14,165,233,0.68); }
-.p-card svg.pig { width: 36px; height: 36px; flex: 0 0 auto; filter: drop-shadow(0 3px 2px rgba(68,39,18,0.36)); }
+.p-card.turn { border: 2px solid var(--turn-border); background: var(--turn-bg); box-shadow: 0 0 0 1px #0369a1, 0 3.5px 0 #0284c7, 0 0 12px rgba(14,165,233,0.68); }
+.p-card svg.pig { width: 38px; height: 38px; flex: 0 0 auto; filter: drop-shadow(0 3.5px 2.5px rgba(68,39,18,0.38)); }
 .p-info { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
 .p-name-row { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 10px; }
 .p-score-row { font-size: 9px; color: var(--muted); font-weight: 700; white-space: nowrap; }
@@ -170,8 +181,8 @@ input, select {
 .seat-top-area { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 2px; }
 .seat-mid-area {
   flex: 1 1 0%; min-height: 0; width: 100%;
-  display: grid; grid-template-columns: minmax(110px, 148px) minmax(0, 1fr) minmax(110px, 148px);
-  gap: 6px; align-items: stretch; overflow: hidden;
+  display: grid; grid-template-columns: minmax(118px, 156px) minmax(0, 1fr) minmax(118px, 156px);
+  gap: 8px; align-items: stretch; overflow: hidden;
 }
 .side-seat { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-width: 0; min-height: 0; overflow: hidden; }
 .side-seat .p-card { width: 100%; flex-direction: row; text-align: left; padding: 3px 6px; gap: 5px; }
@@ -179,10 +190,10 @@ input, select {
 
 .center-board {
   position: relative; min-height: 0; height: 100%;
-  background: radial-gradient(circle at 50% 45%, rgba(255,254,250,0.98), rgba(236,213,183,0.95));
-  border: 2px solid #c59969; border-radius: 14px; padding: 5px 8px;
+  background: radial-gradient(circle at 50% 45%, rgba(255,254,250,0.98), rgba(235,211,179,0.95));
+  border: 2.5px solid #c29463; border-radius: 16px; padding: 5px 8px;
   display: flex; flex-direction: column; gap: 4px; overflow: hidden;
-  box-shadow: inset 0 6px 14px rgba(74,42,18,0.24);
+  box-shadow: inset 0 8px 18px rgba(68,38,15,0.28), inset 0 -4px 10px rgba(255,255,255,0.7);
 }
 .compass-box {
   flex: 0 0 auto; width: 100%;
@@ -192,10 +203,10 @@ input, select {
 }
 .turn-pill { background: var(--turn-border); color: #fff; padding: 0 6px; border-radius: 999px; border: 1px solid #fff; }
 .yaku-badge {
-  position: absolute; left: 50%; bottom: 5px; transform: translateX(-50%);
-  background: linear-gradient(180deg, #fff6d6, #f0be62); border: 1.5px solid #b5691d; color: #6b2905;
-  font-size: 10.5px; font-weight: 900; padding: 1px 14px; border-radius: 999px;
-  box-shadow: 0 2px 0 #935314; pointer-events: none; z-index: 5; white-space: nowrap;
+  position: absolute; left: 50%; bottom: 6px; transform: translateX(-50%);
+  background: linear-gradient(180deg, #fff7d9, #efb958); border: 1.5px solid #b5691d; color: #6b2905;
+  font-size: 10.5px; font-weight: 900; padding: 1px 16px; border-radius: 999px;
+  box-shadow: 0 3px 0 #935314, 0 4px 8px rgba(0,0,0,0.25); pointer-events: none; z-index: 5; white-space: nowrap;
 }
 .chat-bubble {
   display: none; position: absolute; right: 8px; top: 28px; z-index: 30;
@@ -217,14 +228,14 @@ input, select {
 .discards {
   flex: 1 1 0%; min-height: 0; width: 100%;
   display: grid; grid-template-columns: repeat(auto-fill, minmax(26px, 1fr));
-  gap: 3px; justify-items: center; align-content: start; overflow-y: auto; padding: 2px 2px 22px;
+  gap: 3px; justify-items: center; align-content: start; overflow-y: auto; padding: 2px 2px 24px;
 }
 .discards-empty { grid-column: 1 / -1; color: var(--muted); font-size: 10px; text-align: center; padding: 8px 0; }
 
 .seat-bottom-area {
   flex: 0 0 auto; display: flex; flex-direction: column; gap: 3px; min-width: 0;
-  background: linear-gradient(180deg, #63391d, #3b200e); border-top: 2px solid #b88255;
-  border-radius: 14px; padding: 5px 8px 6px;
+  background: linear-gradient(180deg, #683c1e, #3b200e); border-top: 2px solid #c28b5c;
+  border-radius: 16px; padding: 5px 8px 7px; box-shadow: 0 6px 0 #231107;
 }
 .bottom-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .actions { display: flex; gap: 4px; align-items: center; overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 1px 0; }
@@ -236,7 +247,7 @@ input, select {
   display: flex; align-items: flex-end; gap: 5px;
   background: linear-gradient(180deg, #fffdf8, #e8d2b6); border: 1.5px solid #c2996d; border-radius: 12px;
   padding: 4px 6px 6px; overflow-x: auto; -webkit-overflow-scrolling: touch;
-  box-shadow: 0 3px 0 #261408, inset 0 1px 0 rgba(255,255,255,0.9);
+  box-shadow: 0 4px 0 #261408, inset 0 1px 0 rgba(255,255,255,0.92);
 }
 .front-group { flex: 0 0 auto; display: flex; align-items: center; gap: 3px; padding-right: 5px; border-right: 1.5px solid #d2b99c; }
 .front-chip { background: #f3e6d6; border: 1px solid #8c5e3c; color: #56351e; border-radius: 4px; padding: 1px 4px; font-size: 9px; font-weight: 900; white-space: nowrap; }
@@ -245,24 +256,24 @@ input, select {
 .hand-staged-right { margin-left: 8px !important; transform: translateY(-3px); outline: 2px solid #ea580c; }
 
 .mj-tile {
-  position: relative; flex: 0 0 auto; width: clamp(34px, 3.6vw, 48px); height: clamp(46px, 6.2vh, 62px); border-radius: 6px;
+  position: relative; flex: 0 0 auto; width: clamp(34px, 3.6vw, 48px); height: clamp(46px, 6.2vh, 62px); border-radius: 7px;
   background: linear-gradient(180deg, var(--tile-back-1), var(--tile-back-2));
-  border: 1px solid var(--tile-back-edge); box-shadow: 0 5px 0 var(--tile-back-edge), 0 6px 9px rgba(24,12,4,0.36);
+  border: 1px solid var(--tile-back-edge); box-shadow: 0 6px 0 var(--tile-back-edge), 0 8px 12px rgba(24,12,4,0.42);
   cursor: grab; user-select: none; touch-action: none; transition: transform 0.12s ease;
 }
 .mj-tile::before {
-  content: ""; position: absolute; inset: 0 0 5px 0; border-radius: 5px;
+  content: ""; position: absolute; inset: 0 0 6px 0; border-radius: 6px;
   background: linear-gradient(180deg, #ffffff 0%, #fbf5ea 72%, #e2d1ba 100%);
   border: 1px solid #cfb699; box-shadow: inset 0 1px 0 rgba(255,255,255,0.95); z-index: 0;
 }
-.mj-tile > svg { position: relative; z-index: 1; width: 100%; height: calc(100% - 5px); padding: 1px; display: block; pointer-events: none; }
+.mj-tile > svg { position: relative; z-index: 1; width: 100%; height: calc(100% - 6px); padding: 1px; display: block; pointer-events: none; }
 .mj-tile.selected { transform: translateY(-5px); }
 .mj-tile.selected::before { border-color: var(--turn-border); background: linear-gradient(180deg, #f0f9ff, #bae6fd); }
 .mj-tile.locked { opacity: 0.78; }
 .mj-tile.drag-over { outline: 2px solid var(--turn-border); transform: translateY(-3px); }
-.mj-tile.discard-tile { width: clamp(22px, 2.5vw, 32px); height: clamp(29px, 4.1vh, 42px); border-radius: 4px; box-shadow: 0 2.5px 0 var(--tile-back-edge); cursor: default; touch-action: auto; }
-.mj-tile.discard-tile::before { inset: 0 0 2.5px 0; border-radius: 3px; }
-.mj-tile.discard-tile > svg { height: calc(100% - 2.5px); padding: 0.5px; }
+.mj-tile.discard-tile { width: clamp(22px, 2.5vw, 32px); height: clamp(29px, 4.1vh, 42px); border-radius: 4px; box-shadow: 0 3px 0 var(--tile-back-edge); cursor: default; touch-action: auto; }
+.mj-tile.discard-tile::before { inset: 0 0 3px 0; border-radius: 3px; }
+.mj-tile.discard-tile > svg { height: calc(100% - 3px); padding: 0.5px; }
 
 /* 手機直屏 */
 @media (max-width: 760px) and (orientation: portrait) {
@@ -280,11 +291,11 @@ input, select {
 @media (orientation: landscape) and (max-height: 540px) {
   .topbar { padding: 1px 6px; font-size: 9.5px; }
   #alertStrip { padding: 1px 7px; font-size: 9.5px; }
-  .m31-table { transform: none; padding: 3px 6px; gap: 2px; border-radius: 16px; }
+  .m31-table { padding: 3px 6px; gap: 2px; border-radius: 18px; }
   .wall-bar .wall-tile { width: 12px; height: 7px; }
-  .p-card svg.pig { width: 24px; height: 24px; }
-  .seat-mid-area { grid-template-columns: 116px minmax(0, 1fr) 116px; gap: 4px; }
-  .discards { grid-template-columns: repeat(auto-fill, minmax(22px, 1fr)); padding-bottom: 16px; }
+  .p-card svg.pig { width: 26px; height: 26px; }
+  .seat-mid-area { grid-template-columns: 124px minmax(0, 1fr) 124px; gap: 4px; }
+  .discards { grid-template-columns: repeat(auto-fill, minmax(22px, 1fr)); padding-bottom: 18px; }
   .mj-tile { width: 32px; height: 42px; }
   .mj-tile::before { inset: 0 0 3px 0; }
   .mj-tile > svg { height: calc(100% - 3px); }
@@ -320,135 +331,122 @@ input, select {
   <div class="card">
     <div>
       <h1>奶茶豬・雀你一個</h1>
-      <div class="subtitle">3D 斜角木框牌桌・全螢幕自適應・同款粗黑框立體豬豬</div>
+      <div class="subtitle">3D 奶茶木框牌桌・圓潤立體豬豬・全螢幕自適應</div>
       <div class="field">
         <label for="inpName">暱稱（可含豬名，如：甜美豬、瞌睡豬）</label>
         <input id="inpName" type="text" maxlength="10" placeholder="例如：甜美豬" />
       </div>
       <div class="field">
-        <label>奶茶豬頭像（8種立體粗黑框表情）</label>
+        <label>奶茶豬頭像（8種圓潤立體表情）</label>
         <div id="avatarGrid" class="avatar-grid">
           <button type="button" class="avatar-btn active" data-pig="0" data-name="噓～小豬">
             <svg viewBox="0 0 120 120">
               <defs>
-                <linearGradient id="p3dSkin" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#ffe7e8"/><stop offset="70%" stop-color="#fbd2d5"/><stop offset="100%" stop-color="#eab2b7"/></linearGradient>
-                <linearGradient id="p3dSnout" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#ffc3c7"/><stop offset="100%" stop-color="#ea999e"/></linearGradient>
-                <linearGradient id="p3dBow" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#c95b6c"/><stop offset="100%" stop-color="#8f3243"/></linearGradient>
-                <linearGradient id="p3dEarIn" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#f7b4ba"/><stop offset="100%" stop-color="#e38f97"/></linearGradient>
+                <radialGradient id="pigBody" cx="38%" cy="30%" r="72%"><stop offset="0%" stop-color="#fff0f1"/><stop offset="55%" stop-color="#fbd2d6"/><stop offset="100%" stop-color="#e3a6ad"/></radialGradient>
+                <radialGradient id="pigSnout" cx="40%" cy="30%" r="70%"><stop offset="0%" stop-color="#ffd5d8"/><stop offset="100%" stop-color="#e4949b"/></radialGradient>
+                <linearGradient id="pigBow" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#d8687a"/><stop offset="100%" stop-color="#963447"/></linearGradient>
               </defs>
-              <path d="M16 42 Q12 18 28 20 Q42 22 46 38 Z" fill="url(#p3dSkin)" stroke="#1a1210" stroke-width="4.2" stroke-linejoin="round"/>
-              <path d="M22 36 Q20 26 29 27 Q36 28 38 37 Z" fill="url(#p3dEarIn)" stroke="#1a1210" stroke-width="2.2" stroke-linejoin="round"/>
-              <path d="M104 42 Q108 18 92 20 Q78 22 74 38 Z" fill="url(#p3dSkin)" stroke="#1a1210" stroke-width="4.2" stroke-linejoin="round"/>
-              <path d="M98 36 Q100 26 91 27 Q84 28 82 37 Z" fill="url(#p3dEarIn)" stroke="#1a1210" stroke-width="2.2" stroke-linejoin="round"/>
-              <path d="M16 66 C14 36 34 26 60 26 C86 26 106 36 104 66 C102 92 86 104 60 104 C34 104 18 92 16 66 Z" fill="url(#p3dSkin)" stroke="#1a1210" stroke-width="4.2"/>
-              <ellipse cx="38" cy="58" rx="4.2" ry="6.2" fill="#1a1210"/><ellipse cx="82" cy="58" rx="4.2" ry="6.2" fill="#1a1210"/>
-              <ellipse cx="60" cy="76" rx="22" ry="16" fill="url(#p3dSnout)" stroke="#1a1210" stroke-width="3.6"/>
-              <ellipse cx="52.5" cy="76" rx="4" ry="7.2" fill="#1a1210"/><ellipse cx="67.5" cy="76" rx="4" ry="7.2" fill="#1a1210"/>
-              <rect x="55" y="79" width="10" height="24" rx="5" fill="#fff0f1" stroke="#1a1210" stroke-width="3.2"/>
+              <path d="M15 44 C11 16 32 16 46 37 Z" fill="url(#pigBody)" stroke="#1b120f" stroke-width="4.4" stroke-linejoin="round"/>
+              <path d="M105 44 C109 16 88 16 74 37 Z" fill="url(#pigBody)" stroke="#1b120f" stroke-width="4.4" stroke-linejoin="round"/>
+              <ellipse cx="60" cy="66" rx="44" ry="37" fill="url(#pigBody)" stroke="#1b120f" stroke-width="4.4"/>
+              <ellipse cx="32" cy="68" rx="9" ry="5.5" fill="#ff9aa6" opacity="0.55"/><ellipse cx="88" cy="68" rx="9" ry="5.5" fill="#ff9aa6" opacity="0.55"/>
+              <ellipse cx="39" cy="57" rx="4.5" ry="6.5" fill="#1b120f"/><circle cx="37.5" cy="54.5" r="1.8" fill="#fff"/>
+              <ellipse cx="81" cy="57" rx="4.5" ry="6.5" fill="#1b120f"/><circle cx="79.5" cy="54.5" r="1.8" fill="#fff"/>
+              <ellipse cx="60" cy="76" rx="22" ry="15.5" fill="url(#pigSnout)" stroke="#1b120f" stroke-width="3.6"/>
+              <ellipse cx="52.5" cy="76" rx="4" ry="6.5" fill="#1b120f"/><ellipse cx="67.5" cy="76" rx="4" ry="6.5" fill="#1b120f"/>
+              <rect x="55" y="80" width="10" height="22" rx="5" fill="#fff3f4" stroke="#1b120f" stroke-width="3"/>
             </svg>
             <span class="avatar-label">噓～豬</span>
           </button>
           <button type="button" class="avatar-btn" data-pig="1" data-name="翻滾豬">
             <svg viewBox="0 0 120 120">
-              <g transform="rotate(-16 60 62)">
-                <path d="M16 42 Q12 18 28 20 Q42 22 46 38 Z" fill="url(#p3dSkin)" stroke="#1a1210" stroke-width="4.2" stroke-linejoin="round"/>
-                <path d="M22 36 Q20 26 29 27 Q36 28 38 37 Z" fill="url(#p3dEarIn)" stroke="#1a1210" stroke-width="2.2" stroke-linejoin="round"/>
-                <path d="M104 42 Q108 18 92 20 Q78 22 74 38 Z" fill="url(#p3dSkin)" stroke="#1a1210" stroke-width="4.2" stroke-linejoin="round"/>
-                <path d="M98 36 Q100 26 91 27 Q84 28 82 37 Z" fill="url(#p3dEarIn)" stroke="#1a1210" stroke-width="2.2" stroke-linejoin="round"/>
-                <path d="M16 66 C14 36 34 26 60 26 C86 26 106 36 104 66 C102 92 86 104 60 104 C34 104 18 92 16 66 Z" fill="url(#p3dSkin)" stroke="#1a1210" stroke-width="4.2"/>
-                <ellipse cx="38" cy="58" rx="4.2" ry="6.2" fill="#1a1210"/><ellipse cx="82" cy="58" rx="4.2" ry="6.2" fill="#1a1210"/>
-                <ellipse cx="60" cy="76" rx="22" ry="16" fill="url(#p3dSnout)" stroke="#1a1210" stroke-width="3.6"/>
-                <ellipse cx="52.5" cy="76" rx="4" ry="7.2" fill="#1a1210"/><ellipse cx="67.5" cy="76" rx="4" ry="7.2" fill="#1a1210"/>
+              <g transform="rotate(-14 60 64)">
+                <path d="M15 44 C11 16 32 16 46 37 Z" fill="url(#pigBody)" stroke="#1b120f" stroke-width="4.4" stroke-linejoin="round"/>
+                <path d="M105 44 C109 16 88 16 74 37 Z" fill="url(#pigBody)" stroke="#1b120f" stroke-width="4.4" stroke-linejoin="round"/>
+                <ellipse cx="60" cy="66" rx="44" ry="37" fill="url(#pigBody)" stroke="#1b120f" stroke-width="4.4"/>
+                <ellipse cx="32" cy="68" rx="9" ry="5.5" fill="#ff9aa6" opacity="0.55"/><ellipse cx="88" cy="68" rx="9" ry="5.5" fill="#ff9aa6" opacity="0.55"/>
+                <ellipse cx="39" cy="57" rx="4.5" ry="6.5" fill="#1b120f"/><ellipse cx="81" cy="57" rx="4.5" ry="6.5" fill="#1b120f"/>
+                <ellipse cx="60" cy="76" rx="22" ry="15.5" fill="url(#pigSnout)" stroke="#1b120f" stroke-width="3.6"/>
+                <ellipse cx="52.5" cy="76" rx="4" ry="6.5" fill="#1b120f"/><ellipse cx="67.5" cy="76" rx="4" ry="6.5" fill="#1b120f"/>
               </g>
             </svg>
             <span class="avatar-label">翻滾豬</span>
           </button>
           <button type="button" class="avatar-btn" data-pig="2" data-name="睡覺豬">
             <svg viewBox="0 0 120 120">
-              <path d="M16 42 Q12 18 28 20 Q42 22 46 38 Z" fill="url(#p3dSkin)" stroke="#1a1210" stroke-width="4.2" stroke-linejoin="round"/>
-              <path d="M22 36 Q20 26 29 27 Q36 28 38 37 Z" fill="url(#p3dEarIn)" stroke="#1a1210" stroke-width="2.2" stroke-linejoin="round"/>
-              <path d="M104 42 Q108 18 92 20 Q78 22 74 38 Z" fill="url(#p3dSkin)" stroke="#1a1210" stroke-width="4.2" stroke-linejoin="round"/>
-              <path d="M98 36 Q100 26 91 27 Q84 28 82 37 Z" fill="url(#p3dEarIn)" stroke="#1a1210" stroke-width="2.2" stroke-linejoin="round"/>
-              <path d="M16 66 C14 36 34 26 60 26 C86 26 106 36 104 66 C102 92 86 104 60 104 C34 104 18 92 16 66 Z" fill="url(#p3dSkin)" stroke="#1a1210" stroke-width="4.2"/>
-              <path d="M30 58 Q38 66 46 58" fill="none" stroke="#1a1210" stroke-width="4.2" stroke-linecap="round"/>
-              <path d="M74 58 Q82 66 90 58" fill="none" stroke="#1a1210" stroke-width="4.2" stroke-linecap="round"/>
-              <ellipse cx="60" cy="76" rx="22" ry="16" fill="url(#p3dSnout)" stroke="#1a1210" stroke-width="3.6"/>
-              <ellipse cx="52.5" cy="76" rx="4" ry="7.2" fill="#1a1210"/><ellipse cx="67.5" cy="76" rx="4" ry="7.2" fill="#1a1210"/>
+              <path d="M15 44 C11 16 32 16 46 37 Z" fill="url(#pigBody)" stroke="#1b120f" stroke-width="4.4" stroke-linejoin="round"/>
+              <path d="M105 44 C109 16 88 16 74 37 Z" fill="url(#pigBody)" stroke="#1b120f" stroke-width="4.4" stroke-linejoin="round"/>
+              <ellipse cx="60" cy="66" rx="44" ry="37" fill="url(#pigBody)" stroke="#1b120f" stroke-width="4.4"/>
+              <ellipse cx="32" cy="68" rx="9" ry="5.5" fill="#ff9aa6" opacity="0.55"/><ellipse cx="88" cy="68" rx="9" ry="5.5" fill="#ff9aa6" opacity="0.55"/>
+              <path d="M30 58 Q39 67 48 58" fill="none" stroke="#1b120f" stroke-width="4.2" stroke-linecap="round"/>
+              <path d="M72 58 Q81 67 90 58" fill="none" stroke="#1b120f" stroke-width="4.2" stroke-linecap="round"/>
+              <ellipse cx="60" cy="76" rx="22" ry="15.5" fill="url(#pigSnout)" stroke="#1b120f" stroke-width="3.6"/>
+              <ellipse cx="52.5" cy="76" rx="4" ry="6.5" fill="#1b120f"/><ellipse cx="67.5" cy="76" rx="4" ry="6.5" fill="#1b120f"/>
             </svg>
             <span class="avatar-label">睡覺豬</span>
           </button>
           <button type="button" class="avatar-btn" data-pig="3" data-name="疑惑豬">
             <svg viewBox="0 0 120 120">
-              <text x="98" y="34" text-anchor="middle" font-size="28" font-weight="900" fill="#4f74a6" stroke="#1a1210" stroke-width="1.2">?</text>
-              <path d="M16 42 Q12 18 28 20 Q42 22 46 38 Z" fill="url(#p3dSkin)" stroke="#1a1210" stroke-width="4.2" stroke-linejoin="round"/>
-              <path d="M22 36 Q20 26 29 27 Q36 28 38 37 Z" fill="url(#p3dEarIn)" stroke="#1a1210" stroke-width="2.2" stroke-linejoin="round"/>
-              <path d="M104 42 Q108 18 92 20 Q78 22 74 38 Z" fill="url(#p3dSkin)" stroke="#1a1210" stroke-width="4.2" stroke-linejoin="round"/>
-              <path d="M98 36 Q100 26 91 27 Q84 28 82 37 Z" fill="url(#p3dEarIn)" stroke="#1a1210" stroke-width="2.2" stroke-linejoin="round"/>
-              <path d="M16 66 C14 36 34 26 60 26 C86 26 106 36 104 66 C102 92 86 104 60 104 C34 104 18 92 16 66 Z" fill="url(#p3dSkin)" stroke="#1a1210" stroke-width="4.2"/>
-              <ellipse cx="38" cy="58" rx="4.2" ry="6.2" fill="#1a1210"/><ellipse cx="82" cy="58" rx="4.2" ry="6.2" fill="#1a1210"/>
-              <ellipse cx="60" cy="76" rx="22" ry="16" fill="url(#p3dSnout)" stroke="#1a1210" stroke-width="3.6"/>
-              <ellipse cx="52.5" cy="76" rx="4" ry="7.2" fill="#1a1210"/><ellipse cx="67.5" cy="76" rx="4" ry="7.2" fill="#1a1210"/>
+              <text x="98" y="30" text-anchor="middle" font-size="26" font-weight="900" fill="#4f74a6" stroke="#1b120f" stroke-width="1">?</text>
+              <path d="M15 44 C11 16 32 16 46 37 Z" fill="url(#pigBody)" stroke="#1b120f" stroke-width="4.4" stroke-linejoin="round"/>
+              <path d="M105 44 C109 16 88 16 74 37 Z" fill="url(#pigBody)" stroke="#1b120f" stroke-width="4.4" stroke-linejoin="round"/>
+              <ellipse cx="60" cy="66" rx="44" ry="37" fill="url(#pigBody)" stroke="#1b120f" stroke-width="4.4"/>
+              <ellipse cx="39" cy="57" rx="4.5" ry="6.5" fill="#1b120f"/><ellipse cx="81" cy="57" rx="4.5" ry="6.5" fill="#1b120f"/>
+              <ellipse cx="60" cy="76" rx="22" ry="15.5" fill="url(#pigSnout)" stroke="#1b120f" stroke-width="3.6"/>
+              <ellipse cx="52.5" cy="76" rx="4" ry="6.5" fill="#1b120f"/><ellipse cx="67.5" cy="76" rx="4" ry="6.5" fill="#1b120f"/>
             </svg>
             <span class="avatar-label">疑惑豬</span>
           </button>
           <button type="button" class="avatar-btn" data-pig="4" data-name="愛心豬">
             <svg viewBox="0 0 120 120">
-              <path d="M16 42 Q12 18 28 20 Q42 22 46 38 Z" fill="url(#p3dSkin)" stroke="#1a1210" stroke-width="4.2" stroke-linejoin="round"/>
-              <path d="M22 36 Q20 26 29 27 Q36 28 38 37 Z" fill="url(#p3dEarIn)" stroke="#1a1210" stroke-width="2.2" stroke-linejoin="round"/>
-              <path d="M104 42 Q108 18 92 20 Q78 22 74 38 Z" fill="url(#p3dSkin)" stroke="#1a1210" stroke-width="4.2" stroke-linejoin="round"/>
-              <path d="M98 36 Q100 26 91 27 Q84 28 82 37 Z" fill="url(#p3dEarIn)" stroke="#1a1210" stroke-width="2.2" stroke-linejoin="round"/>
-              <path d="M16 66 C14 36 34 26 60 26 C86 26 106 36 104 66 C102 92 86 104 60 104 C34 104 18 92 16 66 Z" fill="url(#p3dSkin)" stroke="#1a1210" stroke-width="4.2"/>
-              <ellipse cx="38" cy="58" rx="4.2" ry="6.2" fill="#1a1210"/>
-              <path d="M74 58 Q82 50 90 58" fill="none" stroke="#1a1210" stroke-width="4.2" stroke-linecap="round"/>
-              <ellipse cx="60" cy="76" rx="22" ry="16" fill="url(#p3dSnout)" stroke="#1a1210" stroke-width="3.6"/>
-              <ellipse cx="52.5" cy="76" rx="4" ry="7.2" fill="#1a1210"/><ellipse cx="67.5" cy="76" rx="4" ry="7.2" fill="#1a1210"/>
-              <path d="M95 24 C90 16 78 21 84 30 L95 40 L106 30 C112 21 100 16 95 24 Z" fill="#ff6b8b" stroke="#1a1210" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M15 44 C11 16 32 16 46 37 Z" fill="url(#pigBody)" stroke="#1b120f" stroke-width="4.4" stroke-linejoin="round"/>
+              <path d="M105 44 C109 16 88 16 74 37 Z" fill="url(#pigBody)" stroke="#1b120f" stroke-width="4.4" stroke-linejoin="round"/>
+              <ellipse cx="60" cy="66" rx="44" ry="37" fill="url(#pigBody)" stroke="#1b120f" stroke-width="4.4"/>
+              <ellipse cx="39" cy="57" rx="4.5" ry="6.5" fill="#1b120f"/>
+              <path d="M72 58 Q81 49 90 58" fill="none" stroke="#1b120f" stroke-width="4.2" stroke-linecap="round"/>
+              <ellipse cx="60" cy="76" rx="22" ry="15.5" fill="url(#pigSnout)" stroke="#1b120f" stroke-width="3.6"/>
+              <ellipse cx="52.5" cy="76" rx="4" ry="6.5" fill="#1b120f"/><ellipse cx="67.5" cy="76" rx="4" ry="6.5" fill="#1b120f"/>
+              <path d="M96 24 C90 15 78 21 84 30 L96 40 L108 30 C114 21 102 15 96 24 Z" fill="#ff6b8b" stroke="#1b120f" stroke-width="3" stroke-linejoin="round"/>
             </svg>
             <span class="avatar-label">愛心豬</span>
           </button>
           <button type="button" class="avatar-btn" data-pig="5" data-name="蝴蝶結豬">
             <svg viewBox="0 0 120 120">
-              <path d="M16 42 Q12 18 28 20 Q42 22 46 38 Z" fill="url(#p3dSkin)" stroke="#1a1210" stroke-width="4.2" stroke-linejoin="round"/>
-              <path d="M22 36 Q20 26 29 27 Q36 28 38 37 Z" fill="url(#p3dEarIn)" stroke="#1a1210" stroke-width="2.2" stroke-linejoin="round"/>
-              <path d="M104 42 Q108 18 92 20 Q78 22 74 38 Z" fill="url(#p3dSkin)" stroke="#1a1210" stroke-width="4.2" stroke-linejoin="round"/>
-              <path d="M98 36 Q100 26 91 27 Q84 28 82 37 Z" fill="url(#p3dEarIn)" stroke="#1a1210" stroke-width="2.2" stroke-linejoin="round"/>
-              <path d="M16 66 C14 36 34 26 60 26 C86 26 106 36 104 66 C102 92 86 104 60 104 C34 104 18 92 16 66 Z" fill="url(#p3dSkin)" stroke="#1a1210" stroke-width="4.2"/>
-              <path d="M55 24 C42 12 30 14 32 28 C33 38 45 38 55 30 Z" fill="url(#p3dBow)" stroke="#1a1210" stroke-width="3.6" stroke-linejoin="round"/>
-              <path d="M65 24 C78 12 90 14 88 28 C87 38 75 38 65 30 Z" fill="url(#p3dBow)" stroke="#1a1210" stroke-width="3.6" stroke-linejoin="round"/>
-              <rect x="53" y="20" width="14" height="14" rx="5" fill="#b44658" stroke="#1a1210" stroke-width="3.4"/>
-              <ellipse cx="38" cy="60" rx="4.2" ry="6.2" fill="#1a1210"/><ellipse cx="82" cy="60" rx="4.2" ry="6.2" fill="#1a1210"/>
-              <ellipse cx="60" cy="78" rx="22" ry="16" fill="url(#p3dSnout)" stroke="#1a1210" stroke-width="3.6"/>
-              <ellipse cx="52.5" cy="78" rx="4" ry="7.2" fill="#1a1210"/><ellipse cx="67.5" cy="78" rx="4" ry="7.2" fill="#1a1210"/>
+              <path d="M15 44 C11 16 32 16 46 37 Z" fill="url(#pigBody)" stroke="#1b120f" stroke-width="4.4" stroke-linejoin="round"/>
+              <path d="M105 44 C109 16 88 16 74 37 Z" fill="url(#pigBody)" stroke="#1b120f" stroke-width="4.4" stroke-linejoin="round"/>
+              <ellipse cx="60" cy="66" rx="44" ry="37" fill="url(#pigBody)" stroke="#1b120f" stroke-width="4.4"/>
+              <path d="M54 25 C40 12 29 15 31 29 C33 39 45 38 54 31 Z" fill="url(#pigBow)" stroke="#1b120f" stroke-width="3.5" stroke-linejoin="round"/>
+              <path d="M66 25 C80 12 91 15 89 29 C87 39 75 38 66 31 Z" fill="url(#pigBow)" stroke="#1b120f" stroke-width="3.5" stroke-linejoin="round"/>
+              <rect x="53" y="21" width="14" height="14" rx="5" fill="#b44658" stroke="#1b120f" stroke-width="3.2"/>
+              <ellipse cx="39" cy="60" rx="4.5" ry="6.5" fill="#1b120f"/><ellipse cx="81" cy="60" rx="4.5" ry="6.5" fill="#1b120f"/>
+              <ellipse cx="60" cy="78" rx="22" ry="15.5" fill="url(#pigSnout)" stroke="#1b120f" stroke-width="3.6"/>
+              <ellipse cx="52.5" cy="78" rx="4" ry="6.5" fill="#1b120f"/><ellipse cx="67.5" cy="78" rx="4" ry="6.5" fill="#1b120f"/>
             </svg>
             <span class="avatar-label">蝴蝶結豬</span>
           </button>
           <button type="button" class="avatar-btn" data-pig="6" data-name="瞌睡豬">
             <svg viewBox="0 0 120 120">
-              <text x="98" y="28" text-anchor="middle" font-size="22" font-weight="900" fill="#4f6d9a">zZ</text>
-              <path d="M16 42 Q12 18 28 20 Q42 22 46 38 Z" fill="#f0e4f7" stroke="#1a1210" stroke-width="4.2" stroke-linejoin="round"/>
-              <path d="M22 36 Q20 26 29 27 Q36 28 38 37 Z" fill="#d9c2e8" stroke="#1a1210" stroke-width="2.2" stroke-linejoin="round"/>
-              <path d="M104 42 Q108 18 92 20 Q78 22 74 38 Z" fill="#f0e4f7" stroke="#1a1210" stroke-width="4.2" stroke-linejoin="round"/>
-              <path d="M98 36 Q100 26 91 27 Q84 28 82 37 Z" fill="#d9c2e8" stroke="#1a1210" stroke-width="2.2" stroke-linejoin="round"/>
-              <path d="M16 66 C14 36 34 26 60 26 C86 26 106 36 104 66 C102 92 86 104 60 104 C34 104 18 92 16 66 Z" fill="#f5ecfa" stroke="#1a1210" stroke-width="4.2"/>
-              <path d="M30 58 L46 58" stroke="#1a1210" stroke-width="4.2" stroke-linecap="round"/><path d="M74 58 L90 58" stroke="#1a1210" stroke-width="4.2" stroke-linecap="round"/>
-              <ellipse cx="60" cy="76" rx="22" ry="16" fill="#e6c8da" stroke="#1a1210" stroke-width="3.6"/>
-              <ellipse cx="52.5" cy="76" rx="4" ry="7.2" fill="#1a1210"/><ellipse cx="67.5" cy="76" rx="4" ry="7.2" fill="#1a1210"/>
-              <ellipse cx="76" cy="92" rx="7" ry="9" fill="#c7e2f7" stroke="#1a1210" stroke-width="2.8"/>
+              <text x="98" y="26" text-anchor="middle" font-size="21" font-weight="900" fill="#4f6d9a">zZ</text>
+              <path d="M15 44 C11 16 32 16 46 37 Z" fill="#f3e8fa" stroke="#1b120f" stroke-width="4.4" stroke-linejoin="round"/>
+              <path d="M105 44 C109 16 88 16 74 37 Z" fill="#f3e8fa" stroke="#1b120f" stroke-width="4.4" stroke-linejoin="round"/>
+              <ellipse cx="60" cy="66" rx="44" ry="37" fill="#f6effc" stroke="#1b120f" stroke-width="4.4"/>
+              <path d="M30 58 L48 58" stroke="#1b120f" stroke-width="4.2" stroke-linecap="round"/><path d="M72 58 L90 58" stroke="#1b120f" stroke-width="4.2" stroke-linecap="round"/>
+              <ellipse cx="60" cy="76" rx="22" ry="15.5" fill="#e8c8dc" stroke="#1b120f" stroke-width="3.6"/>
+              <ellipse cx="52.5" cy="76" rx="4" ry="6.5" fill="#1b120f"/><ellipse cx="67.5" cy="76" rx="4" ry="6.5" fill="#1b120f"/>
+              <ellipse cx="77" cy="92" rx="7" ry="9" fill="#c7e2f7" stroke="#1b120f" stroke-width="2.8"/>
             </svg>
             <span class="avatar-label">瞌睡豬</span>
           </button>
           <button type="button" class="avatar-btn" data-pig="7" data-name="甜美豬">
             <svg viewBox="0 0 120 120">
-              <path d="M16 42 Q12 18 28 20 Q42 22 46 38 Z" fill="url(#p3dSkin)" stroke="#1a1210" stroke-width="4.2" stroke-linejoin="round"/>
-              <path d="M22 36 Q20 26 29 27 Q36 28 38 37 Z" fill="url(#p3dEarIn)" stroke="#1a1210" stroke-width="2.2" stroke-linejoin="round"/>
-              <path d="M104 42 Q108 18 92 20 Q78 22 74 38 Z" fill="url(#p3dSkin)" stroke="#1a1210" stroke-width="4.2" stroke-linejoin="round"/>
-              <path d="M98 36 Q100 26 91 27 Q84 28 82 37 Z" fill="url(#p3dEarIn)" stroke="#1a1210" stroke-width="2.2" stroke-linejoin="round"/>
-              <circle cx="60" cy="22" r="9" fill="#ffb3c6" stroke="#1a1210" stroke-width="3.2"/>
-              <circle cx="38" cy="26" r="6" fill="#ffd6e0" stroke="#1a1210" stroke-width="2.6"/><circle cx="82" cy="26" r="6" fill="#ffd6e0" stroke="#1a1210" stroke-width="2.6"/>
-              <path d="M16 66 C14 36 34 26 60 26 C86 26 106 36 104 66 C102 92 86 104 60 104 C34 104 18 92 16 66 Z" fill="url(#p3dSkin)" stroke="#1a1210" stroke-width="4.2"/>
-              <path d="M30 58 Q38 48 46 58" fill="none" stroke="#1a1210" stroke-width="4.2" stroke-linecap="round"/><path d="M74 58 Q82 48 90 58" fill="none" stroke="#1a1210" stroke-width="4.2" stroke-linecap="round"/>
-              <ellipse cx="60" cy="76" rx="22" ry="16" fill="url(#p3dSnout)" stroke="#1a1210" stroke-width="3.6"/>
-              <ellipse cx="52.5" cy="76" rx="4" ry="7.2" fill="#1a1210"/><ellipse cx="67.5" cy="76" rx="4" ry="7.2" fill="#1a1210"/>
+              <path d="M15 44 C11 16 32 16 46 37 Z" fill="url(#pigBody)" stroke="#1b120f" stroke-width="4.4" stroke-linejoin="round"/>
+              <path d="M105 44 C109 16 88 16 74 37 Z" fill="url(#pigBody)" stroke="#1b120f" stroke-width="4.4" stroke-linejoin="round"/>
+              <circle cx="60" cy="22" r="9" fill="#ffb3c6" stroke="#1b120f" stroke-width="3.2"/>
+              <circle cx="38" cy="26" r="6" fill="#ffd6e0" stroke="#1b120f" stroke-width="2.6"/><circle cx="82" cy="26" r="6" fill="#ffd6e0" stroke="#1b120f" stroke-width="2.6"/>
+              <ellipse cx="60" cy="66" rx="44" ry="37" fill="url(#pigBody)" stroke="#1b120f" stroke-width="4.4"/>
+              <path d="M30 58 Q39 48 48 58" fill="none" stroke="#1b120f" stroke-width="4.2" stroke-linecap="round"/><path d="M72 58 Q81 48 90 58" fill="none" stroke="#1b120f" stroke-width="4.2" stroke-linecap="round"/>
+              <ellipse cx="60" cy="76" rx="22" ry="15.5" fill="url(#pigSnout)" stroke="#1b120f" stroke-width="3.6"/>
+              <ellipse cx="52.5" cy="76" rx="4" ry="6.5" fill="#1b120f"/><ellipse cx="67.5" cy="76" rx="4" ry="6.5" fill="#1b120f"/>
             </svg>
             <span class="avatar-label">甜美豬</span>
           </button>
@@ -461,7 +459,7 @@ input, select {
         <button id="btnJoinRoom" class="btn-soft">加入</button>
       </div>
     </div>
-    <div style="text-align:center;"><span class="status-pill">雀你一個・自適應滿版 v3d9</span></div>
+    <div style="text-align:center;"><span class="status-pill">雀你一個・3D 圓潤立體版 v3d10</span></div>
   </div>
 </div>
 
@@ -540,18 +538,6 @@ input, select {
     errBanner.style.display = "block";
     errBanner.textContent = "錯誤：" + (e.message || "未知錯誤");
   });
-
-  function fitStage() {
-    const w = window.innerWidth || 1024, h = window.innerHeight || 768;
-    const ratio = w / h;
-    let scale = 1;
-    if (ratio > 2.2) scale = 0.96;
-    else if (ratio < 0.62) scale = 0.97;
-    document.documentElement.style.setProperty("--stage-scale", String(scale));
-  }
-  window.addEventListener("resize", fitStage);
-  window.addEventListener("orientationchange", () => setTimeout(fitStage, 120));
-  fitStage();
 
   function isRoundInProgress(data) {
     if (!data || !data.players) return false;
@@ -993,7 +979,7 @@ input, select {
     if (!entry) { card.className = "p-card"; card.textContent = "空位"; wrap.appendChild(card); return wrap; }
     const [pid, p] = entry; card.className = "p-card" + (pid === turnId ? " turn" : "");
     const fl = p.flowers || [], melds = p.melds || [], streakTag = (pid === dealerId && (roomState?.streak || 0) > 0) ? `連${roomState.streak}` : "";
-    const pigArt = pigSvgs[Number(p.pigIdx || 0)] || p.avatar || pigSvgs[0];
+    const pigArt = pigSvgs[Number(p.pigIdx || 0)] || pigSvgs[0];
     card.innerHTML = pigArt + `<div class="p-info"><span class="p-name-row"><strong>${p.name}</strong>${windChar?`<span class="badge-w">${windChar}</span>`:""}${pid===dealerId?`<span class="badge-d">莊${streakTag}</span>`:""}${p.isTing?'<span class="badge-t">聽</span>':""}</span><span class="p-score-row">${p.score||0}元・副${melds.length}・花${fl.length}</span></div>`;
     card.onclick = () => { SFX.click(); openPlayerDetail(pid, p, windChar, dealerId, seatIdx); }; wrap.appendChild(card); return wrap;
   }
@@ -1149,7 +1135,7 @@ input, select {
   }
   function enter(code) {
     currentRoom = code; document.getElementById("lobby").style.display = "none"; document.getElementById("game").style.display = "flex";
-    fitStage(); const s = loadLocalRoom(code); if (s) { roomState = s; renderRoom(s); } startRoomSync(code);
+    const s = loadLocalRoom(code); if (s) { roomState = s; renderRoom(s); } startRoomSync(code);
   }
 
   document.getElementById("btnCreateRoom").onclick = () => {
