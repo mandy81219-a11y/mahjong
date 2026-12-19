@@ -9,10 +9,10 @@
   --bg: #26160c;
   --bg-card: #fffaf3;
   --table: #edd5b7;
-  --table-dark: #c99e70;
-  --table-edge: #8d5731;
-  --wood-dark: #452512;
-  --wood-light: #bc8659;
+  --table-dark: #c79a6b;
+  --table-edge: #9a633b;
+  --wood-dark: #4a2713;
+  --wood-light: #c89364;
   --text: #3a281c;
   --muted: #7a604d;
   --accent: #8c5e3c;
@@ -121,19 +121,20 @@ input, select {
 
 .table-stage {
   position: relative; flex: 1 1 0%; min-height: 0; width: 100%;
-  display: flex; flex-direction: column; overflow: hidden; perspective: 820px;
+  display: flex; flex-direction: column; overflow: hidden; perspective: 980px;
 }
 .m31-table {
   position: relative; flex: 1 1 0%; min-height: 0; width: 100%;
-  display: flex; flex-direction: column; justify-content: space-between; gap: 3px;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 4px;
+  transform: rotateX(7deg) scale(0.985); transform-origin: center top;
   background:
-    linear-gradient(180deg, rgba(255,251,242,0.55) 0%, rgba(235,208,176,0.12) 50%, rgba(92,52,24,0.38) 100%),
+    linear-gradient(180deg, rgba(255,252,245,0.68) 0%, rgba(235,206,171,0.16) 52%, rgba(96,54,25,0.42) 100%),
     repeating-linear-gradient(90deg, rgba(255,244,226,0.15) 0 12px, rgba(72,40,18,0.1) 12px 24px),
-    radial-gradient(circle at 50% 45%, #fff9f0 0%, var(--table) 58%, var(--table-dark) 100%);
-  border-top: 7px solid var(--wood-light); border-left: 9px solid var(--table-edge);
-  border-right: 9px solid var(--table-edge); border-bottom: 10px solid var(--wood-dark);
-  border-radius: 20px 20px 14px 14px; padding: 4px 6px; overflow: hidden;
-  box-shadow: inset 0 4px 10px rgba(255,255,255,0.72), inset 0 -8px 18px rgba(68,36,14,0.36), 0 8px 0 #2e180a, 0 16px 26px rgba(0,0,0,0.62);
+    radial-gradient(circle at 50% 42%, #fff9f0 0%, var(--table) 60%, var(--table-dark) 100%);
+  border-top: 9px solid var(--wood-light); border-left: 14px solid var(--table-edge);
+  border-right: 14px solid var(--table-edge); border-bottom: 12px solid var(--wood-dark);
+  border-radius: 24px 24px 14px 14px; padding: 6px 8px; overflow: hidden;
+  box-shadow: inset 0 4px 10px rgba(255,255,255,0.75), inset 0 -10px 18px rgba(68,36,14,0.38), 0 9px 0 #2e180a, 0 18px 28px rgba(0,0,0,0.62);
 }
 
 .wall-bar { display: flex; gap: 2px; justify-content: center; align-items: center; pointer-events: none; flex: 0 0 auto; }
@@ -172,11 +173,10 @@ input, select {
 
 .center-board {
   position: relative; min-height: 0; height: 100%;
-  background: radial-gradient(circle at 50% 45%, rgba(255,254,250,0.97), rgba(235,212,182,0.94));
-  border: 2px solid #c79d6f; border-radius: 14px; padding: 3px 5px;
+  background: radial-gradient(circle at 50% 45%, rgba(255,254,250,0.98), rgba(236,213,183,0.95));
+  border: 2px solid #c59969; border-radius: 12px; padding: 4px 6px;
   display: flex; flex-direction: column; gap: 3px; overflow: hidden;
-  transform: perspective(600px) rotateX(6deg);
-  box-shadow: inset 0 6px 14px rgba(74,42,18,0.28), 0 3px 0 rgba(255,250,242,0.65);
+  box-shadow: inset 0 6px 14px rgba(74,42,18,0.24);
 }
 .compass-box {
   flex: 0 0 auto; width: 100%;
@@ -186,10 +186,10 @@ input, select {
 }
 .turn-pill { background: var(--turn-border); color: #fff; padding: 0 5px; border-radius: 999px; border: 1px solid #fff; }
 .yaku-badge {
-  position: absolute; left: 50%; bottom: 3px; transform: translateX(-50%);
-  background: linear-gradient(180deg, #fff7db, #f2c36b); border: 1px solid #ba6f20; color: #682805;
-  font-size: 9px; font-weight: 900; padding: 0 9px; border-radius: 999px;
-  box-shadow: 0 2px 0 #9b5a17; pointer-events: none; z-index: 5;
+  position: absolute; left: 50%; bottom: 4px; transform: translateX(-50%);
+  background: linear-gradient(180deg, #fff6d6, #f0be62); border: 1.5px solid #b5691d; color: #6b2905;
+  font-size: 10px; font-weight: 900; padding: 1px 12px; border-radius: 999px;
+  box-shadow: 0 2px 0 #935314; pointer-events: none; z-index: 5; white-space: nowrap;
 }
 .chat-bubble {
   display: none; position: absolute; right: 6px; top: 24px; z-index: 30;
@@ -216,8 +216,9 @@ input, select {
 .discards-empty { grid-column: 1 / -1; color: var(--muted); font-size: 9.5px; text-align: center; padding: 6px 0; }
 
 .seat-bottom-area {
-  flex: 0 0 auto; display: flex; flex-direction: column; gap: 2px; min-width: 0;
-  background: linear-gradient(180deg, #5a341a, #3b200e); border-top: 2px solid #a8754a; padding: 3px 5px 4px;
+  flex: 0 0 auto; display: flex; flex-direction: column; gap: 3px; min-width: 0;
+  background: linear-gradient(180deg, #63391d, #3b200e); border-top: 2px solid #b88255;
+  border-radius: 0 0 14px 14px; padding: 4px 6px 6px;
 }
 .bottom-bar { display: flex; align-items: center; justify-content: space-between; gap: 5px; }
 .actions { display: flex; gap: 4px; align-items: center; overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 1px 0; }
@@ -238,17 +239,17 @@ input, select {
 .hand-staged-right { margin-left: 8px !important; transform: translateY(-3px); outline: 2px solid #ea580c; }
 
 .mj-tile {
-  position: relative; flex: 0 0 auto; width: 34px; height: 46px; border-radius: 5px;
+  position: relative; flex: 0 0 auto; width: 36px; height: 50px; border-radius: 6px;
   background: linear-gradient(180deg, var(--tile-back-1), var(--tile-back-2));
-  border: 1px solid var(--tile-back-edge); box-shadow: 0 4px 0 var(--tile-back-edge), 0 5px 8px rgba(24,12,4,0.34);
+  border: 1px solid var(--tile-back-edge); box-shadow: 0 5px 0 var(--tile-back-edge), 0 6px 9px rgba(24,12,4,0.36);
   cursor: grab; user-select: none; touch-action: none; transition: transform 0.12s ease;
 }
 .mj-tile::before {
-  content: ""; position: absolute; inset: 0 0 4px 0; border-radius: 4px;
-  background: linear-gradient(180deg, #ffffff 0%, #fbf5ea 70%, #e2d1ba 100%);
+  content: ""; position: absolute; inset: 0 0 5px 0; border-radius: 5px;
+  background: linear-gradient(180deg, #ffffff 0%, #fbf5ea 72%, #e2d1ba 100%);
   border: 1px solid #cfb699; box-shadow: inset 0 1px 0 rgba(255,255,255,0.95); z-index: 0;
 }
-.mj-tile > svg { position: relative; z-index: 1; width: 100%; height: calc(100% - 4px); padding: 1px; display: block; pointer-events: none; }
+.mj-tile > svg { position: relative; z-index: 1; width: 100%; height: calc(100% - 5px); padding: 1px; display: block; pointer-events: none; }
 .mj-tile.selected { transform: translateY(-4px); }
 .mj-tile.selected::before { border-color: var(--turn-border); background: linear-gradient(180deg, #f0f9ff, #bae6fd); }
 .mj-tile.locked { opacity: 0.78; }
@@ -273,14 +274,14 @@ input, select {
   #game { display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; gap: 2px; }
   .game-inner { display: contents; }
   .table-stage { min-height: 0; height: 100%; }
-  .m31-table { height: 100%; min-height: 0; padding: 3px 6px; gap: 2px; }
-  .seat-mid-area { display: grid !important; grid-template-columns: 108px minmax(0, 1fr) 108px !important; gap: 4px; min-height: 112px; height: 100%; overflow: hidden; }
+  .m31-table { height: 100%; min-height: 0; padding: 4px 7px; gap: 2px; transform: rotateX(5deg) scale(0.99); }
+  .seat-mid-area { display: grid !important; grid-template-columns: 112px minmax(0, 1fr) 112px !important; gap: 4px; min-height: 118px; height: 100%; overflow: hidden; }
   .side-seat .p-card { flex-direction: row !important; text-align: left !important; padding: 2px 5px !important; gap: 4px; }
   .side-seat svg.pig { width: 26px; height: 26px; }
   .discards { grid-template-columns: repeat(auto-fill, minmax(20px, 1fr)); padding-bottom: 14px; }
   .mj-tile.discard-tile { width: 20px; height: 26px; }
-  .seat-bottom-area { padding: 2px 5px 3px; }
-  .mj-tile { height: 40px; }
+  .seat-bottom-area { padding: 3px 6px 4px; }
+  .mj-tile { height: 42px; }
   .mj-tile::before { inset: 0 0 3px 0; }
   .mj-tile > svg { height: calc(100% - 3px); }
 }
@@ -313,7 +314,7 @@ input, select {
   <div class="card">
     <div>
       <h1>奶茶豬・雀你一個</h1>
-      <div class="subtitle">3D 立體牌桌・牌局鎖定・粗黑框立體豬豬</div>
+      <div class="subtitle">3D 斜角木框牌桌・牌局鎖定・粗黑框立體豬豬</div>
       <div class="field">
         <label for="inpName">暱稱（可含豬名，如：甜美豬、瞌睡豬）</label>
         <input id="inpName" type="text" maxlength="10" placeholder="例如：甜美豬" />
@@ -454,7 +455,7 @@ input, select {
         <button id="btnJoinRoom" class="btn-soft">加入</button>
       </div>
     </div>
-    <div style="text-align:center;"><span class="status-pill">雀你一個・完整升級版 v3d7</span></div>
+    <div style="text-align:center;"><span class="status-pill">雀你一個・斜角木框升級版 v3d8</span></div>
   </div>
 </div>
 
