@@ -205,7 +205,7 @@ input, select {
 .river-left { grid-column: 1; grid-row: 2; display: flex; flex-direction: column; flex-wrap: wrap; gap: 2px; justify-content: center; align-content: flex-end; overflow: hidden; }
 .river-right { grid-column: 3; grid-row: 2; display: flex; flex-direction: column; flex-wrap: wrap; gap: 2px; justify-content: center; align-content: flex-start; overflow: hidden; }
 
-/* 四角奶茶豬名牌卡（對齊 23231 位置） */
+/* 四角奶茶豬名牌卡 */
 .corner-seat { position: absolute; z-index: 12; max-width: 126px; }
 .corner-tl { left: 8px; top: 8px; }
 .corner-tr { right: 8px; top: 8px; }
@@ -528,7 +528,6 @@ input, select {
     errBanner.textContent = "錯誤：" + (e.message || "未知錯誤");
   });
 
-  // 初始化四周立體牌牆磚塊
   function renderWalls() {
     const mk = (cls, n) => Array.from({ length: n }, () => `<span class="${cls}"></span>`).join("");
     document.getElementById("wallTop").innerHTML = mk("wall-brick-h", 14);
@@ -1078,7 +1077,6 @@ input, select {
     const tp = data.players && data.players[data.turn];
     if (tp && !tp.isAI) document.getElementById("turnLabel").textContent = "輪到:" + tp.name;
 
-    // 四面棄牌河分配
     const logs = data.discardLogs || [];
     const rTop = document.getElementById("discardsTop"), rBot = document.getElementById("discardsBot"), rLeft = document.getElementById("discardsLeft"), rRight = document.getElementById("discardsRight");
     rTop.innerHTML = rBot.innerHTML = rLeft.innerHTML = rRight.innerHTML = "";
@@ -1374,7 +1372,11 @@ input, select {
   document.getElementById("btnCloseLedger").onclick = () => { document.getElementById("ledgerModal").style.display = "none"; };
 
   if ("serviceWorker" in navigator) {
-    window.addEventListener("load", () => { navigator.serviceWorker.register("./sw.js").catch(() => {}); });
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").then(reg => {
+        if (reg && reg.update) reg.update();
+      }).catch(() => {});
+    });
   }
 })();
 </script>
