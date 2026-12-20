@@ -105,6 +105,7 @@ input, select {
 .btn-soft.hot-hu { background: linear-gradient(180deg, #F5C979, var(--gold)); color: var(--text); border-color: #B4832A; }
 .btn-soft.hot-ting { background: linear-gradient(180deg, #F5C979, var(--gold)); color: var(--text); border-color: #B4832A; }
 .btn-soft.hot-cancel { background: linear-gradient(180deg, #F3A27F, var(--accent)); color: #fff; border-color: var(--accent-strong); }
+.btn-soft.is-fullscreen { background: linear-gradient(180deg, #F5C979, var(--gold)); border-color: #B4832A; color: var(--text); }
 
 .divider { text-align: center; color: var(--muted); font-size: 11px; margin: 6px 0; }
 .status-pill { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 11px; background: var(--table); border: 1.5px solid var(--table-edge); color: var(--wood-dark); font-weight: 800; }
@@ -173,7 +174,7 @@ input, select {
   gap: 1px;
 }
 
-/* 一、上方對家排牆：柔和翠綠牌背＋頂部象牙白邊緣 */
+/* 上方對家牌牆 */
 .opp-hand-north {
   display: flex; align-items: flex-end; justify-content: center; gap: 2px;
   flex: 0 0 auto; min-height: 22px; padding: 1px 6px;
@@ -200,7 +201,7 @@ input, select {
   align-items: center; gap: 4px; padding: 0 56px;
 }
 
-/* 二、左側與右側手牌：白色陶瓷面朝向自己（桌內側），綠背朝外 */
+/* 左右家手牌：白色陶瓷面朝向自己（桌內側），綠背朝外 */
 .opp-hand-side {
   display: flex; flex-direction: column; gap: 1.5px; align-items: center; justify-content: center;
   max-height: 100%; overflow: hidden; pointer-events: none;
@@ -222,7 +223,7 @@ input, select {
   box-shadow: -2px 2.5px 3px rgba(38, 22, 12, 0.28);
 }
 
-/* 四向棄牌：圍繞羅盤形成雙列牌河 */
+/* 四向棄牌 */
 .sea-matrix {
   width: 100%; height: 100%; max-width: 720px; margin: 0 auto;
   display: grid;
@@ -255,7 +256,7 @@ input, select {
   background: rgba(56,189,248,0.12);
 }
 
-/* 中央方形東南西北羅盤 */
+/* 中央羅盤 */
 .compass-square {
   grid-column: 2; grid-row: 2;
   width: 82px; height: 82px;
@@ -302,14 +303,8 @@ input, select {
 .seat-east { left: 6px; bottom: 4px; flex-direction: row; align-items: flex-end; gap: 3px; }
 
 @keyframes blueTurnHalo {
-  0%, 100% {
-    transform: scale(1.01);
-    box-shadow: 0 0 0 2px var(--turn-blue), 0 4px 12px rgba(56, 189, 248, 0.65);
-  }
-  50% {
-    transform: scale(1.03);
-    box-shadow: 0 0 0 2.5px #BAE6FD, 0 5px 16px rgba(56, 189, 248, 0.85);
-  }
+  0%, 100% { transform: scale(1.01); box-shadow: 0 0 0 2px var(--turn-blue), 0 4px 12px rgba(56, 189, 248, 0.65); }
+  50% { transform: scale(1.03); box-shadow: 0 0 0 2.5px #BAE6FD, 0 5px 16px rgba(56, 189, 248, 0.85); }
 }
 .pig-frame-card {
   width: 52px; background: linear-gradient(180deg, #E8C59E, #C99666);
@@ -397,7 +392,7 @@ input, select {
 .hand { display: flex; flex-wrap: nowrap; align-items: flex-end; justify-content: center; gap: 2px; }
 .hand-staged-right { margin-left: 8px !important; transform: translateY(-4px) rotate(2deg); outline: 1.5px solid var(--gold); }
 
-/* 實體象牙白陶瓷麻將牌（方正厚實、細微圓角、去粗黑框、自然接觸陰影） */
+/* 實體象牙白陶瓷麻將牌 */
 .mj-tile {
   position: relative; flex: 0 0 auto;
   width: clamp(36px, 4.9vw, 58px); height: clamp(50.4px, 13.8dvh, 81.2px);
@@ -419,6 +414,12 @@ input, select {
     inset 0 -1.5px 2px rgba(120, 92, 62, 0.14);
   z-index: 0;
 }
+.mj-tile::after {
+  content: ""; position: absolute; left: 2px; right: 2px; top: 1px; height: 32%;
+  border-radius: 3px 3px 10px 10px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.5), rgba(255,255,255,0));
+  pointer-events: none; z-index: 2;
+}
 .mj-tile > svg { position: relative; z-index: 1; width: 100%; height: calc(100% - 8px); padding: 1.5px; display: block; pointer-events: none; }
 .mj-tile.selected { transform: translateY(-8px); }
 .mj-tile.selected::before { border-color: var(--accent); background: linear-gradient(180deg, var(--mj-face), #FCECE0); }
@@ -432,7 +433,6 @@ input, select {
 .mj-tile.meld-tile::before { inset: 0 0 5.5px 0; border-radius: 3.5px; }
 .mj-tile.meld-tile > svg { height: calc(100% - 5.5px); }
 
-/* 牌河棄牌：按四向獨立 2.5D 視角渲染 */
 .mj-tile.discard-tile {
   width: clamp(19px, 2.4vw, 28px); height: clamp(26.6px, 5.4dvh, 39.2px);
   border-radius: 3px; box-shadow: 0 3px 0 var(--mj-back-dark), 0 4.5px 6px rgba(38,22,12,0.28); cursor: default; touch-action: auto;
@@ -485,38 +485,35 @@ input, select {
 @keyframes popGlow { 0% { transform: scale(0.65); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
 @keyframes twinkle { 0% { transform: scale(0.85) rotate(-10deg); opacity: 0.65; } 100% { transform: scale(1.25) rotate(14deg); opacity: 1; } }
 
-@media (max-height: 430px) {
-  .topbar { min-height: 26px; }
+/* 直屏全面收斂：確保頂列、四家小豬、牌桌、手牌全部進可視區 */
+@media (max-width: 720px) and (orientation: portrait) {
+  .topbar { gap: 2px 4px; padding: 2px 6px; }
   .top-center-plaque { display: none; }
-  .table-perspective { inset: 2px 8px 3px 8px; }
-  .felt-board { transform: rotateX(18deg); border-width: 7px 12px 10px; }
-  .pig-frame-card { width: 48px; padding: 1.5px; }
-  .pig-frame-card svg.pig { width: 34px; height: 30px; }
-  .compass-square { width: 72px; height: 72px; grid-template-columns: 16px 36px 16px; grid-template-rows: 16px 36px 16px; }
-  .compass-core { width: 34px; height: 34px; }
-  .mid-field { padding: 0 52px; }
-  .sea-north, .sea-south { width: 212px; max-height: 54px; }
-  .sea-west, .sea-east { max-width: 162px; max-height: 98px; }
-  .mj-tile { width: 30px; height: 42px; }
-  .mj-tile.meld-tile { width: 22px; height: 30.8px; }
-  .mj-tile.discard-tile { width: 16px; height: 22.4px; }
-}
-
-@media (max-width: 680px) and (orientation: portrait) {
-  .top-center-plaque { display: none; }
-  .mid-field { padding: 0 4px; grid-template-columns: 20px minmax(0, 1fr) 20px; }
-  .seat-west { left: 6px; top: 8px; transform: none; }
-  .seat-north { left: 50%; right: auto; top: 8px; transform: translateX(-50%); }
-  .seat-south { right: 6px; top: 8px; transform: none; }
-  .seat-east { left: 6px; bottom: auto; top: 56%; transform: translateY(-50%); }
-  .sea-matrix { grid-template-columns: minmax(56px, 1fr) auto minmax(56px, 1fr); grid-template-rows: minmax(38px, 1fr) auto minmax(38px, 1fr); }
-  .sea-west, .sea-east { max-width: 96px; max-height: 88px; }
-  .sea-north, .sea-south { width: 178px; max-height: 48px; }
-  .hand-stage { flex-direction: column; align-items: stretch; gap: 3px; overflow-x: visible; }
-  .meld-tiles-wrap { flex-wrap: wrap; border-right: none; border-bottom: 1.5px solid rgba(255,249,235,0.45); padding-right: 0; padding-bottom: 3px; }
+  .top-actions .btn-soft, .top-actions .btn-primary { padding: 1.5px 5px; font-size: 9px; min-height: 18px; }
+  .table-perspective { inset: 48px 6px 6px 6px; }
+  .felt-board { transform: rotateX(10deg) scaleX(0.98); border-width: 6px 10px 10px; border-radius: 18px; }
+  .table-content { padding: 48px 6px 4px; }
+  .yaku-ribbon { font-size: 8.5px; padding: 1px 7px; }
+  .mid-field { padding: 0 2px; grid-template-columns: 16px minmax(0, 1fr) 16px; }
+  .pig-frame-card { width: 46px; padding: 1.5px; border-radius: 9px; }
+  .pig-frame-card svg.pig { width: 32px; height: 28px; }
+  .pig-card-name, .pig-card-money { font-size: 7.5px; max-width: 42px; }
+  .seat-west { left: 4px; top: 4px; transform: none; }
+  .seat-north { left: 50%; right: auto; top: 4px; transform: translateX(-50%); }
+  .seat-south { right: 4px; top: 4px; transform: none; }
+  .seat-east { left: 4px; right: auto; bottom: auto; top: 68%; transform: translateY(-50%); }
+  .compass-square { width: 68px; height: 68px; grid-template-columns: 15px 34px 15px; grid-template-rows: 15px 34px 15px; font-size: 10px; }
+  .compass-core { width: 32px; height: 32px; }
+  .sea-matrix { grid-template-columns: minmax(44px, 1fr) auto minmax(44px, 1fr); grid-template-rows: minmax(34px, 1fr) auto minmax(34px, 1fr); gap: 2px 4px; }
+  .sea-west, .sea-east { max-width: 82px; max-height: 76px; }
+  .sea-north, .sea-south { width: 154px; max-height: 44px; }
+  .hand-stage { flex-direction: column; align-items: stretch; gap: 2px; overflow-x: visible; }
+  .meld-tiles-wrap { flex-wrap: wrap; border-right: none; border-bottom: 1px solid rgba(255,249,235,0.4); padding-right: 0; padding-bottom: 2px; }
   .hand { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 2px; width: 100%; }
-  .mj-tile { width: 100%; height: 42px; }
-  .hand-staged-right { margin-left: 0 !important; transform: translateY(-3px); }
+  .mj-tile { width: 100%; height: 38px; }
+  .mj-tile::before { inset: 0 0 5px 0; }
+  .mj-tile > svg { height: calc(100% - 5px); }
+  .hand-staged-right { margin-left: 0 !important; transform: translateY(-2px); }
 }
 
 .modal-bg { position: fixed; inset: 0; background: rgba(80, 53, 38, 0.65); display: none; align-items: center; justify-content: center; padding: 12px; z-index: 99; }
@@ -707,7 +704,7 @@ input, select {
         <button id="btnJoinRoom" class="btn-soft">加入</button>
       </div>
     </div>
-    <div style="text-align:center;"><span class="status-pill">雀你一個・台灣16張麻將 v3d25</span></div>
+    <div style="text-align:center;"><span class="status-pill">雀你一個・台灣16張麻將 v3d26</span></div>
   </div>
 </div>
 
@@ -811,29 +808,7 @@ input, select {
   </div>
 </div>
 
-<div id="turnTimeModal" class="modal-bg">
-  <div class="modal">
-    <h2>設置出牌時間</h2>
-    <div class="field">
-      <label for="selTurnSecModal">快捷秒數</label>
-      <select id="selTurnSecModal">
-        <option value="5">5 秒（快節奏）</option>
-        <option value="10">10 秒</option>
-        <option value="15">15 秒</option>
-        <option value="20">20 秒</option>
-        <option value="30">30 秒</option>
-      </select>
-    </div>
-    <div class="field">
-      <label for="inpTurnSecCustom">自訂秒數（3～60 秒）</label>
-      <input id="inpTurnSecCustom" type="number" min="3" max="60" value="5" />
-    </div>
-    <div style="display:flex; gap:8px;">
-      <button id="btnSaveTurnTime" class="btn-primary">套用並同步</button>
-      <button id="btnCloseTurnTime" class="btn-soft">取消</button>
-    </div>
-  </div>
-</div>
+<div id="turnTimeModal" class="modal-bg"><div class="modal"><h2>設置出牌時間</h2><div class="field"><label for="selTurnSecModal">快捷秒數</label><select id="selTurnSecModal"><option value="5">5 秒（快節奏）</option><option value="10">10 秒</option><option value="15">15 秒</option><option value="20">20 秒</option><option value="30">30 秒</option></select></div><div class="field"><label for="inpTurnSecCustom">自訂秒數（3～60 秒）</label><input id="inpTurnSecCustom" type="number" min="3" max="60" value="5" /></div><div style="display:flex; gap:8px;"><button id="btnSaveTurnTime" class="btn-primary">套用並同步</button><button id="btnCloseTurnTime" class="btn-soft">取消</button></div></div></div>
 <div id="chiModal" class="modal-bg"><div class="modal"><h2>選擇吃牌組合（僅限上家）</h2><div id="chiHint" class="box">請選擇要拆哪一組順子吃牌：</div><div id="chiChoices"></div><button id="btnCloseChi" class="btn-soft" style="width:100%;">取消</button></div></div>
 <div id="playerDetailModal" class="modal-bg"><div class="modal"><h2 id="detailTitle">玩家細項</h2><div id="detailBody" class="box"></div><button id="btnCloseDetail" class="btn-primary">關閉</button></div></div>
 <div id="chatModal" class="modal-bg"><div class="modal"><h2>牌桌聊天 & 互動貼圖</h2><div id="chatLog" class="chat-log"></div><div class="sticker-grid" id="stickerGrid"><button type="button" class="sticker-btn" data-s="🐷 催一下">🐷 催一下</button><button type="button" class="sticker-btn" data-s="🍵 喝奶茶">🍵 喝奶茶</button><button type="button" class="sticker-btn" data-s="😅 放槍啦">😅 放槍啦</button><button type="button" class="sticker-btn" data-s="🔥 聽牌囉">🔥 聽牌囉</button><button type="button" class="sticker-btn" data-s="👏 胡得好">👏 胡得好</button><button type="button" class="sticker-btn" data-s="🙈 碰不到">🙈 碰不到</button><button type="button" class="sticker-btn" data-s="🎲 抓位神手">🎲 抓位神手</button><button type="button" class="sticker-btn" data-s="💤 想睡覺">💤 想睡覺</button></div><div style="display:flex; gap:6px; margin-bottom:8px;"><input id="inpChat" type="text" maxlength="60" placeholder="輸入想說的話..." /><button id="btnSendChat" class="btn-primary" style="width:auto; padding:0 14px;">送出</button></div><button id="btnCloseChat" class="btn-soft" style="width:100%;">關閉</button></div></div>
@@ -857,11 +832,19 @@ input, select {
     if (el) el.textContent = new Date().toTimeString().slice(0, 8);
   }, 1000);
 
-  document.getElementById("btnFull").onclick = () => {
+  const btnFull = document.getElementById("btnFull");
+  function syncFullscreenBtn() {
+    const active = Boolean(document.fullscreenElement);
+    btnFull.textContent = active ? "⤢ 還原" : "⛶ 全螢幕";
+    btnFull.classList.toggle("is-fullscreen", active);
+  }
+  btnFull.onclick = () => {
     const docEl = document.documentElement;
     if (!document.fullscreenElement && docEl.requestFullscreen) docEl.requestFullscreen().catch(() => {});
     else if (document.fullscreenElement && docEl.exitFullscreen) docEl.exitFullscreen().catch(() => {});
   };
+  document.addEventListener("fullscreenchange", syncFullscreenBtn);
+  syncFullscreenBtn();
 
   function isRoundInProgress(data) {
     if (!data || !data.players) return false;
@@ -869,15 +852,8 @@ input, select {
   }
 
   let turnSeconds = 5;
-  function clampTurnSeconds(v) {
-    const n = Number(v);
-    if (!Number.isFinite(n)) return 5;
-    return Math.max(3, Math.min(60, Math.round(n)));
-  }
-  function updateTurnTimeButtonLabel() {
-    const btn = document.getElementById("btnTurnTime");
-    if (btn) btn.textContent = `⏱ ${turnSeconds}s`;
-  }
+  function clampTurnSeconds(v) { const n = Number(v); return Number.isFinite(n) ? Math.max(3, Math.min(60, Math.round(n))) : 5; }
+  function updateTurnTimeButtonLabel() { const btn = document.getElementById("btnTurnTime"); if (btn) btn.textContent = `⏱ ${turnSeconds}s`; }
 
   let soundEnabled = true, audioCtx = null;
   const VOICE_PROFILES = [
@@ -904,18 +880,11 @@ input, select {
     g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
     osc.connect(g); g.connect(ctx.destination); osc.start(now); osc.stop(now + dur + 0.02);
   }
-  function pickKidVoice() {
-    if (!("speechSynthesis" in window)) return null;
-    const voices = window.speechSynthesis.getVoices() || [];
-    const zh = voices.filter(v => /zh|cmn|TW|HK/i.test(v.lang || ""));
-    return zh.find(v => /mei|hsiao|girl|kid|child|yu|ting|female/i.test(v.name || "")) || zh[0] || null;
-  }
   function speakByName(text, name) {
     if (!soundEnabled || !("speechSynthesis" in window)) return;
     try {
       const prof = getVoiceProfile(name); window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text); const voice = pickKidVoice();
-      if (voice) u.voice = voice;
+      const u = new SpeechSynthesisUtterance(text);
       u.lang = "zh-TW"; u.pitch = Math.min(2.0, prof.pitch); u.rate = prof.rate; u.volume = 0.98;
       window.speechSynthesis.speak(u);
     } catch (_) {}
@@ -941,7 +910,6 @@ input, select {
     soundEnabled = !soundEnabled;
     const btn = document.getElementById("btnSound");
     btn.textContent = soundEnabled ? "🔊 音效" : "🔇 靜音"; btn.classList.toggle("muted-audio", !soundEnabled);
-    if (soundEnabled) speakByName("語音開囉！", roomState?.players?.[playerId]?.name || "甜美豬");
   };
 
   const pigButtons = Array.from(document.querySelectorAll("#avatarGrid .avatar-btn"));
@@ -1059,9 +1027,7 @@ input, select {
     players[playerId].melds = (players[playerId].melds || []).concat(["吃" + combo.concat([lastT]).sort((a,b)=>tileSortKey(a)-tileSortKey(b)).join("")]);
     stagedRightIdx = hand.length ? hand.length - 1 : null; dismissedDiscardKey = ""; document.getElementById("chiModal").style.display = "none";
     SFX.meld("吃牌！", players[playerId].name); scheduleRightStageReturn();
-    const discards = (roomState.discards || []).slice(0, -1);
-    const discardLog = (roomState.discardLog || []).slice(0, -1);
-    writeRoom(currentRoom, Object.assign({}, roomState, { players, discards, discardLog, turn: playerId, mustDiscard: true, lastDiscard: "", lastDiscardBy: "", passedClaims: {} }));
+    writeRoom(currentRoom, Object.assign({}, roomState, { players, discards: (roomState.discards || []).slice(0, -1), discardLog: (roomState.discardLog || []).slice(0, -1), turn: playerId, mustDiscard: true, lastDiscard: "", lastDiscardBy: "", passedClaims: {} }));
   }
   function openChiChooser(lastT, combos) {
     document.getElementById("chiHint").textContent = `上家打出「${lastT}」，可拆出 ${combos.length} 種順子：`;
@@ -1105,8 +1071,7 @@ input, select {
     const kind = m[0], body = m.slice(1);
     if (kind === "碰") return [body, body, body];
     if (kind === "槓") return [body, body, body, body];
-    const parts = body.match(/(\d[萬筒條]|[東南西北中發白])/g);
-    return parts || [body];
+    return body.match(/(\d[萬筒條]|[東南西北中發白])/g) || [body];
   }
 
   function renderOppHand3D(container, entry, orient) {
@@ -1115,17 +1080,9 @@ input, select {
     const count = Math.min(16, Math.max(0, (p?.hand || []).length));
     for (let i = 0; i < count; i++) {
       const b = document.createElement("span");
-      if (orient === "north") {
-        b.className = "opp-tile-n";
-      } else if (orient === "west") {
-        b.className = "opp-tile-side-l";
-        const ratio = 0.84 + (i / Math.max(1, count - 1)) * 0.22;
-        b.style.transform = `scale(${ratio.toFixed(3)}) translateX(${((1 - ratio) * 14).toFixed(1)}px)`;
-      } else {
-        b.className = "opp-tile-side-r";
-        const ratio = 0.84 + (i / Math.max(1, count - 1)) * 0.22;
-        b.style.transform = `scale(${ratio.toFixed(3)}) translateX(${(-(1 - ratio) * 14).toFixed(1)}px)`;
-      }
+      if (orient === "north") b.className = "opp-tile-n";
+      else if (orient === "west") b.className = "opp-tile-side-l";
+      else b.className = "opp-tile-side-r";
       container.appendChild(b);
     }
   }
@@ -1154,23 +1111,6 @@ input, select {
   }
   function startRoomSync(code) {
     stopRoomSync();
-    if ("EventSource" in window) {
-      try {
-        const es = new EventSource(`${DB_URL}/rooms/${code}.json`); roomStream = es;
-        es.addEventListener("put", ev => {
-          try {
-            const payload = JSON.parse(ev.data || "{}");
-            if (payload.path === "/" && payload.data) applyRemoteState(payload.data);
-            else if (payload.path && roomState) {
-              const copy = JSON.parse(JSON.stringify(roomState)), parts = payload.path.split("/").filter(Boolean);
-              let ref = copy; for (let i = 0; i < parts.length - 1; i++) { ref[parts[i]] = ref[parts[i]] || {}; ref = ref[parts[i]]; }
-              if (parts.length) { ref[parts[parts.length - 1]] = payload.data; applyRemoteState(copy); }
-            }
-          } catch (_) {}
-        });
-        es.onerror = () => setSyncBadge("offline", "輪詢同步");
-      } catch (_) {}
-    }
     pollTimer = setInterval(async () => { if (!currentRoom) return; try { const remote = await fetchFirebaseRoom(currentRoom); if (remote) applyRemoteState(remote); } catch (_) {} }, 2200);
   }
   function stopRoomSync() { if (roomStream) { try { roomStream.close(); } catch (_) {} roomStream = null; } if (pollTimer) { clearInterval(pollTimer); pollTimer = null; } }
@@ -1216,23 +1156,17 @@ input, select {
   }
 
   function renderRevealBoard(players, order, winnerId, winTile) {
-    const wrap = document.getElementById("revealBoard");
-    wrap.innerHTML = "";
+    const wrap = document.getElementById("revealBoard"); wrap.innerHTML = "";
     order.forEach((pid, idx) => {
       const p = players[pid]; if (!p) return;
-      const isWin = pid === winnerId;
-      const box = document.createElement("div");
+      const isWin = pid === winnerId, box = document.createElement("div");
       box.className = "reveal-player" + (isWin ? " winner" : "");
-      const head = document.createElement("div");
-      head.className = "reveal-head";
-      head.innerHTML = `<span>${SEAT_WINDS[idx] || ""}風・${p.name}${isWin ? " ★ 胡牌" : ""}</span><span>花:${(p.flowers||[]).join("") || "無"}・${p.score || 0}元</span>`;
-      const tiles = document.createElement("div");
-      tiles.className = "reveal-tiles";
+      box.innerHTML = `<div class="reveal-head"><span>${SEAT_WINDS[idx] || ""}風・${p.name}${isWin ? " ★ 胡牌" : ""}</span><span>花:${(p.flowers||[]).join("") || "無"}・${p.score || 0}元</span></div>`;
+      const tiles = document.createElement("div"); tiles.className = "reveal-tiles";
       (p.melds || []).forEach(m => meldToTiles(m).forEach(mt => tiles.appendChild(createTileEl(mt, "meld-tile"))));
       sortHand(p.hand || []).forEach(t => tiles.appendChild(createTileEl(t, "")));
       if (isWin && winTile) tiles.appendChild(createTileEl(winTile, "win-tile"));
-      box.append(head, tiles);
-      wrap.appendChild(box);
+      box.appendChild(tiles); wrap.appendChild(box);
     });
   }
 
@@ -1248,13 +1182,10 @@ input, select {
       if (nextDealer === roundStartDealer) { const wIdx = WIND_CYCLE.indexOf(wind); wind = wIdx >= 0 && wIdx < WIND_CYCLE.length - 1 ? WIND_CYCLE[wIdx + 1] : WIND_CYCLE[0]; }
       statusMsg = `換 ${players[nextDealer]?.name || "下家"} 坐莊（${wind}），按「抓位開局」開始下一局`;
     }
-    const deck = buildDeck();
-    const cleared = JSON.parse(JSON.stringify(players));
+    const deck = buildDeck(), cleared = JSON.parse(JSON.stringify(players));
     order.forEach(pid => { cleared[pid].hand = []; cleared[pid].flowers = []; cleared[pid].melds = []; cleared[pid].isTing = false; });
     roomState = Object.assign({}, baseState, { turnSeconds, wind, dealer: nextDealer, roundStartDealer, streak: nextStreak, seatOrder: order, deck, discards: [], discardLog: [], lastDiscard: "", lastDiscardBy: "", passedClaims: {}, turn: nextDealer, mustDiscard: false, drawGameShown: false, players: cleared });
-    saveLocalRoom(currentRoom, roomState);
-    pushFirebaseRoom(currentRoom, roomState);
-    renderRoom(roomState);
+    saveLocalRoom(currentRoom, roomState); pushFirebaseRoom(currentRoom, roomState); renderRoom(roomState);
     renderRevealBoard(players, order, winnerId, type === "win" ? baseState.lastDiscard : "");
     document.getElementById("settleTitle").textContent = type === "drawGame" ? "流局・四家全攤牌" : (type === "zimo" ? "自摸胡牌・四家全攤牌" : "放槍胡牌・四家全攤牌");
     document.getElementById("settleDetail").textContent = statusMsg;
@@ -1322,26 +1253,10 @@ input, select {
     if (ids.length === 4 && hasDealtCards && (s.deck || []).length === 0 && !s.drawGameShown) { s.drawGameShown = true; saveLocalRoom(code, s); SFX.drawGame(s.players[s.dealer]?.name); openDrawGameModal(); return; }
     const priHuId = getPriorityHuPlayer(s);
     if (priHuId && s.players[priHuId]?.isAI && s.lastDiscard && s.lastDiscardBy && s.lastDiscardBy !== priHuId) { aiTimer = setTimeout(() => { if (!roomState || getPriorityHuPlayer(roomState) !== priHuId) return; executeWinClaim(priHuId); }, 900); return; }
-    if (priHuId && !s.players[priHuId]?.isAI && s.lastDiscard && s.lastDiscardBy && s.lastDiscardBy !== priHuId) { document.getElementById("turnLabel").textContent = "截胡"; return; }
-    const priPongId = getPriorityPongKongCandidates(s).find(id => s.players[id]?.isAI);
-    if (priPongId && s.lastDiscard && s.lastDiscardBy && s.lastDiscardBy !== priPongId && s.turn !== priPongId) {
-      if (!getPriorityPongKongCandidates(s).some(id => !s.players[id]?.isAI) && Math.random() < 0.35) {
-        aiTimer = setTimeout(() => {
-          if (!roomState || !roomState.lastDiscard) return;
-          const players = JSON.parse(JSON.stringify(roomState.players || {})), lastT = roomState.lastDiscard, p = players[priPongId];
-          if (!p || (p.hand || []).filter(t => t === lastT).length < 2) return;
-          let rm = 0; p.hand = p.hand.filter(t => (t === lastT && rm < 2) ? (rm++, false) : true);
-          p.melds = (p.melds || []).concat(["碰" + lastT]); SFX.meld("碰！", p.name);
-          writeRoom(code, Object.assign({}, roomState, { players, discards: (roomState.discards || []).slice(0, -1), discardLog: (roomState.discardLog || []).slice(0, -1), turn: priPongId, mustDiscard: true, lastDiscard: "", lastDiscardBy: "", passedClaims: {} }));
-        }, 1200);
-        return;
-      }
-    }
     const tp = s.players && s.players[s.turn];
     if (tp && tp.isAI && (tp.hand || []).length) {
       let sec = limitSec;
-      const tIdx = ids.indexOf(s.turn);
-      const tWind = tIdx >= 0 ? SEAT_WINDS[tIdx] : "";
+      const tIdx = ids.indexOf(s.turn), tWind = tIdx >= 0 ? SEAT_WINDS[tIdx] : "";
       const updateSec = () => {
         const el = document.getElementById("turnLabel"), tb = document.getElementById("timerBox");
         if (el) el.textContent = `${tWind}${tp.name}`;
@@ -1393,13 +1308,11 @@ input, select {
     const frag = document.createDocumentFragment();
     if (!entry) {
       const card = document.createElement("div"); card.className = "pig-frame-card";
-      card.innerHTML = `<span class="wind-pill">${windChar || "空位"}</span><div class="pig-card-name">等待加入</div><div class="pig-card-money">0 元</div>`;
+      card.innerHTML = `<span class="wind-pill">${windChar || "空位"}</span>${pigSvgs[0]}<div class="pig-card-name">等待加入</div><div class="pig-card-money">0 元</div>`;
       frag.appendChild(card); return frag;
     }
     const [pid, p] = entry;
-    const isDealer = pid === dealerId;
-    const isTurn = pid === turnId;
-    const streak = Number(roomState?.streak || 0);
+    const isDealer = pid === dealerId, isTurn = pid === turnId, streak = Number(roomState?.streak || 0);
     const card = document.createElement("div");
     card.className = "pig-frame-card" + (isTurn ? " turn" : "");
     const pigArt = pigSvgs[Number(p.pigIdx || 0)] || pigSvgs[0];
@@ -1458,26 +1371,19 @@ input, select {
     renderOppHand3D(document.getElementById("oppHandWest"), s3, "west");
     renderOppHand3D(document.getElementById("oppHandEast"), s1, "east");
 
-    const turnIdx = order.indexOf(data.turn);
-    const turnWindChar = turnIdx >= 0 ? SEAT_WINDS[(turnIdx - myIdx + 4) % 4] : "";
+    const turnIdx = order.indexOf(data.turn), turnWindChar = turnIdx >= 0 ? SEAT_WINDS[(turnIdx - myIdx + 4) % 4] : "";
     document.querySelectorAll(".compass-square .wind-n, .compass-square .wind-s, .compass-square .wind-w, .compass-square .wind-e")
       .forEach(el => el.classList.toggle("wind-active", el.textContent.trim() === turnWindChar));
 
     const tp = data.players && data.players[data.turn];
-    if (tp) {
+    if (tp && !tp.isAI) {
       const tWind = turnIdx >= 0 ? SEAT_WINDS[turnIdx] : "";
-      if (!tp.isAI) {
-        document.getElementById("turnLabel").textContent = `${tWind}MY`;
-        document.getElementById("timerBox").textContent = String(turnSeconds).padStart(2, "0");
-      }
+      document.getElementById("turnLabel").textContent = `${tWind}MY`;
+      document.getElementById("timerBox").textContent = String(turnSeconds).padStart(2, "0");
     }
 
     const seaSouth = document.getElementById("seaSouth"), seaEast = document.getElementById("seaEast"), seaNorth = document.getElementById("seaNorth"), seaWest = document.getElementById("seaWest");
     seaSouth.innerHTML = ""; seaEast.innerHTML = ""; seaNorth.innerHTML = ""; seaWest.innerHTML = "";
-    seaSouth.classList.toggle("turn-sea", Boolean(s0 && s0[0] === data.turn));
-    seaEast.classList.toggle("turn-sea",  Boolean(s1 && s1[0] === data.turn));
-    seaNorth.classList.toggle("turn-sea", Boolean(s2 && s2[0] === data.turn));
-    seaWest.classList.toggle("turn-sea",  Boolean(s3 && s3[0] === data.turn));
     const log = Array.isArray(data.discardLog) && data.discardLog.length ? data.discardLog : (data.discards || []).map((t, idx) => ({ by: order[idx % Math.max(1, order.length)] || playerId, tile: t }));
     log.slice(-64).forEach(item => {
       const targetEl = item.by === s0?.[0] ? seaSouth : item.by === s1?.[0] ? seaEast : item.by === s2?.[0] ? seaNorth : seaWest;
@@ -1504,35 +1410,16 @@ input, select {
     document.getElementById("btnChi").disabled = !canChi;
     document.getElementById("btnPong").disabled = !canPong;
     document.getElementById("btnKong").disabled = !canKong;
-    document.getElementById("btnChi").classList.toggle("hot-chi", canChi);
-    document.getElementById("btnPong").classList.toggle("hot-pong", canPong);
-    document.getElementById("btnKong").classList.toggle("hot-pong", canKong);
     document.getElementById("btnTing").disabled = !tingReady;
-    document.getElementById("btnTing").classList.toggle("hot-ting", Boolean(me && !me.isTing && tingReady));
     document.getElementById("btnHu").disabled = !canMyHu;
-    document.getElementById("btnHu").classList.toggle("hot-hu", canMyHu);
     document.getElementById("btnCancelMeld").disabled = !hasMeldPrompt && !blockedByEarlierHu;
-    document.getElementById("btnCancelMeld").classList.toggle("hot-cancel", hasMeldPrompt);
 
-    const frontGroup = document.getElementById("frontGroup");
-    frontGroup.innerHTML = "";
+    const frontGroup = document.getElementById("frontGroup"); frontGroup.innerHTML = "";
     if (melds.length || fl.length) {
       frontGroup.style.display = "flex";
       melds.forEach(m => meldToTiles(m).forEach(mt => frontGroup.appendChild(createTileEl(mt, "meld-tile"))));
-      if (fl.length) {
-        const fb = document.createElement("span"); fb.className = "flower-badge"; fb.textContent = "花:" + fl.join(""); frontGroup.appendChild(fb);
-      }
+      if (fl.length) { const fb = document.createElement("span"); fb.className = "flower-badge"; fb.textContent = "花:" + fl.join(""); frontGroup.appendChild(fb); }
     } else frontGroup.style.display = "none";
-
-    const alerts = [];
-    if (canMyHu) alerts.push(isZimo ? "可自摸" : "順位第一可截胡 " + huCheck.tile);
-    else if (blockedByEarlierHu) alerts.push("等待 " + (data.players[priHuId]?.name || "順位者") + " 截胡");
-    if (canChi) alerts.push("可吃上家 " + lastT);
-    if (canPong) alerts.push("可碰 " + lastT);
-    if (canKong) alerts.push("可槓 " + lastT);
-    const strip = document.getElementById("alertStrip");
-    if (alerts.length) { strip.classList.add("show"); document.getElementById("alertText").textContent = alerts.join(" / "); }
-    else strip.classList.remove("show");
 
     const handEl = document.getElementById("hand"); handEl.innerHTML = ""; let dragFrom = null, dragMoved = false;
     hand.forEach((t, idx) => {
@@ -1553,19 +1440,16 @@ input, select {
   }
 
   function rollSeatGrab() {
-    if (!roomState) return;
-    if (isRoundInProgress(roomState)) { alert("牌局尚未結束，不能重新開局！請先完成胡牌或流局結算。"); return; }
-    stopAITimers(); const ids = Object.keys(roomState.players || {}); if (ids.length < 2) { alert("請先按「補滿AI」再抓位開局！"); return; }
+    if (!roomState || isRoundInProgress(roomState)) return alert("牌局尚未結束，不能重新開局！");
+    stopAITimers(); const ids = Object.keys(roomState.players || {}); if (ids.length < 2) return alert("請先按「補滿AI」再抓位開局！");
     SFX.dice(); const baseOrder = (roomState.seatOrder && roomState.seatOrder.length === ids.length) ? roomState.seatOrder.slice() : ids.slice();
     let ordered = baseOrder;
     if (roomState.dealer && baseOrder.includes(roomState.dealer)) { const dIdx = baseOrder.indexOf(roomState.dealer); ordered = baseOrder.slice(dIdx).concat(baseOrder.slice(0, dIdx)); }
-    else { for (let i = ordered.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [ordered[i], ordered[j]] = [ordered[j], ordered[i]]; } }
     pendingSeatOrder = ordered; pendingDealer = ordered[0]; if (!roomState.roundStartDealer) roomState.roundStartDealer = pendingDealer;
     const d1 = 1 + Math.floor(Math.random() * 6), d2 = 1 + Math.floor(Math.random() * 6), faces = ["","⚀","⚁","⚂","⚃","⚄","⚅"], st = Number(roomState.streak || 0);
     document.getElementById("diceDisplay").textContent = `${faces[d1]} ${faces[d2]}（${d1+d2}點）`;
     document.getElementById("seatResultBox").textContent = ordered.map((id, i) => `${SEAT_WINDS[i]}風位：${roomState.players[id].name}${i===0?`（莊家${st>0?`・連${st}拉${st}`:""}）`:""}`).join("\n");
     document.getElementById("seatDiceModal").style.display = "flex";
-    speakByName(`擲出${d1+d2}點，${roomState.players[pendingDealer].name}坐莊囉！`, roomState.players[pendingDealer].name);
   }
   document.getElementById("btnReRollSeat").onclick = () => {
     if (!roomState || isRoundInProgress(roomState)) return;
@@ -1579,18 +1463,16 @@ input, select {
     stopAITimers(); selectedTileIdx = null; stagedRightIdx = null; isDiscarding = false; dismissedDiscardKey = "";
     const deck = buildDeck(), players = JSON.parse(JSON.stringify(roomState.players || {})), dealer = pendingDealer || pendingSeatOrder[0];
     pendingSeatOrder.forEach(pid => { players[pid].hand = []; players[pid].flowers = []; players[pid].melds = []; players[pid].isTing = false; });
-    let round = 0; speakByName("開始抓牌囉！", players[dealer]?.name);
+    let round = 0;
     const drawStep = () => {
       if (round < 4) {
         SFX.draw(); pendingSeatOrder.forEach(pid => { for (let k = 0; k < 4; k++) { const t = deck.shift(); if (t) players[pid].hand.push(t); } });
         roomState = Object.assign({}, roomState, { turnSeconds, deck, players, dealer, roundStartDealer: roomState.roundStartDealer || dealer, seatOrder: pendingSeatOrder, discards: [], discardLog: [], lastDiscard: "", lastDiscardBy: "", passedClaims: {}, turn: dealer, mustDiscard: false, drawGameShown: false });
-        saveLocalRoom(currentRoom, roomState); renderRoom(roomState); document.getElementById("turnLabel").textContent = `抓${round+1}`; round++; dealTimer = setTimeout(drawStep, 300);
+        saveLocalRoom(currentRoom, roomState); renderRoom(roomState); round++; dealTimer = setTimeout(drawStep, 300);
       } else {
         const extra = deck.shift(); if (extra) players[dealer].hand.push(extra);
-        let totalFlowers = 0, guard = 0;
-        while (guard++ < 16) { let rf = 0; pendingSeatOrder.forEach(pid => { rf += replaceFlowersInHand(deck, players[pid]); }); totalFlowers += rf; if (rf === 0 || deck.length === 0) break; }
+        let guard = 0; while (guard++ < 16) { let rf = 0; pendingSeatOrder.forEach(pid => { rf += replaceFlowersInHand(deck, players[pid]); }); if (rf === 0 || deck.length === 0) break; }
         pendingSeatOrder.forEach(pid => { players[pid].hand = sortHand(players[pid].hand); });
-        if (totalFlowers > 0) SFX.flower(players[dealer]?.name); else SFX.draw();
         writeRoom(currentRoom, Object.assign({}, roomState, { turnSeconds, deck, players, dealer, roundStartDealer: roomState.roundStartDealer || dealer, seatOrder: pendingSeatOrder, discards: [], discardLog: [], lastDiscard: "", lastDiscardBy: "", passedClaims: {}, turn: dealer, mustDiscard: true, drawGameShown: false }));
       }
     };
@@ -1601,7 +1483,6 @@ input, select {
     const st = Number(roomState?.streak || 0);
     renderRevealBoard(roomState?.players || {}, getSeatOrder(roomState), "", "");
     document.getElementById("settleTitle").textContent = "流局・四家全攤牌"; document.getElementById("settleDetail").textContent = `本局無人胡牌，依台灣16張麻將規矩莊家連莊（下一局連${st+1}拉${st+1}）。`;
-    document.getElementById("selType").value = "drawGame"; document.getElementById("loserWrap").style.display = "none"; document.getElementById("inpTai").value = 0; document.getElementById("settlePreview").textContent = "流局不扣分";
     document.getElementById("settleModal").style.display = "flex";
   }
   function updatePreview() {
@@ -1614,18 +1495,14 @@ input, select {
   function enter(code) {
     currentRoom = code; document.getElementById("lobby").style.display = "none"; document.getElementById("game").style.display = "flex";
     const s = loadLocalRoom(code);
-    if (s) {
-      if (s.turnSeconds) { turnSeconds = clampTurnSeconds(s.turnSeconds); updateTurnTimeButtonLabel(); }
-      roomState = s; renderRoom(s);
-    }
+    if (s) { if (s.turnSeconds) { turnSeconds = clampTurnSeconds(s.turnSeconds); updateTurnTimeButtonLabel(); } roomState = s; renderRoom(s); }
     startRoomSync(code);
   }
 
   document.getElementById("btnCreateRoom").onclick = () => {
     SFX.click();
     const name = document.getElementById("inpName").value.trim() || pigNames[selectedPigIdx] || "甜美豬", code = Math.random().toString(36).slice(2, 8).toUpperCase();
-    turnSeconds = clampTurnSeconds(document.getElementById("selTurnSecLobby").value);
-    updateTurnTimeButtonLabel();
+    turnSeconds = clampTurnSeconds(document.getElementById("selTurnSecLobby").value); updateTurnTimeButtonLabel();
     const rateParts = (document.getElementById("selRateLobby").value || "50/20").split("/");
     const rate = { base: Number(rateParts[0]) || 50, perTai: Number(rateParts[1]) || 20 };
     const s = { rev: 1, updatedAt: Date.now(), turnSeconds, wind: "東風東局", dealer: playerId, roundStartDealer: playerId, streak: 0, seatOrder: [playerId], deck: buildDeck(), discards: [], discardLog: [], ledger: [], chats: [], passedClaims: {}, rate, turn: playerId, mustDiscard: false, drawGameShown: false, players: { [playerId]: { name, pigIdx: selectedPigIdx, avatar: pigSvgs[selectedPigIdx], hand: [], flowers: [], melds: [], score: 1540, isAI: false, isTing: false } } };
@@ -1647,27 +1524,17 @@ input, select {
 
   document.getElementById("btnTurnTime").onclick = () => {
     SFX.click();
-    const sel = document.getElementById("selTurnSecModal");
-    const inp = document.getElementById("inpTurnSecCustom");
-    sel.value = [5,10,15,20,30].includes(turnSeconds) ? String(turnSeconds) : "5";
-    inp.value = String(turnSeconds);
+    const sel = document.getElementById("selTurnSecModal"), inp = document.getElementById("inpTurnSecCustom");
+    sel.value = [5,10,15,20,30].includes(turnSeconds) ? String(turnSeconds) : "5"; inp.value = String(turnSeconds);
     document.getElementById("turnTimeModal").style.display = "flex";
   };
-  document.getElementById("selTurnSecModal").onchange = e => {
-    document.getElementById("inpTurnSecCustom").value = e.target.value;
-  };
+  document.getElementById("selTurnSecModal").onchange = e => { document.getElementById("inpTurnSecCustom").value = e.target.value; };
   document.getElementById("btnSaveTurnTime").onclick = () => {
-    const val = clampTurnSeconds(document.getElementById("inpTurnSecCustom").value);
-    turnSeconds = val;
-    updateTurnTimeButtonLabel();
-    document.getElementById("turnTimeModal").style.display = "none";
-    SFX.click();
-    showChatBubble(`出牌時間已設為 ${val} 秒`);
+    const val = clampTurnSeconds(document.getElementById("inpTurnSecCustom").value); turnSeconds = val; updateTurnTimeButtonLabel();
+    document.getElementById("turnTimeModal").style.display = "none"; SFX.click();
     if (roomState && currentRoom) writeRoom(currentRoom, Object.assign({}, roomState, { turnSeconds: val }));
   };
-  document.getElementById("btnCloseTurnTime").onclick = () => {
-    document.getElementById("turnTimeModal").style.display = "none";
-  };
+  document.getElementById("btnCloseTurnTime").onclick = () => { document.getElementById("turnTimeModal").style.display = "none"; };
 
   document.getElementById("btnDeal").onclick = rollSeatGrab;
   document.getElementById("btnChat").onclick = () => { SFX.click(); renderChatLog(); document.getElementById("chatModal").style.display = "flex"; };
