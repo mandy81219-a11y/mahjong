@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<title>雀你一個・奶茶豬台灣16張麻將 v3d32-full-tw16</title>
+<title>雀你一個・明星三缺一豬豬版 v3d34-star31-pig</title>
 <style>
 :root {
   --bg: #362218;
@@ -21,11 +21,11 @@
   --turn-blue: #38BDF8;
   --turn-blue-deep: #0284C7;
   --mj-face: #FFFDF9;
-  --mj-face-mid: #F3E6CE;
-  --mj-face-bot: #E2CFAF;
-  --mj-back: #537E45;
+  --mj-face-mid: #F4E8D2;
+  --mj-face-bot: #E3D1B2;
+  --mj-back: #4E7A40;
   --mj-back-top: #6B9A5A;
-  --mj-back-edge: #2C4723;
+  --mj-back-edge: #2B4622;
   --mj-side: #CBB99B;
   --mj-side-dark: #A59071;
   --mj-ink-blue: #22384A;
@@ -45,7 +45,10 @@ html, body {
   width: 100%; height: 100dvh; display: flex; align-items: center; justify-content: center;
   padding: max(12px, env(safe-area-inset-top)) 14px max(12px, env(safe-area-inset-bottom));
   overflow-y: auto;
-  background: radial-gradient(circle at 20% 15%, rgba(232,184,87,.22), transparent 42%), radial-gradient(circle at 50% 28%, #7E5439 0%, var(--bg) 72%);
+  background:
+    radial-gradient(circle at 20% 15%, rgba(232,184,87,.25), transparent 42%),
+    radial-gradient(circle at 80% 12%, rgba(224,125,82,.24), transparent 45%),
+    radial-gradient(circle at 50% 28%, #7E5439 0%, var(--bg) 72%);
 }
 .card {
   background: linear-gradient(180deg, #FFFDF8 0%, var(--bg-card) 100%);
@@ -89,7 +92,7 @@ input, select {
 /* 牌桌 */
 #game {
   display: none; position: fixed; inset: 0; width: 100vw; height: 100dvh; flex-direction: column; overflow: hidden;
-  background: radial-gradient(circle at 50% 15%, rgba(232,184,87,.15), transparent 45%), radial-gradient(ellipse at 50% 50%, #77533B 0%, #482F21 65%, #26160E 100%);
+  background: radial-gradient(circle at 50% 15%, rgba(232,184,87,.16), transparent 45%), radial-gradient(ellipse at 50% 50%, #77533B 0%, #482F21 65%, #26160E 100%);
 }
 body.pseudo-fullscreen #game { z-index: 900; }
 .topbar {
@@ -114,9 +117,7 @@ body.pseudo-fullscreen #game { z-index: 900; }
   display: flex; flex-direction: column; justify-content: space-between; overflow: hidden;
   padding: 10px 18px 8px;
 }
-.table-perspective {
-  position: absolute; inset: 14px 42px 118px; perspective: 1100px; pointer-events: none; z-index: 1;
-}
+.table-perspective { position: absolute; inset: 14px 42px 118px; perspective: 1100px; pointer-events: none; z-index: 1; }
 .felt-board {
   width: 100%; height: 100%; transform: rotateX(14deg); transform-origin: 50% 95%;
   background: radial-gradient(circle at 50% 42%, rgba(255,255,255,.55), transparent 58%), radial-gradient(circle at 50% 50%, #FBF5E8 0%, #EFE2C9 62%, #D9C3A0 100%);
@@ -144,17 +145,17 @@ body.pseudo-fullscreen #game { z-index: 900; }
   align-items: center; gap: 8px;
 }
 
-/* 左右家手牌：象牙白面朝內（向心）、綠背厚邊朝外 */
+/* 左右家手牌：白色面朝內（向心）、綠背厚邊朝外 */
 .opp-hand-side { display: flex; flex-direction: column; gap: 2px; align-items: center; justify-content: center; max-height: 94%; overflow: hidden; pointer-events: none; }
 .opp-tile-side-l {
   width: clamp(24px, 3.6vw, 40px); height: clamp(9px, 1.75dvh, 14px); border-radius: 3px;
-  background: linear-gradient(90deg, var(--mj-back-edge) 0%, var(--mj-back-top) 24%, var(--mj-face) 32%, var(--mj-face-mid) 88%, var(--mj-face-bot) 100%);
-  border: 0.6px solid rgba(138,112,82,.45); box-shadow: -1.5px 2px 0 var(--mj-back-edge), 1.5px 2.5px 5px rgba(0,0,0,.3);
+  background: linear-gradient(90deg, var(--mj-back-edge) 0%, var(--mj-back-top) 22%, var(--mj-face) 30%, var(--mj-face-mid) 88%, var(--mj-face-bot) 100%);
+  border: 0.6px solid rgba(138,112,82,.45); box-shadow: -1.5px 2px 0 var(--mj-back-edge), 1.5px 2.5px 5px rgba(0,0,0,.32);
 }
 .opp-tile-side-r {
   width: clamp(24px, 3.6vw, 40px); height: clamp(9px, 1.75dvh, 14px); border-radius: 3px;
-  background: linear-gradient(270deg, var(--mj-back-edge) 0%, var(--mj-back-top) 24%, var(--mj-face) 32%, var(--mj-face-mid) 88%, var(--mj-face-bot) 100%);
-  border: 0.6px solid rgba(138,112,82,.45); box-shadow: 1.5px 2px 0 var(--mj-back-edge), -1.5px 2.5px 5px rgba(0,0,0,.3);
+  background: linear-gradient(270deg, var(--mj-back-edge) 0%, var(--mj-back-top) 22%, var(--mj-face) 30%, var(--mj-face-mid) 88%, var(--mj-face-bot) 100%);
+  border: 0.6px solid rgba(138,112,82,.45); box-shadow: 1.5px 2px 0 var(--mj-back-edge), -1.5px 2.5px 5px rgba(0,0,0,.32);
 }
 
 .sea-matrix {
@@ -174,7 +175,6 @@ body.pseudo-fullscreen #game { z-index: 900; }
   align-items: center; justify-items: center; font-size: 11px; font-weight: 900;
 }
 .wind-n { grid-column: 2; grid-row: 1; } .wind-s { grid-column: 2; grid-row: 3; } .wind-w { grid-column: 1; grid-row: 2; } .wind-e { grid-column: 3; grid-row: 2; }
-.compass-square .wind-active { background: linear-gradient(180deg, #7DD3FC, var(--turn-blue-deep)); color: #FFFDF9; border-radius: 4px; padding: 0 3px; }
 .compass-core { grid-column: 2; grid-row: 2; width: 38px; height: 38px; background: #264737; border-radius: 7px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #FFF9EB; }
 .timer-led { font-family: monospace; font-size: 12px; font-weight: 900; color: #8AEBC0; }
 .core-sub { font-size: 7px; color: #BAE6FD; }
@@ -184,17 +184,24 @@ body.pseudo-fullscreen #game { z-index: 900; }
   background: rgba(255,251,240,.96); border: 1px solid #C8963E; border-radius: 999px;
   padding: 2px 11px; font-size: 9.5px; font-weight: 800; color: #7A4B1B; pointer-events: none;
 }
-.yaku-banner-pop {
-  display: none; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 35; pointer-events: none;
-  padding: 6px 24px; border-radius: 999px; background: linear-gradient(180deg, rgba(255,251,238,.97), rgba(246,214,152,.97));
-  border: 2px solid var(--gold); font-size: clamp(20px, 3.4vw, 34px); font-weight: 900; letter-spacing: 3px; color: #B85831;
+
+/* 明星三缺一：戲劇跳字特效 */
+.star-call-pop {
+  display: none; position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%) scale(0.7);
+  z-index: 40; pointer-events: none;
+  padding: 8px 28px; border-radius: 999px;
+  background: linear-gradient(180deg, #FFFDF4 0%, #FFE08A 55%, #E07D52 100%);
+  border: 3px solid #FFFDF9;
+  box-shadow: 0 12px 32px rgba(40,16,6,.55), 0 0 0 2.5px var(--accent-strong);
+  font-size: clamp(24px, 4.2vw, 42px); font-weight: 900; letter-spacing: 5px;
+  color: #4E1D0B; text-shadow: 0 2px 0 #FFFDF9;
 }
-.yaku-banner-pop.show { display: block; animation: bannerPop 1.8s ease forwards; }
-@keyframes bannerPop {
-  0% { opacity: 0; transform: translate(-50%, -42%) scale(.8); }
-  20% { opacity: 1; transform: translate(-50%, -50%) scale(1.05); }
-  80% { opacity: 1; }
-  100% { opacity: 0; transform: translate(-50%, -56%) scale(.96); }
+.star-call-pop.show { display: block; animation: starPop 1.35s cubic-bezier(.18,.89,.32,1.28) forwards; }
+@keyframes starPop {
+  0% { opacity: 0; transform: translate(-50%, -35%) scale(0.55) rotate(-6deg); }
+  22% { opacity: 1; transform: translate(-50%, -50%) scale(1.16) rotate(2deg); }
+  75% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+  100% { opacity: 0; transform: translate(-50%, -62%) scale(0.92); }
 }
 
 .corner-seat { position: absolute; z-index: 12; cursor: pointer; display: flex; flex-direction: column; align-items: center; }
@@ -224,7 +231,7 @@ body.pseudo-fullscreen #game { z-index: 900; }
 
 .toast-pill { display: none; position: absolute; top: 6px; left: 50%; transform: translateX(-50%); z-index: 30; background: rgba(255,249,235,.98); border: 1.5px solid var(--accent); color: var(--wood-dark); border-radius: 999px; padding: 1.5px 10px; font-size: 9.5px; font-weight: 900; align-items: center; gap: 5px; }
 .toast-pill.show { display: flex; }
-.chat-bubble { display: none; position: absolute; left: 50%; top: 28px; transform: translateX(-50%); z-index: 32; max-width: 220px; background: var(--bg-card); border: 1.5px solid var(--table-edge); border-radius: 10px; padding: 2px 9px; font-size: 9.5px; font-weight: 800; pointer-events: none; }
+.chat-bubble { display: none; position: absolute; left: 50%; top: 28px; transform: translateX(-50%); z-index: 32; max-width: 240px; background: var(--bg-card); border: 1.5px solid var(--table-edge); border-radius: 12px; padding: 2px 10px; font-size: 9.5px; font-weight: 800; pointer-events: none; box-shadow: 0 4px 12px rgba(0,0,0,.22); }
 .chat-bubble.show { display: block; }
 .center-spotlight { display: none; position: absolute; left: 50%; top: 26px; transform: translateX(-50%); z-index: 28; background: rgba(255,249,235,.98); border: 1.5px solid var(--accent); border-radius: 10px; padding: 2px 8px; flex-direction: row; align-items: center; gap: 5px; pointer-events: none; }
 .center-spotlight.show { display: flex; }
@@ -248,7 +255,6 @@ body.pseudo-fullscreen #game { z-index: 900; }
 .hand { width: 100%; display: flex; flex-wrap: nowrap; align-items: flex-end; justify-content: center; gap: clamp(1.5px, 0.3vw, 4px); overflow-x: auto; padding: 2px 6px 5px; }
 .hand-staged-right { margin-left: 8px !important; transform: translateY(-6px); outline: 1.5px solid var(--gold); }
 
-/* 直立陶瓷麻將牌 */
 .mj-tile {
   position: relative; flex: 0 1 auto;
   width: clamp(30px, 4.2vw, 52px); height: clamp(42px, 11.8dvh, 72px); border-radius: 6px;
@@ -260,11 +266,7 @@ body.pseudo-fullscreen #game { z-index: 900; }
 .mj-tile > svg { width: 100%; height: 100%; padding: 2px; display: block; pointer-events: none; }
 .mj-tile.selected { transform: translateY(-8px); border-color: var(--accent); box-shadow: inset 0 1.5px 0 #fff, 0 3px 0 var(--mj-side), 0 6px 0 var(--accent-strong), 0 15px 22px rgba(184,88,49,.45); }
 .mj-tile.drag-over { outline: 1.5px solid var(--gold); transform: translateY(-5px); }
-.mj-tile.face-down {
-  background: linear-gradient(180deg, var(--mj-back-top), var(--mj-back) 65%, var(--mj-back-edge));
-  border-color: var(--mj-back-edge);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 4px 0 var(--mj-back-edge), 0 7px 0 var(--mj-side-dark);
-}
+.mj-tile.face-down { background: linear-gradient(180deg, var(--mj-back-top), var(--mj-back) 65%, var(--mj-back-edge)); border-color: var(--mj-back-edge); }
 .mj-tile.face-down > svg { display: none; }
 .mj-tile.meld-tile { width: clamp(23px, 3vw, 37px); height: clamp(32px, 8.2dvh, 52px); border-radius: 4.5px; cursor: default; }
 .mj-tile.discard-tile { width: clamp(19px, 2.3vw, 28px); height: clamp(27px, 5.2dvh, 39px); border-radius: 3.5px; cursor: default; touch-action: auto; }
@@ -274,7 +276,6 @@ body.pseudo-fullscreen #game { z-index: 900; }
 .sea-east .mj-tile.discard-tile { width: clamp(27px, 3.3vw, 39px); height: clamp(19px, 3.5dvh, 28px); }
 .sea-east .mj-tile.discard-tile > svg { transform: rotate(-90deg); }
 
-/* 手機直向：單列操作 + 雙排整齊直立手牌（無多餘位移） */
 @media (max-width: 760px) and (orientation: portrait) {
   .top-center-plaque { display: none; }
   .arena { padding: 8px 10px 6px; }
@@ -330,7 +331,7 @@ body.pseudo-fullscreen #game { z-index: 900; }
   <div class="celebrate-card">
     <div id="celebratePig"></div>
     <div id="celebrateTitle" style="font-size:20px;font-weight:900;">胡牌慶祝！</div>
-    <div id="celebrateSub" style="font-size:12px;font-weight:800;color:#B85831;">焦糖星光加持・奶茶豬大吉</div>
+    <div id="celebrateSub" style="font-size:12px;font-weight:800;color:#B85831;">明星三缺一豬豬版・大吉大利</div>
   </div>
 </div>
 
@@ -338,10 +339,10 @@ body.pseudo-fullscreen #game { z-index: 900; }
   <div class="card">
     <div class="lobby-head">
       <div>
-        <h1>雀你一個・奶茶豬台灣16張麻將</h1>
-        <div class="subtitle">真實牌桌白面朝內・完整台灣16張規則・立體Q版萌豬（v3d32-full-tw16）</div>
+        <h1>雀你一個・明星三缺一豬豬版</h1>
+        <div class="subtitle">戲劇跳字・豬豬嗆聲語音・台灣16張麻將（v3d34-star31-pig）</div>
       </div>
-      <span class="status-pill">單一規則引擎・無重複</span>
+      <span class="status-pill">明星三缺一風格</span>
     </div>
     <div class="field"><label for="inpName">暱稱</label><input id="inpName" type="text" maxlength="10" placeholder="例如：布丁豬" /></div>
     <div class="row-2 field">
@@ -349,122 +350,16 @@ body.pseudo-fullscreen #game { z-index: 900; }
       <div><label for="selRateLobby">底 / 臺</label><select id="selRateLobby"><option value="50/20" selected>底 50 / 臺 20</option><option value="100/50">底 100 / 臺 50</option><option value="300/100">底 300 / 臺 100</option></select></div>
     </div>
     <div class="field">
-      <label>立體 Q 版焦糖奶茶豬（8款萌系造型）</label>
+      <label>選擇豬豬明星（8款專屬語音＆台詞）</label>
       <div id="avatarGrid" class="avatar-grid">
-        <button type="button" class="avatar-btn active" data-pig="0" data-name="布丁豬">
-          <svg viewBox="0 0 120 120">
-            <defs>
-              <radialGradient id="qPig" cx="35%" cy="22%" r="76%"><stop offset="0%" stop-color="#FFF9F3"/><stop offset="55%" stop-color="#F6CEB2"/><stop offset="100%" stop-color="#DA9E76"/></radialGradient>
-              <radialGradient id="qSnout" cx="40%" cy="25%" r="75%"><stop offset="0%" stop-color="#FFF3E9"/><stop offset="100%" stop-color="#D99B72"/></radialGradient>
-              <linearGradient id="qCap" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFE18A"/><stop offset="100%" stop-color="#D89834"/></linearGradient>
-            </defs>
-            <ellipse cx="25" cy="41" rx="18" ry="15" transform="rotate(-24 25 41)" fill="url(#qPig)" stroke="#4A2E1F" stroke-width="3.2"/>
-            <ellipse cx="95" cy="41" rx="18" ry="15" transform="rotate(24 95 41)" fill="url(#qPig)" stroke="#4A2E1F" stroke-width="3.2"/>
-            <path d="M47 28 Q60 10 73 28 Q60 34 47 28 Z" fill="url(#qCap)" stroke="#4A2E1F" stroke-width="2.6"/>
-            <ellipse cx="60" cy="70" rx="46" ry="39" fill="url(#qPig)" stroke="#4A2E1F" stroke-width="3.2"/>
-            <ellipse cx="29" cy="72" rx="11" ry="7" fill="#F2987C" opacity="0.68"/><ellipse cx="91" cy="72" rx="11" ry="7" fill="#F2987C" opacity="0.68"/>
-            <circle cx="42" cy="59" r="7.5" fill="#3B2316"/><circle cx="39.5" cy="56" r="2.9" fill="#FFF"/>
-            <circle cx="78" cy="59" r="7.5" fill="#3B2316"/><circle cx="75.5" cy="56" r="2.9" fill="#FFF"/>
-            <ellipse cx="60" cy="76" rx="17.5" ry="12.5" fill="url(#qSnout)" stroke="#4A2E1F" stroke-width="2.7"/>
-            <circle cx="53.5" cy="76" r="3" fill="#4A2E1F"/><circle cx="66.5" cy="76" r="3" fill="#4A2E1F"/>
-            <path d="M51 89 Q60 99 69 89" fill="none" stroke="#4A2E1F" stroke-width="3" stroke-linecap="round"/>
-          </svg><span class="avatar-label">布丁豬</span>
-        </button>
-        <button type="button" class="avatar-btn" data-pig="1" data-name="珍珠豬">
-          <svg viewBox="0 0 120 120">
-            <ellipse cx="25" cy="41" rx="18" ry="15" transform="rotate(-24 25 41)" fill="url(#qPig)" stroke="#4A2E1F" stroke-width="3.2"/>
-            <ellipse cx="95" cy="41" rx="18" ry="15" transform="rotate(24 95 41)" fill="url(#qPig)" stroke="#4A2E1F" stroke-width="3.2"/>
-            <ellipse cx="60" cy="70" rx="46" ry="39" fill="url(#qPig)" stroke="#4A2E1F" stroke-width="3.2"/>
-            <ellipse cx="29" cy="72" rx="11" ry="7" fill="#F2987C" opacity="0.68"/><ellipse cx="91" cy="72" rx="11" ry="7" fill="#F2987C" opacity="0.68"/>
-            <circle cx="42" cy="59" r="8" fill="#3B2316"/><circle cx="39" cy="55.5" r="3.2" fill="#FFF"/>
-            <circle cx="78" cy="59" r="8" fill="#3B2316"/><circle cx="75" cy="55.5" r="3.2" fill="#FFF"/>
-            <ellipse cx="60" cy="76" rx="17.5" ry="12.5" fill="url(#qSnout)" stroke="#4A2E1F" stroke-width="2.7"/>
-            <circle cx="53.5" cy="76" r="3" fill="#4A2E1F"/><circle cx="66.5" cy="76" r="3" fill="#4A2E1F"/>
-            <circle cx="60" cy="92" r="5.5" fill="#E47A6C" stroke="#4A2E1F" stroke-width="2"/>
-          </svg><span class="avatar-label">珍珠豬</span>
-        </button>
-        <button type="button" class="avatar-btn" data-pig="2" data-name="拿鐵豬">
-          <svg viewBox="0 0 120 120">
-            <ellipse cx="25" cy="41" rx="18" ry="15" transform="rotate(-24 25 41)" fill="url(#qPig)" stroke="#4A2E1F" stroke-width="3.2"/>
-            <ellipse cx="95" cy="41" rx="18" ry="15" transform="rotate(24 95 41)" fill="url(#qPig)" stroke="#4A2E1F" stroke-width="3.2"/>
-            <ellipse cx="60" cy="70" rx="46" ry="39" fill="url(#qPig)" stroke="#4A2E1F" stroke-width="3.2"/>
-            <ellipse cx="29" cy="72" rx="11" ry="7" fill="#F2987C" opacity="0.68"/><ellipse cx="91" cy="72" rx="11" ry="7" fill="#F2987C" opacity="0.68"/>
-            <path d="M33 60 Q42 69 51 60" fill="none" stroke="#4A2E1F" stroke-width="3.8" stroke-linecap="round"/><path d="M69 60 Q78 69 87 60" fill="none" stroke="#4A2E1F" stroke-width="3.8" stroke-linecap="round"/>
-            <ellipse cx="60" cy="76" rx="17.5" ry="12.5" fill="url(#qSnout)" stroke="#4A2E1F" stroke-width="2.7"/>
-            <circle cx="53.5" cy="76" r="3" fill="#4A2E1F"/><circle cx="66.5" cy="76" r="3" fill="#4A2E1F"/>
-            <path d="M54 90 Q60 95 66 90" fill="none" stroke="#4A2E1F" stroke-width="2.6" stroke-linecap="round"/>
-            <text x="99" y="25" text-anchor="middle" font-size="16" font-weight="900" fill="#8C5A34">zZ</text>
-          </svg><span class="avatar-label">拿鐵豬</span>
-        </button>
-        <button type="button" class="avatar-btn" data-pig="3" data-name="焦糖豬">
-          <svg viewBox="0 0 120 120">
-            <g transform="rotate(-8 60 66)">
-              <ellipse cx="25" cy="41" rx="18" ry="15" transform="rotate(-24 25 41)" fill="url(#qPig)" stroke="#4A2E1F" stroke-width="3.2"/>
-              <ellipse cx="95" cy="41" rx="18" ry="15" transform="rotate(24 95 41)" fill="url(#qPig)" stroke="#4A2E1F" stroke-width="3.2"/>
-              <ellipse cx="60" cy="70" rx="46" ry="39" fill="url(#qPig)" stroke="#4A2E1F" stroke-width="3.2"/>
-              <ellipse cx="29" cy="72" rx="11" ry="7" fill="#F2987C" opacity="0.68"/><ellipse cx="91" cy="72" rx="11" ry="7" fill="#F2987C" opacity="0.68"/>
-              <circle cx="42" cy="59" r="7" fill="#3B2316"/><circle cx="39.5" cy="56" r="2.7" fill="#FFF"/>
-              <circle cx="78" cy="59" r="7" fill="#3B2316"/><circle cx="75.5" cy="56" r="2.7" fill="#FFF"/>
-              <ellipse cx="60" cy="76" rx="17.5" ry="12.5" fill="url(#qSnout)" stroke="#4A2E1F" stroke-width="2.7"/>
-              <circle cx="53.5" cy="76" r="3" fill="#4A2E1F"/><circle cx="66.5" cy="76" r="3" fill="#4A2E1F"/>
-              <path d="M53 89 Q60 97 67 89" fill="none" stroke="#4A2E1F" stroke-width="2.8" stroke-linecap="round"/>
-            </g>
-          </svg><span class="avatar-label">焦糖豬</span>
-        </button>
-        <button type="button" class="avatar-btn" data-pig="4" data-name="蜜桃豬">
-          <svg viewBox="0 0 120 120">
-            <ellipse cx="25" cy="41" rx="18" ry="15" transform="rotate(-24 25 41)" fill="url(#qPig)" stroke="#4A2E1F" stroke-width="3.2"/>
-            <ellipse cx="95" cy="41" rx="18" ry="15" transform="rotate(24 95 41)" fill="url(#qPig)" stroke="#4A2E1F" stroke-width="3.2"/>
-            <ellipse cx="60" cy="70" rx="46" ry="39" fill="url(#qPig)" stroke="#4A2E1F" stroke-width="3.2"/>
-            <ellipse cx="29" cy="72" rx="11.5" ry="7" fill="#F28B77" opacity="0.72"/><ellipse cx="91" cy="72" rx="11.5" ry="7" fill="#F28B77" opacity="0.72"/>
-            <circle cx="42" cy="59" r="7.2" fill="#3B2316"/><circle cx="39.5" cy="56" r="2.8" fill="#FFF"/>
-            <circle cx="78" cy="59" r="7.2" fill="#3B2316"/><circle cx="75.5" cy="56" r="2.8" fill="#FFF"/>
-            <ellipse cx="60" cy="76" rx="17.5" ry="12.5" fill="url(#qSnout)" stroke="#4A2E1F" stroke-width="2.7"/>
-            <circle cx="53.5" cy="76" r="3" fill="#4A2E1F"/><circle cx="66.5" cy="76" r="3" fill="#4A2E1F"/>
-            <path d="M52 89 Q60 98 68 89" fill="none" stroke="#4A2E1F" stroke-width="2.8" stroke-linecap="round"/>
-            <circle cx="96" cy="23" r="9.5" fill="#FF9A7B" stroke="#4A2E1F" stroke-width="2.2"/>
-          </svg><span class="avatar-label">蜜桃豬</span>
-        </button>
-        <button type="button" class="avatar-btn" data-pig="5" data-name="問號豬">
-          <svg viewBox="0 0 120 120">
-            <ellipse cx="25" cy="41" rx="18" ry="15" transform="rotate(-24 25 41)" fill="url(#qPig)" stroke="#4A2E1F" stroke-width="3.2"/>
-            <ellipse cx="95" cy="41" rx="18" ry="15" transform="rotate(24 95 41)" fill="url(#qPig)" stroke="#4A2E1F" stroke-width="3.2"/>
-            <ellipse cx="60" cy="70" rx="46" ry="39" fill="url(#qPig)" stroke="#4A2E1F" stroke-width="3.2"/>
-            <ellipse cx="29" cy="72" rx="11" ry="7" fill="#F2987C" opacity="0.68"/><ellipse cx="91" cy="72" rx="11" ry="7" fill="#F2987C" opacity="0.68"/>
-            <circle cx="42" cy="59" r="7.2" fill="#3B2316"/><circle cx="39.5" cy="56" r="2.8" fill="#FFF"/>
-            <circle cx="78" cy="59" r="7.2" fill="#3B2316"/><circle cx="75.5" cy="56" r="2.8" fill="#FFF"/>
-            <ellipse cx="60" cy="76" rx="17.5" ry="12.5" fill="url(#qSnout)" stroke="#4A2E1F" stroke-width="2.7"/>
-            <circle cx="53.5" cy="76" r="3" fill="#4A2E1F"/><circle cx="66.5" cy="76" r="3" fill="#4A2E1F"/>
-            <circle cx="60" cy="91" r="4.2" fill="#4A2E1F"/>
-            <text x="99" y="29" text-anchor="middle" font-size="23" font-weight="900" fill="#B85831">?</text>
-          </svg><span class="avatar-label">問號豬</span>
-        </button>
-        <button type="button" class="avatar-btn" data-pig="6" data-name="噓豬豬">
-          <svg viewBox="0 0 120 120">
-            <ellipse cx="25" cy="41" rx="18" ry="15" transform="rotate(-24 25 41)" fill="url(#qPig)" stroke="#4A2E1F" stroke-width="3.2"/>
-            <ellipse cx="95" cy="41" rx="18" ry="15" transform="rotate(24 95 41)" fill="url(#qPig)" stroke="#4A2E1F" stroke-width="3.2"/>
-            <ellipse cx="60" cy="70" rx="46" ry="39" fill="url(#qPig)" stroke="#4A2E1F" stroke-width="3.2"/>
-            <ellipse cx="29" cy="72" rx="11" ry="7" fill="#F2987C" opacity="0.68"/><ellipse cx="91" cy="72" rx="11" ry="7" fill="#F2987C" opacity="0.68"/>
-            <circle cx="42" cy="59" r="7" fill="#3B2316"/><circle cx="39.5" cy="56" r="2.7" fill="#FFF"/>
-            <circle cx="78" cy="59" r="7" fill="#3B2316"/><circle cx="75.5" cy="56" r="2.7" fill="#FFF"/>
-            <ellipse cx="60" cy="76" rx="17.5" ry="12.5" fill="url(#qSnout)" stroke="#4A2E1F" stroke-width="2.7"/>
-            <circle cx="53.5" cy="76" r="3" fill="#4A2E1F"/><circle cx="66.5" cy="76" r="3" fill="#4A2E1F"/>
-            <rect x="54.5" y="84" width="11" height="20" rx="5.5" fill="#FFF1E6" stroke="#4A2E1F" stroke-width="2.3"/>
-          </svg><span class="avatar-label">噓豬豬</span>
-        </button>
-        <button type="button" class="avatar-btn" data-pig="7" data-name="元寶豬">
-          <svg viewBox="0 0 120 120">
-            <ellipse cx="25" cy="41" rx="18" ry="15" transform="rotate(-24 25 41)" fill="url(#qPig)" stroke="#4A2E1F" stroke-width="3.2"/>
-            <ellipse cx="95" cy="41" rx="18" ry="15" transform="rotate(24 95 41)" fill="url(#qPig)" stroke="#4A2E1F" stroke-width="3.2"/>
-            <path d="M35 28 Q60 10 85 28 Q60 36 35 28 Z" fill="url(#qCap)" stroke="#4A2E1F" stroke-width="2.6"/>
-            <ellipse cx="60" cy="70" rx="46" ry="39" fill="url(#qPig)" stroke="#4A2E1F" stroke-width="3.2"/>
-            <ellipse cx="29" cy="72" rx="11" ry="7" fill="#F2987C" opacity="0.68"/><ellipse cx="91" cy="72" rx="11" ry="7" fill="#F2987C" opacity="0.68"/>
-            <path d="M34 61 Q42 53 50 61" fill="none" stroke="#4A2E1F" stroke-width="3.8" stroke-linecap="round"/><path d="M70 61 Q78 53 86 61" fill="none" stroke="#4A2E1F" stroke-width="3.8" stroke-linecap="round"/>
-            <ellipse cx="60" cy="76" rx="17.5" ry="12.5" fill="url(#qSnout)" stroke="#4A2E1F" stroke-width="2.7"/>
-            <circle cx="53.5" cy="76" r="3" fill="#4A2E1F"/><circle cx="66.5" cy="76" r="3" fill="#4A2E1F"/>
-            <path d="M51 89 Q60 99 69 89" fill="none" stroke="#4A2E1F" stroke-width="3" stroke-linecap="round"/>
-          </svg><span class="avatar-label">元寶豬</span>
-        </button>
+        <button type="button" class="avatar-btn active" data-pig="0" data-name="布丁豬"><svg viewBox="0 0 120 120"><ellipse cx="60" cy="68" rx="44" ry="37" fill="#F6CEB2" stroke="#4A2E1F" stroke-width="3"/><circle cx="42" cy="58" r="6.5" fill="#3B2316"/><circle cx="78" cy="58" r="6.5" fill="#3B2316"/><ellipse cx="60" cy="74" rx="16" ry="11" fill="#E3A57E" stroke="#4A2E1F" stroke-width="2.5"/></svg><span class="avatar-label">布丁豬</span></button>
+        <button type="button" class="avatar-btn" data-pig="1" data-name="珍珠豬"><svg viewBox="0 0 120 120"><ellipse cx="60" cy="68" rx="44" ry="37" fill="#F6CEB2" stroke="#4A2E1F" stroke-width="3"/><circle cx="42" cy="58" r="7" fill="#3B2316"/><ellipse cx="60" cy="74" rx="16" ry="11" fill="#E3A57E" stroke="#4A2E1F" stroke-width="2.5"/><circle cx="60" cy="90" r="5" fill="#E47A6C"/></svg><span class="avatar-label">珍珠豬</span></button>
+        <button type="button" class="avatar-btn" data-pig="2" data-name="拿鐵豬"><svg viewBox="0 0 120 120"><ellipse cx="60" cy="68" rx="44" ry="37" fill="#F6CEB2" stroke="#4A2E1F" stroke-width="3"/><path d="M34 59 Q42 67 50 59" fill="none" stroke="#4A2E1F" stroke-width="3.5"/><path d="M70 59 Q78 67 86 59" fill="none" stroke="#4A2E1F" stroke-width="3.5"/><ellipse cx="60" cy="74" rx="16" ry="11" fill="#E3A57E" stroke="#4A2E1F" stroke-width="2.5"/></svg><span class="avatar-label">拿鐵豬</span></button>
+        <button type="button" class="avatar-btn" data-pig="3" data-name="焦糖豬"><svg viewBox="0 0 120 120"><ellipse cx="60" cy="68" rx="44" ry="37" fill="#E6B48C" stroke="#4A2E1F" stroke-width="3"/><circle cx="42" cy="58" r="6.5" fill="#3B2316"/><circle cx="78" cy="58" r="6.5" fill="#3B2316"/><ellipse cx="60" cy="74" rx="16" ry="11" fill="#D59A72" stroke="#4A2E1F" stroke-width="2.5"/></svg><span class="avatar-label">焦糖豬</span></button>
+        <button type="button" class="avatar-btn" data-pig="4" data-name="蜜桃豬"><svg viewBox="0 0 120 120"><ellipse cx="60" cy="68" rx="44" ry="37" fill="#F8D2C0" stroke="#4A2E1F" stroke-width="3"/><ellipse cx="31" cy="71" rx="10" ry="6" fill="#F28B77" opacity=".7"/><ellipse cx="89" cy="71" rx="10" ry="6" fill="#F28B77" opacity=".7"/><ellipse cx="60" cy="74" rx="16" ry="11" fill="#E3A57E" stroke="#4A2E1F" stroke-width="2.5"/></svg><span class="avatar-label">蜜桃豬</span></button>
+        <button type="button" class="avatar-btn" data-pig="5" data-name="問號豬"><svg viewBox="0 0 120 120"><ellipse cx="60" cy="68" rx="44" ry="37" fill="#F6CEB2" stroke="#4A2E1F" stroke-width="3"/><text x="98" y="30" text-anchor="middle" font-size="22" font-weight="900" fill="#B85831">?</text><ellipse cx="60" cy="74" rx="16" ry="11" fill="#E3A57E" stroke="#4A2E1F" stroke-width="2.5"/></svg><span class="avatar-label">問號豬</span></button>
+        <button type="button" class="avatar-btn" data-pig="6" data-name="噓豬豬"><svg viewBox="0 0 120 120"><ellipse cx="60" cy="68" rx="44" ry="37" fill="#F6CEB2" stroke="#4A2E1F" stroke-width="3"/><rect x="55" y="83" width="10" height="18" rx="5" fill="#FFF1E6" stroke="#4A2E1F" stroke-width="2"/><ellipse cx="60" cy="74" rx="16" ry="11" fill="#E3A57E" stroke="#4A2E1F" stroke-width="2.5"/></svg><span class="avatar-label">噓豬豬</span></button>
+        <button type="button" class="avatar-btn" data-pig="7" data-name="元寶豬"><svg viewBox="0 0 120 120"><path d="M36 28 Q60 10 84 28 Z" fill="#F7CE7D" stroke="#4A2E1F" stroke-width="2.5"/><ellipse cx="60" cy="68" rx="44" ry="37" fill="#F6CEB2" stroke="#4A2E1F" stroke-width="3"/><ellipse cx="60" cy="74" rx="16" ry="11" fill="#E3A57E" stroke="#4A2E1F" stroke-width="2.5"/></svg><span class="avatar-label">元寶豬</span></button>
       </div>
     </div>
     <button id="btnCreateRoom" class="btn-primary">建立新房間（6碼房號）</button>
@@ -492,6 +387,7 @@ body.pseudo-fullscreen #game { z-index: 900; }
     <div class="top-actions">
       <button id="btnDeal" class="btn-primary">抓位開局</button>
       <button id="btnAddAI" class="btn-soft">補滿AI</button>
+      <button id="btnNudge" class="btn-soft">📣 催一下</button>
       <button id="btnTurnTime" class="btn-soft">⏱ 5s</button>
       <button id="btnSound" class="btn-soft">🔊 音效</button>
       <button id="btnChat" class="btn-soft">💬 聊天</button>
@@ -512,7 +408,7 @@ body.pseudo-fullscreen #game { z-index: 900; }
     <div id="alertStrip" class="toast-pill"><span id="alertText">提示</span><button id="btnDismissAlert" class="btn-soft">過水</button></div>
     <div id="chatBubble" class="chat-bubble"></div>
     <div id="centerSpotlight" class="center-spotlight"><div id="spotLabel" class="spot-label">出牌</div><div id="spotTile"></div></div>
-    <div id="yakuBannerPop" class="yaku-banner-pop">大三元</div>
+    <div id="starCallPop" class="star-call-pop">碰！</div>
 
     <div class="table-content">
       <div id="oppHandNorth" class="opp-hand-north"></div>
@@ -558,11 +454,11 @@ body.pseudo-fullscreen #game { z-index: 900; }
 <div id="turnTimeModal" class="modal-bg"><div class="modal"><h2>設置出牌時間</h2><div class="field"><label for="inpTurnSecCustom">秒數（3～60）</label><input id="inpTurnSecCustom" type="number" min="3" max="60" value="5" /></div><div style="display:flex;gap:8px;"><button id="btnSaveTurnTime" class="btn-primary">套用</button><button id="btnCloseTurnTime" class="btn-soft">取消</button></div></div></div>
 <div id="chiModal" class="modal-bg"><div class="modal"><h2>選擇吃牌組合（僅限上家）</h2><div id="chiHint" class="box"></div><div id="chiChoices"></div><button id="btnCloseChi" class="btn-soft" style="width:100%;">取消</button></div></div>
 <div id="playerDetailModal" class="modal-bg"><div class="modal"><h2 id="detailTitle">玩家細項</h2><div id="detailBody" class="box"></div><button id="btnCloseDetail" class="btn-primary">關閉</button></div></div>
-<div id="chatModal" class="modal-bg"><div class="modal"><h2>牌桌聊天</h2><div id="chatLog" class="chat-log"></div><div class="sticker-grid" id="stickerGrid"><button type="button" class="sticker-btn" data-s="🐷 催一下">🐷 催一下</button><button type="button" class="sticker-btn" data-s="🍵 喝奶茶">🍵 喝奶茶</button><button type="button" class="sticker-btn" data-s="🔥 聽牌囉">🔥 聽牌囉</button><button type="button" class="sticker-btn" data-s="👏 胡得好">👏 胡得好</button></div><div style="display:flex;gap:6px;"><input id="inpChat" type="text" maxlength="60" placeholder="輸入訊息..." /><button id="btnSendChat" class="btn-primary" style="width:auto;padding:0 14px;">送出</button></div><button id="btnCloseChat" class="btn-soft" style="width:100%;margin-top:8px;">關閉</button></div></div>
+<div id="chatModal" class="modal-bg"><div class="modal"><h2>明星三缺一・豬豬嗆聲</h2><div id="chatLog" class="chat-log"></div><div class="sticker-grid" id="stickerGrid"><button type="button" class="sticker-btn" data-s="🐷 快點啦！">🐷 快點啦！</button><button type="button" class="sticker-btn" data-s="🍵 喝口奶茶">🍵 喝口奶茶</button><button type="button" class="sticker-btn" data-s="🔥 聽牌囉！">🔥 聽牌囉！</button><button type="button" class="sticker-btn" data-s="👏 放槍啦！">👏 放槍啦！</button></div><div style="display:flex;gap:6px;"><input id="inpChat" type="text" maxlength="60" placeholder="輸入嗆聲..." /><button id="btnSendChat" class="btn-primary" style="width:auto;padding:0 14px;">送出</button></div><button id="btnCloseChat" class="btn-soft" style="width:100%;margin-top:8px;">關閉</button></div></div>
 <div id="seatDiceModal" class="modal-bg"><div class="modal" style="text-align:center;"><h2>開局抓位・擲骰抓牌</h2><div id="diceDisplay" class="dice-row">🎲 🎲</div><div id="seatResultBox" class="box" style="text-align:left;"></div><div style="display:flex;gap:8px;"><button id="btnReRollSeat" class="btn-soft">重抓位</button><button id="btnStartDealAfterSeat" class="btn-primary">開始抓牌＋補花！</button></div></div></div>
 <div id="settleModal" class="modal-bg"><div class="modal"><h2 id="settleTitle">本局結算・四家全攤牌</h2><div id="settleDetail" class="box"></div><div id="revealBoard" class="reveal-board"></div><button id="btnCloseSettle" class="btn-primary">關閉</button></div></div>
-<div id="taiModal" class="modal-bg"><div class="modal"><h2>台灣16張計分速查（完整版）</h2><div class="ref-row"><span>吃牌規則</span><strong>只限上家</strong></div><div class="ref-row"><span>胡牌順序</span><strong>逆時針順位優先</strong></div><div class="ref-row"><span>正花 / 花槓</span><strong>+1 / +2 台</strong></div><div class="ref-row"><span>八仙過海</span><strong>+8 台</strong></div><div class="ref-row"><span>門清 / 自摸</span><strong>+1 / +1 台</strong></div><div class="ref-row"><span>風牌 / 三元刻</span><strong>+1 台 / 刻</strong></div><div class="ref-row"><span>大三元</span><strong>+8 台</strong></div><div class="ref-row"><span>連莊 / 拉莊</span><strong>每連拉 +2 台</strong></div><button id="btnCloseTai" class="btn-primary" style="margin-top:10px;">知道了</button></div></div>
-<div id="ledgerModal" class="modal-bg"><div class="modal"><h2>分帳總表（最小轉帳）</h2><div id="ledgerSummary" class="box"></div><div id="ledgerTransfers" class="box"></div><div id="ledgerHistory" class="box"></div><button id="btnCloseLedger" class="btn-primary">關閉</button></div></div>
+<div id="taiModal" class="modal-bg"><div class="modal"><h2>台灣16張計分速查</h2><div class="ref-row"><span>吃牌規則</span><strong>只限上家</strong></div><div class="ref-row"><span>胡牌順序</span><strong>逆時針順位優先</strong></div><div class="ref-row"><span>花牌計分</span><strong>+1 台 / 張（八仙 +8）</strong></div><div class="ref-row"><span>自摸 / 門風</span><strong>+1 / +1 台</strong></div><div class="ref-row"><span>連莊 / 拉莊</span><strong>每連拉 +2 台</strong></div><button id="btnCloseTai" class="btn-primary" style="margin-top:10px;">知道了</button></div></div>
+<div id="ledgerModal" class="modal-bg"><div class="modal"><h2>分帳總表</h2><div id="ledgerSummary" class="box"></div><div id="ledgerHistory" class="box"></div><button id="btnCloseLedger" class="btn-primary">關閉</button></div></div>
 
 <script>
 (function () {
@@ -575,15 +471,9 @@ body.pseudo-fullscreen #game { z-index: 900; }
   let pseudoFull = false;
   const getFsEl = () => document.fullscreenElement || document.webkitFullscreenElement || null;
   const isFull = () => Boolean(getFsEl() || pseudoFull);
-  function syncFullscreenBtn() {
-    const active = isFull();
-    btnFull.textContent = active ? "⤢ 還原" : "⛶ 全螢幕";
-    btnFull.classList.toggle("is-fullscreen", active);
-  }
+  function syncFullscreenBtn() { const active = isFull(); btnFull.textContent = active ? "⤢ 還原" : "⛶ 全螢幕"; btnFull.classList.toggle("is-fullscreen", active); }
   btnFull.onclick = async () => {
-    const el = document.documentElement;
-    const req = el.requestFullscreen || el.webkitRequestFullscreen;
-    const exit = el.exitFullscreen || el.webkitExitFullscreen;
+    const el = document.documentElement, req = el.requestFullscreen || el.webkitRequestFullscreen, exit = el.exitFullscreen || el.webkitExitFullscreen;
     if (!isFull()) { pseudoFull = true; document.body.classList.add("pseudo-fullscreen"); if (req) { try { await req.call(el); } catch (_) {} } }
     else { pseudoFull = false; document.body.classList.remove("pseudo-fullscreen"); if (getFsEl() && exit) { try { await exit.call(document); } catch (_) {} } }
     syncFullscreenBtn();
@@ -608,32 +498,42 @@ body.pseudo-fullscreen #game { z-index: 900; }
     click: () => playTone(760, .04, "sine", .08, 0),
     draw: () => playTone(580, .05, "triangle", .1, 0),
     discard: () => playTone(320, .07, "triangle", .14, 0),
-    meld: () => playTone(920, .12, "sine", .12, 0),
+    meld: () => { playTone(840, .09, "square", .08, 0); playTone(1140, .14, "triangle", .12, .06); },
     hu: () => { playTone(700, .1, "triangle", .14, 0); playTone(1120, .22, "sine", .16, .12); }
+  };
+  const PIG_LINES = {
+    chi: ["吃下來！", "順子到手！", "這張我吃定了！"],
+    pong: ["碰碰碰！", "攔胡攔下來！", "這張借我碰！"],
+    kong: ["槓上開花！", "開槓囉！", "再補一張！"],
+    ting: ["聽牌囉！別放槍！", "我聽了喔！"],
+    hu: ["胡牌啦！請付錢！", "雀你一個！"],
+    nudge: ["快點啦，奶茶都要涼了！", "喂～輪到你囉！"]
   };
   const VOICE_PROFILES = [{ pitch:1.48,rate:1.18 },{ pitch:1.56,rate:1.24 },{ pitch:1.25,rate:1.05 },{ pitch:1.38,rate:1.16 },{ pitch:1.62,rate:1.28 },{ pitch:1.32,rate:1.12 },{ pitch:1.42,rate:1.08 },{ pitch:1.18,rate:1.02 }];
   function speakByName(text, pigIdx) {
     if (!soundEnabled || !("speechSynthesis" in window)) return;
-    try {
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text); u.lang = "zh-TW";
-      const vp = VOICE_PROFILES[Number(pigIdx || 0) % VOICE_PROFILES.length];
-      u.pitch = vp.pitch; u.rate = vp.rate; window.speechSynthesis.speak(u);
-    } catch (_) {}
+    try { window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = "zh-TW"; const vp = VOICE_PROFILES[Number(pigIdx || 0) % VOICE_PROFILES.length]; u.pitch = vp.pitch; u.rate = vp.rate; window.speechSynthesis.speak(u); } catch (_) {}
   }
-  document.getElementById("btnSound").onclick = () => {
-    soundEnabled = !soundEnabled;
-    const b = document.getElementById("btnSound");
-    b.textContent = soundEnabled ? "🔊 音效" : "🔇 靜音"; b.classList.toggle("muted-audio", !soundEnabled);
-  };
+  function triggerStarCall(label, pigIdx, kind) {
+    const el = document.getElementById("starCallPop");
+    el.textContent = label;
+    el.classList.remove("show"); void el.offsetWidth; el.classList.add("show");
+    const pool = PIG_LINES[kind];
+    if (pool) {
+      const line = pool[Math.floor(Math.random() * pool.length)];
+      const b = document.getElementById("chatBubble");
+      b.textContent = line; b.classList.add("show");
+      setTimeout(() => b.classList.remove("show"), 2000);
+      speakByName(line, pigIdx);
+    }
+  }
+  document.getElementById("btnSound").onclick = () => { soundEnabled = !soundEnabled; const b = document.getElementById("btnSound"); b.textContent = soundEnabled ? "🔊 音效" : "🔇 靜音"; b.classList.toggle("muted-audio", !soundEnabled); };
 
   const pigButtons = Array.from(document.querySelectorAll("#avatarGrid .avatar-btn"));
   const pigSvgs = pigButtons.map(b => b.querySelector("svg").outerHTML.replace("<svg ", '<svg class="pig" '));
   const pigNames = pigButtons.map(b => b.dataset.name || "布丁豬");
   let selectedPigIdx = 0;
-  pigButtons.forEach((btn, idx) => btn.addEventListener("click", () => {
-    pigButtons.forEach(b => b.classList.remove("active")); btn.classList.add("active"); selectedPigIdx = idx; SFX.click();
-  }));
+  pigButtons.forEach((btn, idx) => btn.addEventListener("click", () => { pigButtons.forEach(b => b.classList.remove("active")); btn.classList.add("active"); selectedPigIdx = idx; SFX.click(); }));
 
   const SEAT_WINDS = ["東","南","西","北"];
   const HONOR_ORDER = { "東":1,"南":2,"西":3,"北":4,"中":5,"發":6,"白":7 };
@@ -641,13 +541,12 @@ body.pseudo-fullscreen #game { z-index: 900; }
   const ALL_FLOWERS = new Set(["春","夏","秋","冬","梅","蘭","竹","菊"]);
   const SEASON_FLOWERS = new Set(["春","夏","秋","冬"]);
   const PLANT_FLOWERS = new Set(["梅","蘭","竹","菊"]);
-  const SEAT_FLOWER_MAP = { "東":["春","梅"], "南":["夏","蘭"], "西":["秋","竹"], "北":["冬","菊"] };
   const DOT_POS = { 1:[[50,60]], 2:[[50,36],[50,84]], 3:[[32,32],[50,60],[68,88]], 4:[[32,36],[68,36],[32,84],[68,84]], 5:[[32,36],[68,36],[50,60],[32,84],[68,84]], 6:[[32,30],[68,30],[32,60],[68,60],[32,90],[68,90]], 7:[[30,28],[50,36],[70,44],[32,76],[68,76],[32,96],[68,96]], 8:[[32,26],[68,26],[32,49],[68,49],[32,72],[68,72],[32,95],[68,95]], 9:[[30,26],[50,26],[70,26],[30,60],[50,60],[70,60],[30,94],[50,94],[70,94]] };
   const ALL_TILES_LIST = ["萬","筒","條"].flatMap(s => [1,2,3,4,5,6,7,8,9].map(n => n + s)).concat(["東","南","西","北","中","發","白"]);
 
   const playerId = "p_" + Math.random().toString(36).slice(2, 8);
   let currentRoom = null, roomState = null, selectedTileIdx = null, pendingSeatOrder = null, pendingDealer = null;
-  let aiTimer = null, aiTickTimer = null, pollTimer = null, spotlightTimer = null, toastTimer = null, bannerTimer = null;
+  let aiTimer = null, aiTickTimer = null, pollTimer = null, spotlightTimer = null, toastTimer = null;
   let dragFromIdx = null, dragMoved = false, stagedDiscardIdx = null, stagedDiscardAt = 0;
 
   function parseRate() { const [b, t] = (document.getElementById("selRateLobby")?.value || "50/20").split("/").map(Number); return { base: b || 50, tai: t || 20 }; }
@@ -682,17 +581,11 @@ body.pseudo-fullscreen #game { z-index: 900; }
     for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
     return deck;
   }
-  function drawNonFlower(deck, p) {
-    p.flowers = p.flowers || [];
-    while (deck.length) { const t = deck.shift(); if (ALL_FLOWERS.has(t)) p.flowers.push(t); else return t; }
-    return null;
-  }
+  function drawNonFlower(deck, p) { p.flowers = p.flowers || []; while (deck.length) { const t = deck.shift(); if (ALL_FLOWERS.has(t)) p.flowers.push(t); else return t; } return null; }
 
-  // 單一台灣16張規則引擎（5組面子＋1對將＝17張）
   function canFormMelds(counts, meldsNeeded) {
     if (meldsNeeded === 0) return counts.every(c => c === 0);
-    const idx = counts.findIndex(c => c > 0);
-    if (idx === -1) return false;
+    const idx = counts.findIndex(c => c > 0); if (idx === -1) return false;
     if (counts[idx] >= 3) { counts[idx] -= 3; if (canFormMelds(counts, meldsNeeded - 1)) { counts[idx] += 3; return true; } counts[idx] += 3; }
     if (idx < 27 && idx % 9 <= 6 && counts[idx + 1] > 0 && counts[idx + 2] > 0) {
       counts[idx]--; counts[idx + 1]--; counts[idx + 2]--;
@@ -702,8 +595,7 @@ body.pseudo-fullscreen #game { z-index: 900; }
     return false;
   }
   function isWinningTiles(tiles, meldCount) {
-    const meldsNeeded = Math.max(0, 5 - (meldCount || 0));
-    if (tiles.length !== meldsNeeded * 3 + 2) return false;
+    const meldsNeeded = Math.max(0, 5 - (meldCount || 0)); if (tiles.length !== meldsNeeded * 3 + 2) return false;
     const counts = Array(34).fill(0); tiles.forEach(t => counts[tileToSlot(t)]++);
     for (let i = 0; i < 34; i++) { if (counts[i] >= 2) { counts[i] -= 2; if (canFormMelds(counts, meldsNeeded)) return true; counts[i] += 2; } }
     return false;
@@ -718,44 +610,17 @@ body.pseudo-fullscreen #game { z-index: 900; }
     return opts;
   }
   function calcTai(p, seatWind, roundWind, streak, isSelfDraw) {
-    let tai = 0;
-    const flowers = p.flowers || [];
+    let tai = 1; const flowers = p.flowers || [];
     if (flowers.length === 8) tai += 8;
-    else {
-      const own = SEAT_FLOWER_MAP[seatWind] || [];
-      tai += flowers.filter(f => own.includes(f)).length;
-      if (flowers.filter(f => SEASON_FLOWERS.has(f)).length === 4) tai += 2;
-      if (flowers.filter(f => PLANT_FLOWERS.has(f)).length === 4) tai += 2;
-    }
-    if (isSelfDraw) tai += 1;
-    if ((p.melds || []).length === 0) tai += 1; // 門清
-    if (seatWind === roundWind) tai += 1;
-    if (seatWind === "東" && streak > 0) tai += streak * 2;
+    else { if (flowers.filter(f => SEASON_FLOWERS.has(f)).length === 4) tai += 2; if (flowers.filter(f => PLANT_FLOWERS.has(f)).length === 4) tai += 2; tai += flowers.length; }
+    if (isSelfDraw) tai += 1; if (seatWind === roundWind) tai += 1; if (seatWind === "東" && streak > 0) tai += streak * 2;
     const all = (p.hand || []).concat((p.melds || []).map(m => m.slice(1)));
-    const dragons = ["中","發","白"].filter(d => all.filter(x => x === d).length >= 3).length;
-    if (dragons === 3) tai += 8; else tai += dragons;
-    return Math.max(1, tai);
-  }
-  function calcMinTransfers(players) {
-    const debtors = [], creditors = [], res = [];
-    Object.values(players || {}).forEach(p => {
-      const diff = (p.score || 0) - 1000;
-      if (diff < -1) debtors.push({ name: p.name, amt: -diff });
-      else if (diff > 1) creditors.push({ name: p.name, amt: diff });
-    });
-    let i = 0, j = 0;
-    while (i < debtors.length && j < creditors.length) {
-      const m = Math.min(debtors[i].amt, creditors[j].amt);
-      res.push(`${debtors[i].name} → ${creditors[j].name}：${m} 元`);
-      debtors[i].amt -= m; creditors[j].amt -= m;
-      if (debtors[i].amt <= 0) i++; if (creditors[j].amt <= 0) j++;
-    }
-    return res;
+    if (["中","發","白"].filter(d => all.filter(x => x === d).length >= 3).length === 3) tai += 8;
+    return tai;
   }
 
   function showToast(msg) { const el = document.getElementById("alertStrip"); document.getElementById("alertText").textContent = msg; el.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("show"), 3200); }
   function showSpotlight(label, tile) { const el = document.getElementById("centerSpotlight"); document.getElementById("spotLabel").textContent = label; const st = document.getElementById("spotTile"); st.innerHTML = ""; if (tile) st.appendChild(createTileEl(tile, "")); el.classList.add("show"); clearTimeout(spotlightTimer); spotlightTimer = setTimeout(() => el.classList.remove("show"), 1500); }
-  function showBannerPop(text) { const el = document.getElementById("yakuBannerPop"); el.textContent = text; el.classList.remove("show"); void el.offsetWidth; el.classList.add("show"); clearTimeout(bannerTimer); bannerTimer = setTimeout(() => el.classList.remove("show"), 1850); }
 
   function renderOppHand3D(container, entry, orient) {
     container.innerHTML = "";
@@ -784,22 +649,16 @@ body.pseudo-fullscreen #game { z-index: 900; }
     if (!tp || !tp.isAI || !(tp.hand || []).length || s.settled) return;
     let sec = turnSeconds;
     const tick = () => { document.getElementById("turnLabel").textContent = tp.name; document.getElementById("timerBox").textContent = String(sec).padStart(2, "0"); };
-    tick();
-    aiTickTimer = setInterval(() => { sec = Math.max(0, sec - 1); tick(); }, 1000);
+    tick(); aiTickTimer = setInterval(() => { sec = Math.max(0, sec - 1); tick(); }, 1000);
     aiTimer = setTimeout(() => {
-      stopAI();
-      if (!roomState || roomState.turn !== s.turn || roomState.settled) return;
+      stopAI(); if (!roomState || roomState.turn !== s.turn || roomState.settled) return;
       const deck = (roomState.deck || []).slice(), players = JSON.parse(JSON.stringify(roomState.players || {})), ai = players[s.turn];
       const drawn = drawNonFlower(deck, ai); if (drawn) ai.hand.push(drawn);
       if (isWinningTiles(ai.hand, (ai.melds || []).length)) { settleRound(code, Object.assign({}, roomState, { deck, players }), [s.turn], s.turn, true); return; }
       const drop = ai.hand.splice(Math.floor(Math.random() * ai.hand.length), 1)[0];
       ai.isTing = getWaitingTiles(ai.hand, (ai.melds || []).length).length > 0;
-      const pIdx = order.indexOf(s.turn);
-      const huWinners = [];
-      for (let step = 1; step < order.length; step++) {
-        const cand = order[(pIdx + step) % order.length], cp = players[cand];
-        if (cp && !cp.isAI && isWinningTiles((cp.hand || []).concat([drop]), (cp.melds || []).length)) huWinners.push(cand);
-      }
+      const pIdx = order.indexOf(s.turn), huWinners = [];
+      for (let step = 1; step < order.length; step++) { const cand = order[(pIdx + step) % order.length], cp = players[cand]; if (cp && !cp.isAI && isWinningTiles((cp.hand || []).concat([drop]), (cp.melds || []).length)) huWinners.push(cand); }
       const discards = (roomState.discards || []).concat([drop]), discardLog = (roomState.discardLog || []).concat([{ by: s.turn, tile: drop }]);
       SFX.discard(); speakByName(drop, ai.pigIdx); showSpotlight(ai.name + " 出牌", drop);
       if (huWinners.length) { settleRound(code, Object.assign({}, roomState, { deck, players, discards, discardLog, lastDiscard: drop, lastDiscardBy: s.turn }), huWinners, s.turn, false); return; }
@@ -811,26 +670,18 @@ body.pseudo-fullscreen #game { z-index: 900; }
     const rate = parseRate(), players = JSON.parse(JSON.stringify(s.players || {})), order = s.seatOrder || Object.keys(players);
     const dealerId = s.dealer || order[0], streak = Number(s.streak || 0), details = [], ledger = (s.ledger || []).slice();
     winnerIds.forEach(wid => {
-      const w = players[wid], wIdx = order.indexOf(wid);
-      const tai = calcTai(w, SEAT_WINDS[wIdx % 4], (s.wind || "東風")[0], streak, isSelfDraw);
-      const payEach = rate.base + tai * rate.tai;
+      const w = players[wid], wIdx = order.indexOf(wid), tai = calcTai(w, SEAT_WINDS[wIdx % 4], (s.wind || "東風")[0], streak, isSelfDraw), payEach = rate.base + tai * rate.tai;
       let gain = 0;
       if (isSelfDraw) order.forEach(pid => { if (pid !== wid) { players[pid].score = (players[pid].score || 0) - payEach; gain += payEach; } });
       else if (discarderId && players[discarderId]) { players[discarderId].score = (players[discarderId].score || 0) - payEach * 3; gain = payEach * 3; }
-      w.score = (w.score || 0) + gain;
-      details.push(`${w.name}（${isSelfDraw ? "自摸" : "截胡"}・${tai}台）+${gain} 元`);
-      ledger.push(`${w.name} ${isSelfDraw ? "自摸" : "胡牌"} +${gain}`);
+      w.score = (w.score || 0) + gain; details.push(`${w.name}（${isSelfDraw ? "自摸" : "截胡"}・${tai}台）+${gain} 元`); ledger.push(`${w.name} ${isSelfDraw ? "自摸" : "胡牌"} +${gain}`);
     });
-    const dealerWon = winnerIds.includes(dealerId), nextStreak = dealerWon ? streak + 1 : 0;
-    const nextDealer = dealerWon ? dealerId : order[(order.indexOf(dealerId) + 1) % order.length];
-    SFX.hu();
-    const mainWinner = players[winnerIds[0]];
-    showBannerPop(isSelfDraw ? "自摸大吉" : (winnerIds.length > 1 ? "一砲多響" : "胡牌大三元"));
-    speakByName(isSelfDraw ? "自摸啦！" : "胡牌啦！", mainWinner?.pigIdx);
+    const dealerWon = winnerIds.includes(dealerId), nextStreak = dealerWon ? streak + 1 : 0, nextDealer = dealerWon ? dealerId : order[(order.indexOf(dealerId) + 1) % order.length];
+    SFX.hu(); const mainWinner = players[winnerIds[0]];
+    triggerStarCall(isSelfDraw ? "自摸！" : (winnerIds.length > 1 ? "一砲多響！" : "胡牌！"), mainWinner?.pigIdx, "hu");
     document.getElementById("celebratePig").innerHTML = pigSvgs[Number(mainWinner?.pigIdx || 0)] || pigSvgs[0];
     document.getElementById("celebrateTitle").textContent = `${mainWinner?.name || "玩家"} 胡牌慶祝！`;
-    document.getElementById("celebrateOverlay").classList.add("show");
-    setTimeout(() => document.getElementById("celebrateOverlay").classList.remove("show"), 1800);
+    document.getElementById("celebrateOverlay").classList.add("show"); setTimeout(() => document.getElementById("celebrateOverlay").classList.remove("show"), 1800);
     document.getElementById("settleTitle").textContent = `本局結算・${winnerIds.length > 1 ? "一砲多響（逆時針順位）" : "四家全攤牌"}`;
     document.getElementById("settleDetail").textContent = details.join("\n") + `\n連莊：${dealerWon ? "連莊 " + nextStreak : "換莊"}`;
     const board = document.getElementById("revealBoard"); board.innerHTML = "";
@@ -838,8 +689,7 @@ body.pseudo-fullscreen #game { z-index: 900; }
       const p = players[pid]; if (!p) return;
       const box = document.createElement("div"); box.className = "reveal-player" + (winnerIds.includes(pid) ? " winner" : "");
       box.innerHTML = `<div class="reveal-head"><span>${p.name}（${p.score || 0} 元）</span><span>花：${(p.flowers || []).join("") || "無"}</span></div>`;
-      const td = document.createElement("div"); td.className = "reveal-tiles";
-      (p.hand || []).forEach(t => td.appendChild(createTileEl(t, "")));
+      const td = document.createElement("div"); td.className = "reveal-tiles"; (p.hand || []).forEach(t => td.appendChild(createTileEl(t, "")));
       box.appendChild(td); board.appendChild(box);
     });
     document.getElementById("settleModal").style.display = "flex";
@@ -865,8 +715,7 @@ body.pseudo-fullscreen #game { z-index: 900; }
     document.getElementById("streakLabel").textContent = `連莊: ${data.streak || 0}`;
 
     const order = (data.seatOrder || Object.keys(data.players || {})).filter(id => data.players[id]);
-    const entries = order.map(id => [id, data.players[id]]);
-    const myIdx = Math.max(0, entries.findIndex(([id]) => id === playerId));
+    const entries = order.map(id => [id, data.players[id]]), myIdx = Math.max(0, entries.findIndex(([id]) => id === playerId));
     const seatAt = i => entries[(myIdx + i) % 4] || null;
 
     document.getElementById("seatSelf").replaceChildren(renderCornerSeat(seatAt(0), SEAT_WINDS[myIdx % 4], data.turn, data.dealer, true));
@@ -899,28 +748,15 @@ body.pseudo-fullscreen #game { z-index: 900; }
     hand.forEach((t, idx) => {
       const el = createTileEl(t, ((selectedTileIdx === idx ? "selected " : "") + (stagedDiscardIdx === idx ? "hand-staged-right" : "")).trim());
       el.onpointerdown = e => { if (e.button !== 0 && e.pointerType === "mouse") return; dragFromIdx = idx; dragMoved = false; };
-      el.onpointermove = e => {
-        if (dragFromIdx === null) return; dragMoved = true;
-        const target = document.elementFromPoint(e.clientX, e.clientY)?.closest?.(".mj-tile");
-        handEl.querySelectorAll(".mj-tile").forEach(x => x.classList.remove("drag-over"));
-        if (target && target !== el) target.classList.add("drag-over");
-      };
+      el.onpointermove = e => { if (dragFromIdx === null) return; dragMoved = true; const target = document.elementFromPoint(e.clientX, e.clientY)?.closest?.(".mj-tile"); handEl.querySelectorAll(".mj-tile").forEach(x => x.classList.remove("drag-over")); if (target && target !== el) target.classList.add("drag-over"); };
       el.onpointerup = e => {
-        const from = dragFromIdx; dragFromIdx = null;
-        handEl.querySelectorAll(".mj-tile").forEach(x => x.classList.remove("drag-over"));
+        const from = dragFromIdx; dragFromIdx = null; handEl.querySelectorAll(".mj-tile").forEach(x => x.classList.remove("drag-over"));
         if (from === null) return;
-        const target = document.elementFromPoint(e.clientX, e.clientY)?.closest?.(".mj-tile");
-        const to = target ? Array.from(handEl.children).indexOf(target) : idx;
-        if (dragMoved && to !== -1 && to !== from) {
-          const players = JSON.parse(JSON.stringify(roomState.players || {})), arr = (players[playerId].hand || []).slice();
-          const [moved] = arr.splice(from, 1); arr.splice(to, 0, moved);
-          players[playerId].hand = arr; selectedTileIdx = to; SFX.click();
-          writeRoom(currentRoom, Object.assign({}, roomState, { players })); return;
-        }
+        const target = document.elementFromPoint(e.clientX, e.clientY)?.closest?.(".mj-tile"), to = target ? Array.from(handEl.children).indexOf(target) : idx;
+        if (dragMoved && to !== -1 && to !== from) { const players = JSON.parse(JSON.stringify(roomState.players || {})), arr = (players[playerId].hand || []).slice(); const [moved] = arr.splice(from, 1); arr.splice(to, 0, moved); players[playerId].hand = arr; selectedTileIdx = to; SFX.click(); writeRoom(currentRoom, Object.assign({}, roomState, { players })); return; }
         const now = Date.now();
         if (selectedTileIdx === idx && stagedDiscardIdx === idx && now - stagedDiscardAt < 450 && roomState.turn === playerId) { stagedDiscardIdx = null; doDiscardIndex(idx); return; }
-        selectedTileIdx = (selectedTileIdx === idx ? null : idx); stagedDiscardIdx = selectedTileIdx; stagedDiscardAt = now;
-        SFX.click(); renderRoom(roomState);
+        selectedTileIdx = (selectedTileIdx === idx ? null : idx); stagedDiscardIdx = selectedTileIdx; stagedDiscardAt = now; SFX.click(); renderRoom(roomState);
       };
       handEl.appendChild(el);
     });
@@ -945,10 +781,7 @@ body.pseudo-fullscreen #game { z-index: 900; }
     selectedTileIdx = null; stagedDiscardIdx = null; players[playerId].hand = hand;
     players[playerId].isTing = getWaitingTiles(hand, (players[playerId].melds || []).length).length > 0;
     const order = roomState.seatOrder || Object.keys(players), pIdx = order.indexOf(playerId), huWinners = [];
-    for (let step = 1; step < order.length; step++) {
-      const cand = order[(pIdx + step) % order.length], cp = players[cand];
-      if (cp && !cp.isAI && isWinningTiles((cp.hand || []).concat([tile]), (cp.melds || []).length)) huWinners.push(cand);
-    }
+    for (let step = 1; step < order.length; step++) { const cand = order[(pIdx + step) % order.length], cp = players[cand]; if (cp && !cp.isAI && isWinningTiles((cp.hand || []).concat([tile]), (cp.melds || []).length)) huWinners.push(cand); }
     SFX.discard(); speakByName(tile, players[playerId].pigIdx); showSpotlight(players[playerId].name + " 出牌", tile);
     const discards = (roomState.discards || []).concat([tile]), discardLog = (roomState.discardLog || []).concat([{ by: playerId, tile }]);
     if (huWinners.length) { settleRound(currentRoom, Object.assign({}, roomState, { players, discards, discardLog, lastDiscard: tile, lastDiscardBy: playerId }), huWinners, playerId, false); return; }
@@ -983,6 +816,10 @@ body.pseudo-fullscreen #game { z-index: 900; }
     let i = 0; while (Object.keys(players).length < 4 && i < pool.length) { const it = pool[i++]; players["ai_" + Math.random().toString(36).slice(2,6)] = { name:it.name, pigIdx:it.pig, hand:[], flowers:[], melds:[], score:1000, isAI:true, isTing:false }; }
     writeRoom(currentRoom, Object.assign({}, roomState, { players, seatOrder: Object.keys(players) }));
   };
+  document.getElementById("btnNudge").onclick = () => {
+    const me = roomState?.players?.[playerId];
+    triggerStarCall("催一下！", me?.pigIdx, "nudge");
+  };
   document.getElementById("btnDeal").onclick = () => {
     if (!roomState) return; const ids = Object.keys(roomState.players || {}); if (ids.length < 2) return alert("請先按「補滿AI」");
     pendingSeatOrder = ids.slice(); pendingDealer = roomState.dealer && ids.includes(roomState.dealer) ? roomState.dealer : ids[0];
@@ -1016,7 +853,7 @@ body.pseudo-fullscreen #game { z-index: 900; }
         const players = JSON.parse(JSON.stringify(roomState.players || {})), hand = (players[playerId].hand || []).slice();
         pair.forEach(t => { const i = hand.indexOf(t); if (i !== -1) hand.splice(i, 1); });
         players[playerId].hand = hand; players[playerId].melds = (players[playerId].melds || []).concat(["吃" + lastD]);
-        SFX.meld(); speakByName("吃！", players[playerId].pigIdx); showSpotlight(players[playerId].name + " 吃", lastD);
+        SFX.meld(); triggerStarCall("吃！", players[playerId].pigIdx, "chi"); showSpotlight(players[playerId].name + " 吃", lastD);
         writeRoom(currentRoom, Object.assign({}, roomState, { players, turn: playerId, lastDiscard: null, passedClaims: [] }));
       };
       wrap.appendChild(btn);
@@ -1028,7 +865,7 @@ body.pseudo-fullscreen #game { z-index: 900; }
     const players = JSON.parse(JSON.stringify(roomState.players || {})), hand = (players[playerId].hand || []).slice();
     for (let k = 0; k < 2; k++) { const i = hand.indexOf(lastD); if (i !== -1) hand.splice(i, 1); }
     players[playerId].hand = hand; players[playerId].melds = (players[playerId].melds || []).concat(["碰" + lastD]);
-    SFX.meld(); speakByName("碰！", players[playerId].pigIdx); showSpotlight(players[playerId].name + " 碰", lastD);
+    SFX.meld(); triggerStarCall("碰！", players[playerId].pigIdx, "pong"); showSpotlight(players[playerId].name + " 碰", lastD);
     writeRoom(currentRoom, Object.assign({}, roomState, { players, turn: playerId, lastDiscard: null, passedClaims: [] }));
   };
   document.getElementById("btnKong").onclick = () => {
@@ -1037,13 +874,13 @@ body.pseudo-fullscreen #game { z-index: 900; }
     for (let k = 0; k < 3; k++) { const i = hand.indexOf(lastD); if (i !== -1) hand.splice(i, 1); }
     const rep = drawNonFlower(deck, players[playerId]); if (rep) hand.push(rep);
     players[playerId].hand = hand; players[playerId].melds = (players[playerId].melds || []).concat(["槓" + lastD]);
-    SFX.meld(); speakByName("槓！", players[playerId].pigIdx); showSpotlight(players[playerId].name + " 槓", lastD);
+    SFX.meld(); triggerStarCall("槓！", players[playerId].pigIdx, "kong"); showSpotlight(players[playerId].name + " 槓", lastD);
     writeRoom(currentRoom, Object.assign({}, roomState, { deck, players, turn: playerId, lastDiscard: null, passedClaims: [] }));
   };
   document.getElementById("btnTing").onclick = () => {
     const me = roomState?.players?.[playerId]; if (!me) return;
     const waits = getWaitingTiles(me.hand || [], (me.melds || []).length), players = JSON.parse(JSON.stringify(roomState.players || {}));
-    players[playerId].isTing = true; speakByName("聽牌囉！", me.pigIdx);
+    players[playerId].isTing = true; triggerStarCall("聽牌！", me.pigIdx, "ting");
     showToast(waits.length ? "聽牌！聽：" + waits.join("、") : "已標記聽牌");
     writeRoom(currentRoom, Object.assign({}, roomState, { players }));
   };
@@ -1068,10 +905,8 @@ body.pseudo-fullscreen #game { z-index: 900; }
   document.getElementById("btnTaiRef").onclick = () => { document.getElementById("taiModal").style.display = "flex"; };
   document.getElementById("btnCloseTai").onclick = () => { document.getElementById("taiModal").style.display = "none"; };
   document.getElementById("btnLedger").onclick = () => {
-    const ps = Object.values(roomState?.players || {});
-    document.getElementById("ledgerSummary").textContent = ps.map(p => `${p.name}：${p.score || 0} 元`).join("\n");
-    const tr = calcMinTransfers(roomState?.players || {});
-    document.getElementById("ledgerTransfers").textContent = "最小轉帳建議：\n" + (tr.length ? tr.join("\n") : "目前帳面平衡");
+    const ps = Object.entries(roomState?.players || {});
+    document.getElementById("ledgerSummary").textContent = ps.map(([, p]) => `${p.name}：${p.score || 0} 元`).join("\n");
     document.getElementById("ledgerHistory").textContent = (roomState?.ledger || []).slice().reverse().join("\n") || "尚無紀錄";
     document.getElementById("ledgerModal").style.display = "flex";
   };
