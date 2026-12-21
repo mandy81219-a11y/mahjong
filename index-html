@@ -1028,8 +1028,7 @@ input, select {
     if (!p) return;
     const streak = pid === dealerId ? Number(roomState?.streak || 0) : 0, info = calcTai(p, seatIdx, roomState?.wind || "東風東局", false, null, streak);
     document.getElementById("detailTitle").textContent = `${p.name}（${windChar || ""}風位）`;
-    document.getElementById("detailBody").textContent = [`身分：${pid === dealerId ? `莊家（連${roomState?.streak||0}拉${roomState?.streak||0}）` : "閒家"}・${p.isAI ? "AI小豬" : "真人玩家"}`,`狀態：${p.isTing ? "已聽牌" : "未聽牌"}・目前分帳：${p.score || 0} 元`,`手牌數：${(p.hand || []).length} 張`,`副露（吃/碰/槓）：${(p.melds || []).length ? p.melds.join("、") : "無"}`,`花牌（${(p.flowers || []).length}張）：${(p.flowers || []).length ? p.flowers.join("、") : "無"}`,`目前估算：${info.tai} 台（${info.text}）`].join("
-");
+    document.getElementById("detailBody").textContent = [`身分：${pid === dealerId ? `莊家（連${roomState?.streak||0}拉${roomState?.streak||0}）` : "閒家"}・${p.isAI ? "AI小豬" : "真人玩家"}`,`狀態：${p.isTing ? "已聽牌" : "未聽牌"}・目前分帳：${p.score || 0} 元`,`手牌數：${(p.hand || []).length} 張`,`副露（吃/碰/槓）：${(p.melds || []).length ? p.melds.join("、") : "無"}`,`花牌（${(p.flowers || []).length}張）：${(p.flowers || []).length ? p.flowers.join("、") : "無"}`,`目前估算：${info.tai} 台（${info.text}）`].join("\n");
     document.getElementById("playerDetailModal").style.display = "flex";
   }
 
@@ -1313,8 +1312,7 @@ input, select {
     pendingSeatOrder = ordered; pendingDealer = ordered[0]; if (!roomState.roundStartDealer) roomState.roundStartDealer = pendingDealer;
     const d1 = 1 + Math.floor(Math.random() * 6), d2 = 1 + Math.floor(Math.random() * 6), faces = ["","⚀","⚁","⚂","⚃","⚄","⚅"], st = Number(roomState.streak || 0);
     document.getElementById("diceDisplay").textContent = `${faces[d1]} ${faces[d2]}（${d1+d2}點）`;
-    document.getElementById("seatResultBox").textContent = ordered.map((id, i) => `${SEAT_WINDS[i]}風位：${roomState.players[id].name}${i===0?`（莊家${st>0?`・連${st}拉${st}`:""}）`:""}`).join("
-");
+    document.getElementById("seatResultBox").textContent = ordered.map((id, i) => `${SEAT_WINDS[i]}風位：${roomState.players[id].name}${i===0?`（莊家${st>0?`・連${st}拉${st}`:""}）`:""}`).join("\n");
     document.getElementById("seatDiceModal").style.display = "flex";
     speakByName(`擲出${d1+d2}點，${roomState.players[pendingDealer].name}坐莊囉！`, roomState.players[pendingDealer].name);
   }
@@ -1479,10 +1477,8 @@ input, select {
   document.getElementById("btnCloseTai").onclick = () => { document.getElementById("taiModal").style.display = "none"; };
   document.getElementById("btnLedger").onclick = () => {
     SFX.click(); const ps = Object.entries(roomState?.players || {});
-    document.getElementById("ledgerSummary").textContent = ps.map(([, p]) => `${p.name}：${p.score || 0} 元`).join("
-");
-    document.getElementById("ledgerHistory").textContent = (roomState?.ledger || []).slice().reverse().join("
-") || "尚無紀錄"; document.getElementById("ledgerModal").style.display = "flex";
+    document.getElementById("ledgerSummary").textContent = ps.map(([, p]) => `${p.name}：${p.score || 0} 元`).join("\n");
+    document.getElementById("ledgerHistory").textContent = (roomState?.ledger || []).slice().reverse().join("\n") || "尚無紀錄"; document.getElementById("ledgerModal").style.display = "flex";
   };
   document.getElementById("btnCloseLedger").onclick = () => { document.getElementById("ledgerModal").style.display = "none"; };
   } catch (err) {
