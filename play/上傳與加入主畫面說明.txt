@@ -1,0 +1,17 @@
+奶茶豬・雀你一個 v3d101 手機桌面 App 版（PWA）
+
+【上傳到 GitHub】
+1. 解壓縮這個 zip，裡面有 5 個檔案：
+   index.html、manifest.webmanifest、icon-192.png、icon-512.png、apple-touch-icon.png
+2. 到 GitHub 倉庫 mandy81219-a11y/mahjong，打開 play 資料夾。
+3. 把這 5 個檔案全部上傳到 play 資料夾裡（index.html 覆蓋舊的，其他 4 個是新增）。
+   注意：檔名不要改、不要多空格；最外層的 index.html（轉址）不要刪。
+4. 等部署完成，開 https://mandy81219-a11y.github.io/mahjong/play/?v=101 確認版本 v3d101。
+
+【自己和朋友加入主畫面】
+Android（Chrome）：開遊戲連結 → 大廳下方點「📱 加入主畫面」→ 安裝。
+  若沒跳安裝視窗：點右上角 ⋮ →「安裝應用程式」或「加入主畫面」。
+iPhone（Safari）：開遊戲連結 → 點「分享」→「加入主畫面」→「新增」。
+之後桌面就有豬豬圖示，點開就是全螢幕 App，不用再開瀏覽器找連結。
+
+【之後改版】照舊只上傳新的 index.html 覆蓋 play/ 裡的即可，圖示和 manifest 不用再傳。
